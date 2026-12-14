@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="ih-surum" content="16">
+<meta name="ih-surum" content="17">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>İşte Hesap</title>
 <meta name="claude:search" content="İşte Hesap: küçük işletme için bulut ön muhasebe programı. Sol menüde ana sayfa, müşteriler, tedarikçiler, ürünler, satışlar, alışlar, nakit yönetimi (hesaplar, çalışanlar, masraflar, çek ve senet portföyü), ayarlar ve raporlar bulunur. Koyu lacivert yan menü, mavi başlıklı paneller ve renkli özet kutuları olan cari hesap ve stok takip programı.">
@@ -317,7 +317,7 @@ tr.bdr>td{padding:0 0 10px!important;background:var(--surface-2)!important}tr.bd
 .bdt td small{display:block;color:var(--mute);font-size:var(--fs-xs);margin-top:1px}.bdt tfoot td{border-bottom:0;padding:4px 6px;color:var(--ink-2)}.bdt tfoot .gt td{font-weight:700;color:var(--ink);font-size:var(--fs-base);padding-top:8px}
 .bdn{margin-top:10px;padding:8px 10px;background:var(--surface-2);border-radius:6px;font-size:var(--fs-sm);color:var(--ink-2)}.bdb{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:12px}
 @media(max-width:700px){table.stack tr.bdr{display:block}table.stack tr.bdr>td{display:block}table.stack tr.bdr>td::before{display:none}}
-.usrw{display:inline-flex;align-items:stretch}.usrw .usrb{border-radius:999px 0 0 999px;padding-right:10px;text-decoration:none}.usrk{display:inline-grid;place-items:center;height:34px;width:30px;border:1px solid var(--accent-line);border-left:0;border-radius:0 999px 999px 0;background:var(--accent-soft);color:var(--accent);cursor:pointer;padding:0 4px 0 2px}.usrk .ic{width:15px;height:15px}.usrk:hover,.usrw .usrb:hover{filter:brightness(.96)}.dd.open .usrk{background:var(--accent-bg);color:#fff;border-color:var(--accent-bg)}
+.usrw{display:inline-flex;align-items:stretch}.usrk{display:inline-grid;place-items:center;height:34px;width:30px;border:1px solid var(--accent-line);border-left:0;border-radius:0 999px 999px 0;background:var(--accent-soft);color:var(--accent);cursor:pointer;padding:0 4px 0 2px}.usrk .ic{width:15px;height:15px}.usrk:hover,.usrw .usrb:hover{filter:brightness(.96)}.dd.open .usrk{background:var(--accent-bg);color:#fff;border-color:var(--accent-bg)}
 .tmb{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--ink-2);font:inherit;font-size:var(--fs-sm);font-weight:500;cursor:pointer}.tmb:hover{background:var(--hover);color:var(--ink)}.tmb .ic{width:16px;height:16px}.dd.open .tmb{border-color:var(--accent-line);color:var(--accent)}
 .tmm{min-width:280px;padding:6px 8px 10px!important}.tmm .theme{display:flex;width:100%}.tmm .theme button{flex:1;width:auto;display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:0 8px}.tpl{grid-template-columns:repeat(3,1fr);gap:6px}.tpl button{padding:7px;gap:6px}.tpl .sw{height:22px}.tpl b{font-size:var(--fs-xs)}
 @media(max-width:700px){.tmb span{display:none}.tmb{padding:0 9px}}
@@ -372,7 +372,7 @@ tr.bdr>td{padding:0 0 10px!important;background:var(--surface-2)!important}tr.bd
   <header id="top"><button class="hb" id="hb" aria-label="Menüyü aç"><i data-ic="menu"></i></button><h1 id="ptitle">Ana sayfa</h1>
     <div class="tr"><a class="kur" data-a="kurGuncelle" id="kurPill" title="Kurları güncelle" style="cursor:pointer"></a>
       <div class="theme" id="theme" role="group" aria-label="Tema"><button data-a="tema" data-v="light" title="Açık tema" aria-label="Açık tema"><i data-ic="sun"></i></button><button data-a="tema" data-v="system" title="Sistem teması" aria-label="Sistem teması"><i data-ic="monitor"></i></button><button data-a="tema" data-v="dark" title="Koyu tema" aria-label="Koyu tema"><i data-ic="moon"></i></button></div>
-      <a class="cal" href="#takvim" title="Takvim ve hatırlatmalar"><i data-ic="calendar"></i><em id="calN" data-z="1">0</em></a><button class="gnc kont" id="eslB" data-a="telEsitle" hidden title="Mac ile eşitle"><i data-ic="refresh"></i><span>Eşitle</span></button><button class="gnc kont" id="gncB" data-a="gncAc" hidden title="Güncellemeleri denetle"><i data-ic="refresh"></i><span>Güncelleme denetle</span></button><div class="dd r usrw" data-r="1"><a class="usrb" id="usrB" href="#ana" title="Ana sayfa"><span id="usr">Ladivu</span></a><button class="usrk" id="usrK" data-dd title="Menü" aria-label="Menüyü aç"><i data-ic="down"></i></button><div class="ddm" id="usrM" style="min-width:260px"></div></div></div></header>
+      <a class="cal" href="#takvim" title="Takvim ve hatırlatmalar"><i data-ic="calendar"></i><em id="calN" data-z="1">0</em></a><button class="gnc kont" id="eslB" data-a="telEsitle" hidden title="Mac ile eşitle"><i data-ic="refresh"></i><span>Eşitle</span></button><button class="gnc kont" id="gncB" data-a="gncAc" hidden title="Güncellemeleri denetle"><i data-ic="refresh"></i><span>Güncelleme denetle</span></button><div class="dd r usrw" data-r="1"><button class="usrb" id="usrB" data-dd title="Menü" aria-label="Menüyü aç"><span id="usr">Ladivu</span><i data-ic="down"></i></button><div class="ddm" id="usrM" style="min-width:260px"></div></div></div></header>
   <div id="view"><div class="empty">Yükleniyor…</div></div>
 </div>
 
