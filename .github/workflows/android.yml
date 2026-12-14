@@ -31,6 +31,10 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
+          cache: gradle
+          cache-dependency-path: |
+            mobil/android/**/*.gradle*
+            mobil/android/**/gradle-wrapper.properties
 
       - name: Android SDK lisansları
         run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
@@ -63,7 +67,12 @@ jobs:
           IH_VERSION_CODE: ${{ github.run_number }}
         run: |
           chmod +x gradlew
-          ./gradlew --no-daemon assembleRelease
+          for i in 1 2 3 4; do
+            if ./gradlew --no-daemon assembleRelease; then exit 0; fi
+            echo "::warning::Derleme denemesi $i başarısız (çoğunlukla geçici indirme sınırı); bekleniyor…"
+            sleep $((i * 45))
+          done
+          exit 1
 
       - name: APK dosyası
         run: |
