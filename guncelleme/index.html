@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="ih-surum" content="4">
+<meta name="ih-surum" content="5">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>İşte Hesap</title>
 <meta name="claude:search" content="İşte Hesap: küçük işletme için bulut ön muhasebe programı. Sol menüde ana sayfa, müşteriler, tedarikçiler, ürünler, satışlar, alışlar, nakit yönetimi (hesaplar, çalışanlar, masraflar, çek ve senet portföyü), ayarlar ve raporlar bulunur. Koyu lacivert yan menü, mavi başlıklı paneller ve renkli özet kutuları olan cari hesap ve stok takip programı.">
@@ -306,6 +306,7 @@ body.kilitli>*:not(#kilit){visibility:hidden!important}#kilit{position:fixed;ins
 .gnc{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:999px;border:0;background:var(--accent-bg);color:#fff;font:inherit;font-size:var(--fs-sm);font-weight:600;cursor:pointer;animation:gncN 2.4s ease-in-out 3}.gnc[hidden]{display:none}.gnc.kont{background:var(--surface);color:var(--ink-2);border:1px solid var(--border);animation:none}.gnc.kont:hover{background:var(--hover);color:var(--ink)}.gnc.don .ic{animation:gncD 1s linear infinite}@keyframes gncD{to{transform:rotate(360deg)}}.gnc .ic{width:15px;height:15px}.gnc:hover{background:var(--accent-hover)}@keyframes gncN{50%{box-shadow:0 0 0 6px var(--accent-soft)}}
 .gnl{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px;font-size:var(--fs-sm)}
 @media(max-width:560px){.gnc span{display:none}.gnc{padding:0 10px}}
+.ayk{display:flex;align-items:center;gap:12px;padding:10px;margin:-4px -6px;border-radius:var(--r);text-decoration:none;color:inherit}.ayk:hover{background:var(--hover)}.ayk>span:nth-child(2){flex:1;min-width:0}.ayk b{display:block;font-weight:600}.ayk small{display:block;color:var(--mute);font-size:var(--fs-xs);margin-top:2px}.ayk .ayi{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);flex:none}.ayk>.ic:last-child{color:var(--mute);width:16px;height:16px}
 .hlist{display:flex;flex-direction:column;gap:0;max-height:min(60vh,520px);overflow:auto;padding-top:4px!important}
 .hrow{display:flex;align-items:center;gap:12px;padding:10px 2px;border-bottom:1px solid var(--border)}.hrow:last-child{border-bottom:0}
 .hrow .dt{flex:none;width:42px;height:44px;border-radius:var(--r);background:var(--surface-2);border:1px solid var(--border);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}.hrow .dt b{font-size:var(--fs-base)}.hrow .dt small{font-size:10px;color:var(--mute)}
@@ -347,8 +348,6 @@ body.kilitli>*:not(#kilit){visibility:hidden!important}#kilit{position:fixed;ins
     <div class="sec">Analiz</div>
     <a href="#rapor-finans" data-m="rapor-finans"><i data-ic="pie"></i>Finansal raporlar</a>
     <a href="#rapor-satis" data-m="rapor-satis"><i data-ic="chart"></i>Satış raporları</a>
-    <div class="sec">Ayarlar</div>
-    <a href="#tanimlar" data-m="tanimlar"><i data-ic="sliders"></i>Tanımlar</a>
   </nav>
   <div class="sidefoot"><span id="status"></span><div class="theme sb" role="group" aria-label="Tema"><button data-a="tema" data-v="light" aria-label="Açık tema"><i data-ic="sun"></i></button><button data-a="tema" data-v="system" aria-label="Sistem teması"><i data-ic="monitor"></i></button><button data-a="tema" data-v="dark" aria-label="Koyu tema"><i data-ic="moon"></i></button></div></div>
 </aside>
@@ -1222,7 +1221,7 @@ V.tanimlar=()=>{const a=A();
 .tch{all:unset;box-sizing:border-box;cursor:pointer;height:32px;padding:0 13px;display:inline-flex;align-items:center;border-radius:6px;font-size:var(--fs-sm);font-weight:500;border:1px solid transparent;color:#fff}.tch:hover{filter:brightness(1.07)}.tch:focus-visible{box-shadow:var(--ring)}
 .tch.t0{background:var(--surface);border-color:var(--border-2);color:var(--ink)}.tch.t1{background:light-dark(#4f9e57,#3f8a48)}.tch.t2{background:light-dark(#5aaed3,#3b88ad)}.tch.t3{background:light-dark(#e0a040,#b77f25)}.tch.t4{background:light-dark(#3b4553,#4a5566)}.tch.t5{background:light-dark(#c9524a,#b0433c)}
 </style>
-  <div class="btns"><button class="btn g" data-a="mkGrup"><i class="fa fa-plus"></i> Yeni masraf grubu</button><span class="mute" style="font-size:var(--fs-xs);align-self:center">Bir kalemi düzenlemek ya da silmek için üzerine tıklayın.</span></div>
+  <div class="btns"><a class="btn o" href="#hesabim"><i class="fa fa-reply"></i> Hesabım</a><button class="btn g" data-a="mkGrup"><i class="fa fa-plus"></i> Yeni masraf grubu</button><span class="mute" style="font-size:var(--fs-xs);align-self:center">Bir kalemi düzenlemek ya da silmek için üzerine tıklayın.</span></div>
   <h3 style="font-size:var(--fs-md);margin:4px 0 12px">Masraf kalemleri</h3><div class="tgrid">${mk||'<div class="mute">Masraf kalemi yok.</div>'}</div>
   <h3 style="font-size:var(--fs-md);margin:28px 0 12px">Ürün ve cari tanımları</h3><div class="tgrid">${dig}</div>`};
 function mkModal(i,grup){const l=A().masrafKalemleri||[],v=i>=0?mkBol(l[i]):[grup||'',''];const gr=mkGruplar().map(g=>g.ad);
@@ -1250,7 +1249,8 @@ V.hesabim=()=>{const a=A(),lg=a.logo;return `<div class="g2" style="align-items:
     <div style="display:flex;gap:8px;flex-wrap:wrap"><label class="btn w" style="cursor:pointer"><i class="fa fa-upload"></i> Logo yükleyin<input type="file" id="lg-f" accept="image/png,image/jpeg,image/webp,image/gif" hidden></label>${lg?.src?'<button class="btn w" data-a="logoKirp"><i class="fa fa-pencil"></i> Kırp</button><button class="btn w" data-a="logoSil"><i class="fa fa-trash"></i> Kaldır</button>':''}</div></div>
     <span class="hint">PNG ya da JPG. Yükledikten sonra kırpabilirsiniz. Logo ekstrenin sol üstünde, firma adının yerine görünür.</span></div>
   <div style="display:flex;justify-content:flex-end;margin-top:16px"><button class="btn g" data-a="isyeriKaydet"><i class="fa fa-check"></i> Güncelle</button></div></div></div>
-  <div><div class="panel"><div class="ph">Görünüm</div><div class="pb">
+  <div><div class="panel"><div class="ph">Ayarlar</div><div class="pb"><a class="ayk" href="#tanimlar"><span class="ayi"><i class="fa fa-sliders"></i></span><span><b>Tanımlar</b><small>Masraf kalemleri, ürün kategori ve markaları, müşteri ve tedarikçi sınıfları</small></span><i class="fa fa-right"></i></a></div></div>
+  <div class="panel"><div class="ph">Görünüm</div><div class="pb">
   <div class="f">Tema<div style="margin-top:6px"><div class="theme seg" role="group" aria-label="Tema" style="display:inline-flex">${[['light','sun','Açık'],['system','monitor','Sistem'],['dark','moon','Koyu']].map(([k,i,t])=>`<button data-a="tema" data-v="${k}" class="${(()=>{let m='system';try{m=localStorage.getItem('isteHesap:tema')||'system'}catch(_){}return m===k?'on':''})()}" style="width:auto;padding:0 12px;gap:6px;display:inline-flex;align-items:center"><i class="fa fa-${i}"></i>${t}</button>`).join('')}</div></div></div>
   <div class="f" style="margin-bottom:0">Renk paleti<div class="palet" style="margin-top:6px">${PALET.map(([k,ad,ac,c])=>`<button data-a="palet" data-v="${k}" class="${paletAl()===k?'on':''}"><span class="sw">${c.map(x=>`<i style="background:${x}"></i>`).join('')}</span><b>${ad}</b><small>${ac}</small></button>`).join('')}</div>
   <span class="hint">Her şirket kendi rengini hatırlar; şirketler arasında geçerken hangisinde olduğunuz renkten de anlaşılır.</span></div></div></div>
@@ -1353,7 +1353,7 @@ function firmalar(){const l=[...FL];if(!l.some(f=>f.id===FIRMA))l.push({id:FIRMA
   return l.map(f=>f.id===FIRMA?{...f,ad:A().firma}:f).sort((a,b)=>(a.zaman||0)-(b.zaman||0))}
 function usrMenu(){const a=A();return `<div class="dh">Şirketler</div>${firmalar().map(f=>`<a class="fl${f.id===FIRMA?' on':''}" ${f.id===FIRMA?'href="#hesabim"':`data-a="firmaSec" data-v="${esc(f.id)}"`}><span class="fi">${esc(bas(f.ad))}</span><span>${esc(f.ad)}</span></a>`).join('')}
   <a data-a="firmaYeni"><i class="fa fa-plus"></i>Yeni şirket ekle</a><hr>
-  <a href="#hesabim"><i class="fa fa-user"></i>Hesabım</a>${MS?.gunDenetle?'<a data-a="gncMenu"><i class="fa fa-refresh"></i>Güncelleme denetle</a>':''}<a data-a="parola"><i class="fa fa-pencil"></i>${a.parola?'Parolayı değiştir':'Parola belirle'}</a>${a.parola?'<a data-a="kilitle"><i class="fa fa-power-off"></i>Kilitle</a>':''}`}
+  <a href="#hesabim"><i class="fa fa-user"></i>Hesabım</a><a href="#tanimlar"><i class="fa fa-sliders"></i>Tanımlar</a>${MS?.gunDenetle?'<a data-a="gncMenu"><i class="fa fa-refresh"></i>Güncelleme denetle</a>':''}<a data-a="parola"><i class="fa fa-pencil"></i>${a.parola?'Parolayı değiştir':'Parola belirle'}</a>${a.parola?'<a data-a="kilitle"><i class="fa fa-power-off"></i>Kilitle</a>':''}`}
 function firmaSec(id){try{localStorage.setItem(FK,id)}catch(e){toast('Şirket değiştirilemedi: tarayıcı hafızasına yazılamıyor','err');return}
   document.body.classList.remove('hazir');location.hash='#ana';location.reload()}
 function firmaYeniModal(){openDlg(mHead('Yeni şirket ekle')+`<div class="mb">
@@ -1721,7 +1721,7 @@ function route(){const h=decodeURIComponent(location.hash.slice(1))||'ana';const
   if(R.v!=='belge')E=null;if(R.v!=='finans')P=null;if(!V[R.v])R={v:'ana',id:''};R.nav=true;closeDlg();render();scrollTo(0,0)}
 const MENU={cari:()=>{const c=cari(R.id);return c?.tip==='tedarikci'?'tedarikciler':c?.tip==='calisan'?'calisanlar':'musteriler'},ekstre:()=>MENU.cari(),calisan:()=>'calisanlar',hesap:()=>'hesaplar',belge:()=>E?.tur==='alis'?'alislar':'satislar',finans:()=>{const c=cari(P?.cari);return c?.tip==='tedarikci'?'tedarikciler':c?.tip==='calisan'?'calisanlar':'musteriler'},rapor:()=>'rapor-'+(['satis','finans'].includes(R.id)?R.id:TS.some(x=>x[0]===R.id)?'satis':'finans')};
 const PH={musteriler:['Müşteriler','Müşteri kartları, açık bakiyeler ve çek / senet durumu.'],tedarikciler:['Tedarikçiler','Tedarikçi kartları ve borç durumunuz.'],calisanlar:['Çalışanlar','Maaş, avans ve hakediş bakiyeleri.'],urunler:['Ürün ve hizmetler','Fiyatlar ve anlık stok miktarları.'],satislar:['Satışlar','Sipariş, irsaliye ve satış faturaları.'],alislar:['Alışlar','Tedarikçilerden yapılan alışlar.'],hesaplar:['Kasa ve banka','Kasa, banka, POS ve kart hesaplarınızın bakiyeleri.'],masraflar:['Masraflar','Ödenen, onaylanan ve ödenecek giderler.'],cekler:['Çek portföyü','Alınan ve verilen çeklerin durumu.'],senetler:['Senet portföyü','Alınan ve verilen senetlerin durumu.'],tanimlar:['Tanımlar','Masraf kalemleri, ürün kategori ve markaları, cari sınıfları.'],hesabim:['Hesabım','İşyeri bilgileri, görünüm, parola ve yedek.']};
-const GRP={musteriler:'Cari hesaplar',tedarikciler:'Cari hesaplar',calisanlar:'Cari hesaplar',urunler:'Ticari',satislar:'Ticari',alislar:'Ticari',hesaplar:'Finans',masraflar:'Finans',cekler:'Finans',senetler:'Finans',tanimlar:'Ayarlar',hesabim:'Ayarlar'};
+const GRP={musteriler:'Cari hesaplar',tedarikciler:'Cari hesaplar',calisanlar:'Cari hesaplar',urunler:'Ticari',satislar:'Ticari',alislar:'Ticari',hesaplar:'Finans',masraflar:'Finans',cekler:'Finans',senetler:'Finans',tanimlar:'Hesabım',hesabim:'Ayarlar'};
 const TT={ana:'Ana sayfa',takvim:'Takvim ve notlar',musteriler:'Müşteriler',tedarikciler:'Tedarikçiler',calisanlar:'Çalışanlar',urunler:'Ürün ve hizmetler',satislar:'Satışlar',alislar:'Alışlar',hesaplar:'Kasa ve banka',masraflar:'Masraflar',cekler:'Çek portföyü',senetler:'Senet portföyü',tanimlar:'Tanımlar',hesabim:'Hesabım'};
 function baslik(){const cr=(a,b)=>`<span class="mute" style="font-weight:500">${a}</span> <span class="mute" style="font-weight:400">/</span> ${esc(b)}`;const v=R.v;
   if(TT[v])return GRP[v]?cr(GRP[v],TT[v]):TT[v];const c=cari(R.id)||cari(P?.cari);const ust=c?.tip==='tedarikci'?'Tedarikçiler':c?.tip==='calisan'?'Çalışanlar':'Müşteriler';

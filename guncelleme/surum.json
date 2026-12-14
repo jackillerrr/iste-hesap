@@ -1,12 +1,11 @@
 {
-  "surum": 4,
+  "surum": 5,
   "tarih": "2026-12-14",
   "dosya": "index.html",
-  "sha256": "0c483047f07ec07161947bd99111f9efd3e4e096a10b7fc774f9de752ba4cf94",
+  "sha256": "e0cb483850f711a5f01b74dfe17382a6f81b692c3486eb76cd7820144cecb73b",
   "enAzUygulama": "1.2.0",
   "notlar": [
-    "Sağ üstteki Ladivu menüsüne 'Güncelleme denetle' eklendi",
-    "Yeni sürüm olduğunda sağ üstte 'Güncelleme var' düğmesi çıkar",
-    "Yan menüdeki Hesabım kaldırıldı (Ladivu menüsünden açılır)"
+    "Yan menüdeki Ayarlar bölümü kaldırıldı",
+    "Tanımlar artık Hesabım sayfasında ve Ladivu menüsünde"
   ]
 }
