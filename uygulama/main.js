@@ -1,6 +1,8 @@
 'use strict';
 const { app, BrowserWindow, ipcMain, Menu, shell, session, dialog, net } = require('electron');
 const crypto = require('crypto');
+const http = require('http');
+const os = require('os');
 const path = require('path');
 const fs = require('fs');
 const fsp = fs.promises;
@@ -110,6 +112,64 @@ async function yedekAl(zorla) {
 }
 
 ipcMain.handle('veri:oku', (_e, k) => oku(k));
+ipcMain.handle('veri:anahtarlar', () => { try { return fs.readdirSync(VERI).filter(n => n.endsWith('.json')).map(n => decodeURIComponent(n.slice(0, -5))); } catch (e) { return []; } });
+
+/* ================= Telefon eşitleme sunucusu (yerel ağ) ================= */
+const ESL_PORT = 47321, ESL_DOSYA = path.join(KOK, 'esitleme.json');
+let ES = { acik: false, macId: crypto.randomBytes(8).toString('hex'), cihazlar: [] };
+try { ES = { ...ES, ...JSON.parse(fs.readFileSync(ESL_DOSYA, 'utf8')) }; } catch (e) {}
+const esKaydet = () => { try { fs.writeFileSync(ESL_DOSYA + '.tmp', JSON.stringify(ES)); fs.renameSync(ESL_DOSYA + '.tmp', ESL_DOSYA); } catch (e) { console.error(e); } };
+esKaydet();
+let kod = null, kodSon = 0, yanlis = 0, srv = null, srvHata = '';
+function yeniKod() { kod = String(crypto.randomInt(0, 1000000)).padStart(6, '0'); kodSon = Date.now() + 10 * 60e3; yanlis = 0; uiBildir(); }
+function ipler() { const l = []; for (const [ad, a] of Object.entries(os.networkInterfaces())) for (const x of a || []) if (x.family === 'IPv4' && !x.internal && !/^169\.254\./.test(x.address)) l.push({ ad, ip: x.address }); return l; }
+const sha = t => crypto.createHash('sha256').update(String(t)).digest();
+function sifrele(key, obj) { const iv = crypto.randomBytes(12), c = crypto.createCipheriv('aes-256-gcm', key, iv); const v = Buffer.concat([c.update(JSON.stringify(obj), 'utf8'), c.final(), c.getAuthTag()]); return { iv: iv.toString('base64'), veri: v.toString('base64') }; }
+function coz(key, p) { const iv = Buffer.from(p.iv, 'base64'), b = Buffer.from(p.veri, 'base64'); const d = crypto.createDecipheriv('aes-256-gcm', key, iv); d.setAuthTag(b.subarray(b.length - 16)); return JSON.parse(Buffer.concat([d.update(b.subarray(0, b.length - 16)), d.final()]).toString('utf8')); }
+const kodAnahtar = (k, salt) => crypto.pbkdf2Sync(String(k), String(salt), 150000, 32, 'sha256');
+function uiBildir() { if (win) win.webContents.send('esl:degisti'); }
+let istekNo = 0; const bekleyen = new Map();
+ipcMain.on('esitle:cevap', (_e, m) => { const b = bekleyen.get(m.no); if (!b) return; bekleyen.delete(m.no); m.hata ? b.rej(new Error(m.hata)) : b.res(m.r); });
+async function rendererIste(veri) {
+  if (!win) { pencere(); await new Promise(r => win.webContents.once('did-finish-load', r)); }
+  return new Promise((res, rej) => { const n = ++istekNo; bekleyen.set(n, { res, rej }); win.webContents.send('esitle:istek', { no: n, veri }); setTimeout(() => { if (bekleyen.has(n)) { bekleyen.delete(n); rej(new Error('Uygulama yanıt vermedi')); } }, 90000); });
+}
+function govde(req, sinir) { return new Promise((res, rej) => { const p = []; let n = 0; req.on('data', d => { n += d.length; if (n > sinir) { rej(new Error('çok büyük')); req.destroy(); } else p.push(d); }); req.on('end', () => { try { res(p.length ? JSON.parse(Buffer.concat(p).toString('utf8')) : {}); } catch (e) { rej(e); } }); req.on('error', rej); }); }
+function yanit(res, kodNo, obj) { const b = Buffer.from(JSON.stringify(obj)); res.writeHead(kodNo, { 'Content-Type': 'application/json; charset=utf-8', 'Content-Length': b.length, 'Cache-Control': 'no-store' }); res.end(b); }
+async function istekIsle(req, res) {
+  try {
+    const u = (req.url || '').split('?')[0];
+    if (req.method === 'GET' && u === '/ih/durum') return yanit(res, 200, { ad: 'İşte Hesap', macId: ES.macId, macAd: os.hostname().replace(/\.local$/, ''), surum: 1 });
+    if (req.method === 'POST' && u === '/ih/esle') {
+      const b = await govde(req, 10000);
+      if (!kod || Date.now() > kodSon) return yanit(res, 403, { hata: 'Eşleştirme kodunun süresi doldu. Mac\'te yeni kod alın.' });
+      if (String(b.kod || '') !== kod) { if (++yanlis >= 5) { kod = null; uiBildir(); } return yanit(res, 403, { hata: 'Eşleştirme kodu yanlış.' }); }
+      const id = String(b.cihaz?.id || crypto.randomBytes(8).toString('hex')).slice(0, 64), ad = String(b.cihaz?.ad || 'Telefon').slice(0, 60);
+      const token = crypto.randomBytes(32).toString('hex'), cevap = sifrele(kodAnahtar(kod, ES.macId), { token, macId: ES.macId, macAd: os.hostname().replace(/\.local$/, '') });
+      ES.cihazlar = ES.cihazlar.filter(c => c.id !== id).concat([{ id, ad, token, tarih: Date.now(), son: 0 }]); esKaydet(); kod = null; uiBildir();
+      return yanit(res, 200, cevap);
+    }
+    if (req.method === 'POST' && u === '/ih/esitle') {
+      const c = ES.cihazlar.find(x => x.id === String(req.headers['x-cihaz'] || ''));
+      if (!c) return yanit(res, 401, { hata: 'Bu telefon eşleştirilmemiş. Yeniden eşleştirin.' });
+      const key = sha(c.token); let v;
+      try { v = coz(key, await govde(req, 200 * 1024 * 1024)); } catch (e) { return yanit(res, 401, { hata: 'Eşleştirme geçersiz. Yeniden eşleştirin.' }); }
+      if (Math.abs(Date.now() - (+v.zaman || 0)) > 10 * 60e3) return yanit(res, 400, { hata: 'Telefonun ve Mac\'in saati birbirinden çok farklı. Saat ayarlarını kontrol edin.' });
+      const r = await rendererIste({ since: +v.since || 0, degisiklikler: v.degisiklikler || {}, cihaz: c.ad });
+      c.son = Date.now(); esKaydet(); uiBildir();
+      return yanit(res, 200, sifrele(key, r));
+    }
+    yanit(res, 404, { hata: 'Bulunamadı' });
+  } catch (e) { console.error(e); try { yanit(res, 500, { hata: e.message || String(e) }); } catch (_) {} }
+}
+function sunucu(ac) {
+  if (ac && !srv) { srvHata = ''; srv = http.createServer(istekIsle); srv.on('error', e => { srvHata = e.code === 'EADDRINUSE' ? 'Eşitleme kapısı (' + ESL_PORT + ') başka bir program tarafından kullanılıyor' : e.message; srv = null; uiBildir(); }); srv.listen(ESL_PORT, '0.0.0.0'); }
+  else if (!ac && srv) { srv.close(); srv = null; }
+}
+ipcMain.handle('esl:durum', () => ({ acik: ES.acik, calisiyor: !!srv, hata: srvHata, port: ESL_PORT, ipler: ipler(), macAd: os.hostname().replace(/\.local$/, ''), kod: kod && Date.now() < kodSon ? kod : null, kodSon, cihazlar: ES.cihazlar.map(({ id, ad, tarih, son }) => ({ id, ad, tarih, son })) }));
+ipcMain.handle('esl:ac', (_e, a) => { ES.acik = !!a; esKaydet(); sunucu(ES.acik); if (ES.acik && !ES.cihazlar.length) yeniKod(); return true; });
+ipcMain.handle('esl:kod', () => { yeniKod(); return kod; });
+ipcMain.handle('esl:sil', (_e, id) => { ES.cihazlar = ES.cihazlar.filter(c => c.id !== id); esKaydet(); uiBildir(); return true; });
 ipcMain.handle('veri:yaz', (_e, k, v) => yaz(k, v));
 ipcMain.handle('veri:bilgi', () => { const l = yedekler(); return { veri: VERI, yedek: YEDEK, sonYedek: l[l.length - 1] || null, yedekSayisi: l.length, gun: YEDEK_GUN, surum: app.getVersion(), icerik: surum(sayfa()) }; });
 ipcMain.handle('veri:guncelle', () => guncellemeYukle());
@@ -173,6 +233,7 @@ else {
     });
     try { await yedekAl(false); } catch (e) { console.error('yedek', e); }
     pencere();
+    if (ES.acik) sunucu(true);
     app.on('activate', () => { if (!BrowserWindow.getAllWindows().length) pencere(); });
   });
   app.on('window-all-closed', () => { if (process.platform !== 'darwin') app.quit(); });

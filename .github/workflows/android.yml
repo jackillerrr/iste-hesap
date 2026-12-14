@@ -1,0 +1,84 @@
+name: Android APK
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'guncelleme/index.html'
+      - 'mobil/**'
+      - '.github/workflows/android.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: android-apk
+  cancel-in-progress: false
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Android SDK lisansları
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+
+      - name: Bağımlılıklar ve program dosyası
+        working-directory: mobil
+        run: |
+          npm ci
+          node hazirla.js
+          npx cap sync android
+
+      - name: İmza anahtarı
+        env:
+          KS_B64: ${{ secrets.IH_KEYSTORE_B64 }}
+        run: |
+          if [ -n "$KS_B64" ]; then
+            echo "$KS_B64" | base64 -d > "$RUNNER_TEMP/iste-hesap.jks"
+            echo "IH_KEYSTORE=$RUNNER_TEMP/iste-hesap.jks" >> "$GITHUB_ENV"
+            echo "IH_IMZALI=1" >> "$GITHUB_ENV"
+          else
+            echo "::warning::IH_KEYSTORE_B64 gizli değeri tanımlı değil; APK deneme imzasıyla derleniyor."
+            echo "IH_IMZALI=0" >> "$GITHUB_ENV"
+          fi
+
+      - name: APK derle
+        working-directory: mobil/android
+        env:
+          IH_KS_PASS: ${{ secrets.IH_KS_PASS }}
+          IH_KEY_ALIAS: iste-hesap
+          IH_VERSION_CODE: ${{ github.run_number }}
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon assembleRelease
+
+      - name: APK dosyası
+        run: |
+          SURUM=$(grep -o 'name="ih-surum" content="[0-9]*"' guncelleme/index.html | grep -o '[0-9]*$')
+          echo "IH_SURUM=$SURUM" >> "$GITHUB_ENV"
+          cp mobil/android/app/build/outputs/apk/release/app-release.apk "IsteHesap-${SURUM}.apk"
+
+      - name: Yayınla
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: android-${{ github.run_number }}
+          name: İşte Hesap Android · sürüm ${{ env.IH_SURUM }}
+          body: |
+            Telefona kurulum: aşağıdaki **IsteHesap-${{ env.IH_SURUM }}.apk** dosyasına dokunun, indirilince açıp **Yükle** deyin.
+            Daha önce kurduysanız üzerine kurulur; kayıtlarınız silinmez.
+          files: IsteHesap-${{ env.IH_SURUM }}.apk
+          make_latest: ${{ env.IH_IMZALI == '1' }}
+          prerelease: ${{ env.IH_IMZALI != '1' }}

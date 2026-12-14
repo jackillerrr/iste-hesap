@@ -1,0 +1,17 @@
+{
+  "appId": "com.ladivu.istehesap",
+  "appName": "İşte Hesap",
+  "webDir": "www",
+  "android": {
+    "allowMixedContent": true,
+    "adjustMarginsForEdgeToEdge": "force",
+    "backgroundColor": "#f4f6f5"
+  },
+  "server": {
+    "androidScheme": "https",
+    "cleartext": true
+  },
+  "plugins": {
+    "CapacitorHttp": { "enabled": false }
+  }
+}

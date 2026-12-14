@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="ih-surum" content="6">
+<meta name="ih-surum" content="7">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>İşte Hesap</title>
 <meta name="claude:search" content="İşte Hesap: küçük işletme için bulut ön muhasebe programı. Sol menüde ana sayfa, müşteriler, tedarikçiler, ürünler, satışlar, alışlar, nakit yönetimi (hesaplar, çalışanlar, masraflar, çek ve senet portföyü), ayarlar ve raporlar bulunur. Koyu lacivert yan menü, mavi başlıklı paneller ve renkli özet kutuları olan cari hesap ve stok takip programı.">
@@ -307,6 +307,9 @@ body.kilitli>*:not(#kilit){visibility:hidden!important}#kilit{position:fixed;ins
 .gnl{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px;font-size:var(--fs-sm)}
 @media(max-width:560px){.gnc span{display:none}.gnc{padding:0 10px}}
 .ayk{display:flex;align-items:center;gap:12px;padding:10px;margin:-4px -6px;border-radius:var(--r);text-decoration:none;color:inherit}.ayk:hover{background:var(--hover)}.ayk>span:nth-child(2){flex:1;min-width:0}.ayk b{display:block;font-weight:600}.ayk small{display:block;color:var(--mute);font-size:var(--fs-xs);margin-top:2px}.ayk .ayi{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);flex:none}.ayk>.ic:last-child{color:var(--mute);width:16px;height:16px}
+.eslk{display:grid;grid-template-columns:1fr auto;gap:10px}.eslk>div{background:var(--surface-2);border:1px solid var(--border);border-radius:var(--r);padding:10px 12px}.eslk small{display:block;color:var(--mute);font-size:var(--fs-xs)}.eslk b{display:block;font-size:var(--fs-lg);font-weight:600;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.eslc{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--border)}.eslc:last-child{border-bottom:0}.eslc span{flex:1;min-width:0}.eslc b{display:block;font-size:var(--fs-sm)}.eslc small{color:var(--mute);font-size:var(--fs-xs)}
+html.tel #top{padding-top:env(safe-area-inset-top)}html.tel .usrb{max-width:110px}
 .hlist{display:flex;flex-direction:column;gap:0;max-height:min(60vh,520px);overflow:auto;padding-top:4px!important}
 .hrow{display:flex;align-items:center;gap:12px;padding:10px 2px;border-bottom:1px solid var(--border)}.hrow:last-child{border-bottom:0}
 .hrow .dt{flex:none;width:42px;height:44px;border-radius:var(--r);background:var(--surface-2);border:1px solid var(--border);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}.hrow .dt b{font-size:var(--fs-base)}.hrow .dt small{font-size:10px;color:var(--mute)}
@@ -356,7 +359,7 @@ body.kilitli>*:not(#kilit){visibility:hidden!important}#kilit{position:fixed;ins
   <header id="top"><button class="hb" id="hb" aria-label="Menüyü aç"><i data-ic="menu"></i></button><h1 id="ptitle">Ana sayfa</h1>
     <div class="tr"><a class="kur" href="#hesabim" id="kurPill" title="Kurları güncelle"></a>
       <div class="theme" id="theme" role="group" aria-label="Tema"><button data-a="tema" data-v="light" title="Açık tema" aria-label="Açık tema"><i data-ic="sun"></i></button><button data-a="tema" data-v="system" title="Sistem teması" aria-label="Sistem teması"><i data-ic="monitor"></i></button><button data-a="tema" data-v="dark" title="Koyu tema" aria-label="Koyu tema"><i data-ic="moon"></i></button></div>
-      <a class="cal" href="#takvim" title="Takvim ve hatırlatmalar"><i data-ic="calendar"></i><em id="calN" data-z="1">0</em></a><button class="gnc kont" id="gncB" data-a="gncAc" hidden title="Güncellemeleri denetle"><i data-ic="refresh"></i><span>Güncelleme denetle</span></button><div class="dd r" data-r="1"><button class="usrb" id="usrB" data-dd title="Hesabım" aria-label="Hesap menüsü"><span id="usr">Ladivu</span><i data-ic="down"></i></button><div class="ddm" id="usrM" style="min-width:260px"></div></div></div></header>
+      <a class="cal" href="#takvim" title="Takvim ve hatırlatmalar"><i data-ic="calendar"></i><em id="calN" data-z="1">0</em></a><button class="gnc kont" id="eslB" data-a="telEsitle" hidden title="Mac ile eşitle"><i data-ic="refresh"></i><span>Eşitle</span></button><button class="gnc kont" id="gncB" data-a="gncAc" hidden title="Güncellemeleri denetle"><i data-ic="refresh"></i><span>Güncelleme denetle</span></button><div class="dd r" data-r="1"><button class="usrb" id="usrB" data-dd title="Hesabım" aria-label="Hesap menüsü"><span id="usr">Ladivu</span><i data-ic="down"></i></button><div class="ddm" id="usrM" style="min-width:260px"></div></div></div></header>
   <div id="view"><div class="empty">Yükleniyor…</div></div>
 </div>
 
@@ -389,7 +392,7 @@ const trl=s=>String(s||'').toLocaleLowerCase('tr');
 const sortTR=(a,b)=>String(a.ad||'').localeCompare(String(b.ad||''),'tr');
 const DV=['TL','USD','EUR'];
 /* ================= SİMGELER ================= */
-const IP={download:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/>',refresh:'<path d="M21 12a9 9 0 1 1-2.64-6.36L21 8"/><path d="M21 3v5h-5"/>',printer:'<path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8" rx="1"/>',filedown:'<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/>',home:'<path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/>',
+const IP={mobile:'<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/>',download:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/>',refresh:'<path d="M21 12a9 9 0 1 1-2.64-6.36L21 8"/><path d="M21 3v5h-5"/>',printer:'<path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8" rx="1"/>',filedown:'<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/>',home:'<path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/>',
  users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
  building:'<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01"/>',
  user:'<circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/>',
@@ -441,6 +444,87 @@ const COLS=['cariler','hareketler','cekler','hesaplar','urunler','belgeler','aya
 const S={};for(const c of COLS)S[c]=[];
 const yerel=!(window.claude&&typeof window.claude.use==='function');
 const MS=window.isteHesapMasaustu||null;
+/* ================= Telefon ⇄ Mac eşitleme ================= */
+const TEL=!!(window.Capacitor&&typeof window.Capacitor.isNativePlatform==='function'&&window.Capacitor.isNativePlatform());
+const CP=TEL?window.Capacitor.Plugins:{};
+let dbHazirRes;const dbHazirP=new Promise(r=>dbHazirRes=r);
+/* parola: telefonda telefona özel (eşitlenmez), Mac'te şirket ayarlarında */
+const PK='isteHesap:telPin';
+const PRL=()=>{if(!TEL)return A().parola;try{return JSON.parse(localStorage.getItem(PK)||'null')}catch(_){return null}};
+async function prlYaz(v){if(!TEL)return putA({parola:v});if(v)localStorage.setItem(PK,JSON.stringify(v));else localStorage.removeItem(PK)}
+/* şifreleme (WebCrypto) — Mac tarafı Node crypto ile aynı biçimi kullanır */
+const b64e=u=>{let s='';const a=new Uint8Array(u);for(let i=0;i<a.length;i+=0x8000)s+=String.fromCharCode.apply(null,a.subarray(i,i+0x8000));return btoa(s)};
+const b64d=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function anahtarToken(t){return crypto.subtle.importKey('raw',await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)),'AES-GCM',false,['encrypt','decrypt'])}
+async function anahtarKod(k,salt){const b=await crypto.subtle.importKey('raw',new TextEncoder().encode(String(k)),'PBKDF2',false,['deriveKey']);
+  return crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:new TextEncoder().encode(String(salt)),iterations:150000},b,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+async function sifreleW(key,obj){const iv=crypto.getRandomValues(new Uint8Array(12));return {iv:b64e(iv),veri:b64e(await crypto.subtle.encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode(JSON.stringify(obj))))}}
+async function cozW(key,p){return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64d(p.iv)},key,b64d(p.veri))))}
+
+/* ---- Mac: telefondan gelen eşitleme isteğini işle ---- */
+if(MS?.esitleDinle)MS.esitleDinle(async v=>{await dbHazirP;const t=Date.now();const out=await db.esitleTopla(+v.since||0);const n=await db.esitleUygula(v.degisiklikler,true);
+  if(n)toast((v.cihaz||'Telefon')+' ile eşitlendi: '+n+' kayıt alındı');return {simdi:t,degisiklikler:out.degisiklikler,alinan:n,gonderilen:out.adet}});
+if(MS?.eslDegisti)MS.eslDegisti(()=>{if(R.v==='hesabim')eslMacCiz()});
+async function eslMacCiz(){const e=$('#eslP');if(!e||!MS?.eslDurum)return;const d=await MS.eslDurum();
+  const ip=d.ipler.map(x=>x.ip);const kodY=d.kod?d.kod.slice(0,3)+' '+d.kod.slice(3):null;
+  e.innerHTML=icx(!d.acik?`<p style="margin-top:0">Android telefonunuzdaki İşte Hesap uygulaması, bu Mac ile aynı Wi-Fi'deyken kayıtları eşitleyebilir. Kayıtlar buluta gitmez.</p><button class="btn g" data-a="eslAc" data-v="1"><i class="fa fa-check"></i> Telefon eşitlemeyi aç</button>`
+   :`${d.hata?`<div class="err" style="margin-bottom:10px">${esc(d.hata)}</div>`:''}
+   <div class="eslk"><div><small>Mac adresi</small><b>${ip.length?esc(ip.join(' · ')):'Ağ bağlantısı yok'}</b></div><div><small>Eşleştirme kodu</small><b>${kodY?esc(kodY):'—'}</b>${kodY?`<small>${Math.max(1,Math.round((d.kodSon-Date.now())/60000))} dk geçerli</small>`:''}</div></div>
+   <div class="btns" style="margin:10px 0 0"><button class="btn sm" data-a="eslKod"><i class="fa fa-refresh"></i> ${kodY?'Yeni kod':'Kod al (yeni telefon)'}</button><button class="btn sm w" data-a="eslAc" data-v="0">Eşitlemeyi kapat</button></div>
+   <div style="margin-top:14px"><div class="f" style="margin-bottom:4px">Eşleşmiş telefonlar</div>${d.cihazlar.length?d.cihazlar.map(c=>`<div class="eslc"><i class="fa fa-mobile"></i><span><b>${esc(c.ad)}</b><small>${c.son?'Son eşitleme: '+new Date(c.son).toLocaleString('tr-TR',{dateStyle:'short',timeStyle:'short'}):'Henüz eşitlenmedi'}</small></span><button class="btn sm w" data-a="eslSil" data-id="${esc(c.id)}">Kaldır</button></div>`).join(''):'<span class="mute" style="font-size:var(--fs-sm)">Henüz telefon eşleştirilmedi.</span>'}</div>
+   <p class="hint">Telefonda: Hesabım → Mac ile eşitleme bölümüne yukarıdaki adresi ve kodu girin. Mac "gelen bağlantılara izin verilsin mi?" diye sorarsa <b>İzin ver</b> deyin.</p>`)}
+
+/* ---- Telefon: Mac ile eşleştirme ve eşitleme ---- */
+const EK='isteHesap:esl';
+const eslAl=()=>{try{return JSON.parse(localStorage.getItem(EK)||'null')}catch(_){return null}};
+const eslYaz=v=>{if(v)localStorage.setItem(EK,JSON.stringify(v));else localStorage.removeItem(EK)};
+async function hIstek(url,data,basliklar,zaman){const H=CP.CapacitorHttp;if(!H)throw new Error('Bağlantı eklentisi yok');
+  const r=await H.request({url,method:data?'POST':'GET',headers:{'Content-Type':'application/json',...(basliklar||{})},data:data||undefined,connectTimeout:zaman||4000,readTimeout:120000});
+  let d=r.data;if(typeof d==='string'){try{d=JSON.parse(d)}catch(_){}}if(r.status>=400)throw new Error((d&&d.hata)||('Mac yanıtı '+r.status));return d}
+const macUrl=(ip,yol)=>'http://'+ip+':47321'+yol;
+async function macBul(c){const p=String(c.ip).split('.');if(p.length!==4)return null;const on=p.slice(0,3).join('.');let bulunan=null;const l=[];for(let i=1;i<255;i++)l.push(on+'.'+i);
+  for(let i=0;i<l.length&&!bulunan;i+=32)await Promise.all(l.slice(i,i+32).map(async ip=>{try{const d=await hIstek(macUrl(ip,'/ih/durum'),null,null,900);if(d&&d.macId===c.macId)bulunan=ip}catch(_){}}));return bulunan}
+let eslCalisiyor=false;
+async function telEsitle(sessiz){const c=eslAl();if(!c)return;if(eslCalisiyor)return;eslCalisiyor=true;eslDugme('bak');
+  try{await dbHazirP;const key=await anahtarToken(c.token);const t0=Date.now();const out=await db.esitleTopla(c.gonderim||0);
+    const govde=await sifreleW(key,{since:c.macSaat||0,degisiklikler:out.degisiklikler,zaman:Date.now()});
+    let r;try{r=await hIstek(macUrl(c.ip,'/ih/esitle'),govde,{'X-Cihaz':c.cihazId},sessiz?2500:4000)}
+    catch(e){if(/eşleştir|Eşleştirme|saati/i.test(e.message))throw e;if(sessiz)throw e;toast('Mac aranıyor…');const ip=await macBul(c);if(!ip)throw new Error('Mac bulunamadı. Mac\'te İşte Hesap açık mı, telefon aynı Wi-Fi\'de mi?');c.ip=ip;eslYaz(c);r=await hIstek(macUrl(ip,'/ih/esitle'),govde,{'X-Cihaz':c.cihazId})}
+    const v=await cozW(key,r);const n=await db.esitleUygula(v.degisiklikler,false);
+    Object.assign(c,{gonderim:t0,macSaat:v.simdi,son:Date.now()});eslYaz(c);
+    toast('Eşitlendi · '+out.adet+' kayıt gönderildi, '+n+' kayıt alındı');eslDurumYaz()}
+  catch(e){if(!sessiz)toast('Eşitlenemedi: '+(e.message||e),'err')}finally{eslCalisiyor=false;eslDugme()}}
+function eslDugme(h){const b=$('#eslB');if(!b)return;const c=eslAl();b.hidden=!TEL||!c;b.classList.toggle('don',h==='bak');b.disabled=h==='bak';const s=b.querySelector('span');if(s)s.textContent=h==='bak'?'Eşitleniyor…':'Eşitle'}
+function eslDurumYaz(){const c=eslAl();if(!TEL)return;const st=$('#status');if(st)st.textContent='Kayıtlar bu telefonda'+(c?.son?' · son eşitleme '+new Date(c.son).toLocaleString('tr-TR',{dateStyle:'short',timeStyle:'short'}):c?' · henüz eşitlenmedi':' · Mac ile eşleştirilmedi');if(R.v==='hesabim')eslTelCiz()}
+function eslTelCiz(){const e=$('#eslP');if(!e||!TEL)return;const c=eslAl();
+  e.innerHTML=icx(c?`<p style="margin-top:0"><b>${esc(c.macAd||'Mac')}</b> ile eşleşmiş.<br><span class="mute" style="font-size:var(--fs-sm)">${c.son?'Son eşitleme: '+new Date(c.son).toLocaleString('tr-TR',{dateStyle:'medium',timeStyle:'short'}):'Henüz eşitlenmedi'} · Mac adresi ${esc(c.ip)}</span></p>
+    <div class="btns" style="margin:0"><button class="btn g" data-a="telEsitle"><i class="fa fa-refresh"></i> Şimdi eşitle</button><button class="btn w" data-a="eslCoz">Eşleştirmeyi kaldır</button></div>
+    <p class="hint">Mac'le aynı Wi-Fi'deyken ve Mac'te İşte Hesap açıkken eşitler. Uygulama açılırken de kendiliğinden dener.</p>`
+   :`<p style="margin-top:0">Mac'teki İşte Hesap'ta <b>Hesabım → Telefon eşitleme</b> bölümünü açın; orada yazan adresi ve kodu buraya girin. Telefon ve Mac aynı Wi-Fi'de olmalı.</p>
+    <div class="mg"><label class="f">Mac adresi<input id="es-ip" inputmode="decimal" placeholder="192.168.1.20" value="${esc(eslAl()?.ip||'')}"></label><label class="f">Eşleştirme kodu<input id="es-kod" inputmode="numeric" maxlength="7" placeholder="123 456"></label></div>
+    ${PRL()?'':`<div class="mg"><label class="f">Telefon parolası / PIN<input id="es-p1" type="password" inputmode="numeric" placeholder="En az 4 rakam"></label><label class="f">Tekrar<input id="es-p2" type="password" inputmode="numeric"></label></div><span class="hint">Telefonda kayıtların kopyası duracağı için uygulama her açılışta bu PIN'i soracak.</span>`}
+    <div class="err" id="esErr"></div><button class="btn g" data-a="eslEsle" style="margin-top:8px"><i class="fa fa-check"></i> Eşleştir ve eşitle</button>`)}
+async function eslEsle(){const ip=$('#es-ip').value.trim(),kod=$('#es-kod').value.replace(/\D/g,''),e=$('#esErr');e.textContent='';
+  if(!/^\d{1,3}(\.\d{1,3}){3}$/.test(ip)){e.textContent='Mac adresini 192.168.1.20 biçiminde yazın.';return}if(kod.length!==6){e.textContent='6 haneli eşleştirme kodunu yazın.';return}
+  if(!PRL()){const p1=$('#es-p1').value,p2=$('#es-p2').value;if(p1.length<4){e.textContent='PIN en az 4 karakter olmalı.';return}if(p1!==p2){e.textContent='İki PIN aynı değil.';return}
+    const tuz=b64(crypto.getRandomValues(new Uint8Array(16)));await prlYaz({tuz,ozet:await parolaOzet(p1,tuz)});acik=true}
+  const b=$('[data-a=eslEsle]');b.disabled=true;b.textContent='Bağlanıyor…';
+  try{const d=await hIstek(macUrl(ip,'/ih/durum'),null,null,5000);if(!d||!d.macId)throw new Error('Bu adreste İşte Hesap bulunamadı');
+    let cid=localStorage.getItem('isteHesap:cihazId');if(!cid){cid=uid()+uid();localStorage.setItem('isteHesap:cihazId',cid)}
+    const r=await hIstek(macUrl(ip,'/ih/esle'),{kod,cihaz:{id:cid,ad:'Android telefon'}},null,5000);const v=await cozW(await anahtarKod(kod,d.macId),r);
+    eslYaz({ip,macId:v.macId,macAd:v.macAd||d.macAd,token:v.token,cihazId:cid,gonderim:0,macSaat:0,son:0});toast('Eşleştirildi, kayıtlar alınıyor…');eslDugme();await telEsitle(false)}
+  catch(x){e.textContent=/Failed|connect|timeout|Unable|refused/i.test(x.message||'')?'Mac\'e ulaşılamadı. Adres doğru mu, Mac\'te eşitleme açık mı, aynı Wi-Fi\'de misiniz?':(x.message||String(x));b.disabled=false;b.textContent='Eşleştir ve eşitle'}}
+/* dosya verme: telefonda paylaş menüsü, diğerlerinde indirme */
+async function dosyaVer(blob,ad,mesaj){if(TEL&&CP.Filesystem&&CP.Share){try{const data=await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(',')[1]);r.onerror=rej;r.readAsDataURL(blob)});
+      const path=ad.replace(/[\/\\:*?"<>|]/g,'-');await CP.Filesystem.writeFile({path,data,directory:'CACHE'});const {uri}=await CP.Filesystem.getUri({path,directory:'CACHE'});
+      await CP.Share.share({title:ad,url:uri,dialogTitle:'Kaydet veya paylaş'})}catch(e){if(!/cancel/i.test(e.message||''))toast('Paylaşılamadı: '+(e.message||e),'err')}return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=ad;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);if(mesaj)toast(mesaj)}
+if(TEL){document.documentElement.classList.add('tel');
+  try{navigator.storage?.persist?.()}catch(_){}
+  CP.App?.addListener?.('backButton',()=>{if($('#ov')?.classList.contains('on')){closeDlg();return}if(document.body.classList.contains('so')){document.body.classList.remove('so');return}if((location.hash||'#ana')!=='#ana')history.back();else CP.App.minimizeApp?.()});
+  CP.App?.addListener?.('resume',()=>{if(eslAl())telEsitle(true)});
+  dbHazirP.then(()=>{eslDurumYaz();eslDugme();if(eslAl())setTimeout(()=>telEsitle(true),1500)})}
+
 const FK='isteHesap:aktifFirma';const FIRMA=(()=>{try{return localStorage.getItem(FK)||'ana'}catch(_){return 'ana'}})();
 const cn=c=>FIRMA==='ana'?c:FIRMA+'__'+c;let FL=[];
 const loaded={};let db=null;
@@ -610,6 +694,7 @@ V.ana=()=>{
   <div class="pgh"><div><h2>Genel bakış</h2><p>${d.getDate()} ${AY[d.getMonth()]} ${d.getFullYear()}, ${GUN[d.getDay()]} · Bugün ${m(satisB)} satış, ${m(tahsilB)} tahsilat</p></div>
    <div class="qa"><button class="btn g" data-a="satisSec"><i class="fa fa-plus"></i> Yeni satış</button><button class="btn" data-a="alisSec"><i class="fa fa-truck"></i> Yeni alış</button><button class="btn" data-a="finSec" data-tip="musteri"><i class="fa fa-in"></i> Tahsilat</button><button class="btn" data-a="finSec" data-tip="tedarikci"><i class="fa fa-out"></i> Ödeme</button>
     <div class="dd r"><button class="btn" data-dd aria-label="Diğer işlemler"><i class="fa fa-bars"></i></button><div class="ddm"><a data-a="cariYeni" data-tip="musteri"><i class="fa fa-users"></i>Müşteri ekle</a><a data-a="cariYeni" data-tip="tedarikci"><i class="fa fa-industry"></i>Tedarikçi ekle</a><a data-a="urunYeni"><i class="fa fa-cube"></i>Ürün ekle</a><a data-a="masrafYeni"><i class="fa fa-receipt"></i>Masraf gir</a></div></div></div></div>
+  ${TEL&&!eslAl()?`<div class="msy" style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;padding:16px 18px;margin-bottom:16px"><div style="flex:1;min-width:220px"><b style="font-size:var(--fs-md)">Mac ile eşleştirin</b><div style="margin-top:4px;color:var(--ink-2)">Mac'teki kayıtlarınızı bu telefona almak için Mac ile eşleştirin.</div></div><a class="btn g" href="#hesabim"><i class="fa fa-refresh"></i> Eşleştir</a></div>`:''}
   ${MS&&!S.cariler.length&&!S.belgeler.length&&!S.hareketler.length?`<div class="msy" style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;padding:16px 18px;margin-bottom:16px"><div style="flex:1;min-width:240px"><b style="font-size:var(--fs-md)">Kayıtlarınızı tarayıcıdan taşıyın</b><div style="margin-top:4px;color:var(--ink-2)">Chrome'da eski <b style="color:inherit">Iste Hesap.html</b> dosyasını açın, <b style="color:inherit">Hesabım → Yedeği dosya olarak indir</b> deyin. Sonra buradaki düğmeyle o dosyayı seçin.</div></div><button class="btn g" data-a="geriYukle"><i class="fa fa-undo"></i> Yedekten geri yükle</button></div>`:''}
   ${tamam<adim.length&&!gizli?`<div class="onb"><div><h3>İşte Hesap'a hoş geldiniz</h3><p>Birkaç adımda hesaplarınızı kurun. ${tamam} / ${adim.length} tamamlandı.</p><div class="prog"><i style="width:${tamam/adim.length*100}%"></i></div><button class="btn sm ghost" data-a="onbGizle" style="margin-top:10px;padding:0">Şimdilik gizle</button></div>
     <div class="steps">${adim.map(([k,ok,h])=>`<a href="${h}" class="${ok?'ok':''}"><i class="fa fa-${ok?'circle-check':'circle'}"></i>${k}</a>`).join('')}</div></div>`:''}
@@ -891,7 +976,7 @@ function ekstreHTML(id){const c=cari(id),dv=c.doviz||'TL',st=L.eks,v=eksVeri(id,
   ${!v.rows.length?'<tr><td colspan="6" style="text-align:center;color:#777">Bu dönemde hareket yok.</td></tr>':''}</tbody>
   <tfoot><tr><td colspan="3">Dönem toplamı</td><td class="n">${nf.format(v.borc)}</td><td class="n">${nf.format(v.alacak)}</td><td class="n">${bkT(v.son)}</td></tr></tfoot></table>
   ${ay.banka?`<div style="margin-top:14px;font-size:8.5pt"><b style="font-size:7pt;color:#666;display:block;margin-bottom:2px">BANKA HESAP BİLGİLERİ</b><span style="white-space:pre-line;color:#1a1f24">${esc(ay.banka)}</span></div>`:''}`}
-function ekstreYazdir(id){const c=cari(id);if(!c)return;let p=$('#prt');if(!p){p=document.createElement('div');p.id='prt';document.body.appendChild(p)}
+function ekstreYazdir(id){if(TEL)return ekstrePDF(id);const c=cari(id);if(!c)return;let p=$('#prt');if(!p){p=document.createElement('div');p.id='prt';document.body.appendChild(p)}
   p.innerHTML=ekstreHTML(id);const t=document.title;document.title=eksAd(c);document.body.classList.add('yazdiriliyor');
   const son=()=>{document.body.classList.remove('yazdiriliyor');document.title=t;p.innerHTML='';removeEventListener('afterprint',son)};
   addEventListener('afterprint',son);setTimeout(()=>{try{window.print()}catch(e){toast('Yazdırma açılamadı','err');son()}},60)}
@@ -971,8 +1056,7 @@ function ekstrePDFBlob(id){const c=cari(id),dv=c.doviz||'TL',st=L.eks,v=eksVeri(
   if(bl.length){if(y+24+bl.length*11>ALT){d.sayfa();y=40}y+=22;d.yazi(ML,y,'BANKA HESAP BİLGİLERİ',{f:'b',sz:7,renk:MID});for(const t of bl){y+=11;d.yazi(ML,y,t,{sz:8,max:MR-ML})}}
   const top=d.sayilar;for(let k=0;k<top;k++){d.sec(k);d.cizgi(ML,d.H-38,MR,d.H-38,.5);d.yazi(ML,d.H-26,fi+' · '+c.ad,{sz:7,renk:MID,max:380});d.yazi(MR,d.H-26,'Sayfa '+(k+1)+' / '+top,{sz:7,renk:MID,hiza:'r'})}
   return d.bitir(eksAd(c))}
-function ekstrePDF(id){const c=cari(id);if(!c)return;try{const bl=ekstrePDFBlob(id);const a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download=eksAd(c)+'.pdf';document.body.appendChild(a);a.click();
-  setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);toast(MS?'PDF hazır: kaydedeceğiniz yeri seçin':'PDF indirildi: İndirilenler klasörü')}catch(e){console.error(e);toast('PDF oluşturulamadı','err')}}
+function ekstrePDF(id){const c=cari(id);if(!c)return;try{const bl=ekstrePDFBlob(id);dosyaVer(bl,eksAd(c)+'.pdf',MS?'PDF hazır: kaydedeceğiniz yeri seçin':'PDF indirildi: İndirilenler klasörü')}catch(e){console.error(e);toast('PDF oluşturulamadı','err')}}
 
 V.ekstre=id=>{const c=cari(id);if(!c)return yok();const dv=c.doviz||'TL';
   if(L.eks.id!==id){const p=L.eks.p&&L.eks.p!=='ozel'?L.eks.p:'buyil';const [b,e]=eksAr(p);L.eks={id,p,bas:b,bit:e}}
@@ -1253,10 +1337,11 @@ V.hesabim=()=>{const a=A(),lg=a.logo;return `<div class="g2" style="align-items:
   <div class="f">Tema<div style="margin-top:6px"><div class="theme seg" role="group" aria-label="Tema" style="display:inline-flex">${[['light','sun','Açık'],['system','monitor','Sistem'],['dark','moon','Koyu']].map(([k,i,t])=>`<button data-a="tema" data-v="${k}" class="${(()=>{let m='system';try{m=localStorage.getItem('isteHesap:tema')||'system'}catch(_){}return m===k?'on':''})()}" style="width:auto;padding:0 12px;gap:6px;display:inline-flex;align-items:center"><i class="fa fa-${i}"></i>${t}</button>`).join('')}</div></div></div>
   <div class="f" style="margin-bottom:0">Renk paleti<div class="palet" style="margin-top:6px">${PALET.map(([k,ad,ac,c])=>`<button data-a="palet" data-v="${k}" class="${paletAl()===k?'on':''}"><span class="sw">${c.map(x=>`<i style="background:${x}"></i>`).join('')}</span><b>${ad}</b><small>${ac}</small></button>`).join('')}</div>
   <span class="hint">Her şirket kendi rengini hatırlar; şirketler arasında geçerken hangisinde olduğunuz renkten de anlaşılır.</span></div></div></div>
-  <div class="panel"><div class="ph">Parola</div><div class="pb"><p style="margin-top:0">${a.parola?'<b style="color:var(--accent)">Parola açık.</b> Program her açılışta parola soruyor.':'Parola yok. Programı açan herkes kayıtları görebilir.'}</p>
-  <div class="btns" style="margin:0"><button class="btn ${a.parola?'w':'g'}" data-a="parola"><i class="fa fa-pencil"></i> ${a.parola?'Parolayı değiştir':'Parola belirle'}</button>${a.parola?'<button class="btn w" data-a="parolaKaldir">Parolayı kaldır</button><button class="btn w" data-a="kilitle">Şimdi kilitle</button>':''}</div></div></div>
+  <div class="panel"><div class="ph">Parola</div><div class="pb"><p style="margin-top:0">${PRL()?'<b style="color:var(--accent)">Parola açık.</b> Program her açılışta parola soruyor.':'Parola yok. Programı açan herkes kayıtları görebilir.'}</p>
+  <div class="btns" style="margin:0"><button class="btn ${PRL()?'w':'g'}" data-a="parola"><i class="fa fa-pencil"></i> ${PRL()?'Parolayı değiştir':'Parola belirle'}</button>${PRL()?'<button class="btn w" data-a="parolaKaldir">Parolayı kaldır</button><button class="btn w" data-a="kilitle">Şimdi kilitle</button>':''}</div></div></div>
   <div class="panel"><div class="ph">Döviz kurları</div><div class="pb"><div class="mg"><label class="f">USD kuru<input id="a-u" inputmode="decimal" value="${esc(nf.format(a.kurUSD))}"></label><label class="f">EUR kuru<input id="a-e" inputmode="decimal" value="${esc(nf.format(a.kurEUR))}"></label></div>
   <div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><span class="mute" style="font-size:var(--fs-xs)">Ana sayfadaki TL toplamlarında kullanılır.</span><button class="btn g" data-a="ayarKaydet"><i class="fa fa-check"></i> Kaydet</button></div></div></div>
+  ${MS?.eslDurum||TEL?`<div class="panel"><div class="ph">${TEL?'Mac ile eşitleme':'Telefon eşitleme'}</div><div class="pb" id="eslP"><span class="mute">Yükleniyor…</span></div></div>`:''}
   <div class="panel"><div class="ph dk">Yedek</div><div class="pb">${MS?`<div class="msy" id="msy"><b>Otomatik yedek açık.</b> Program her gün ve kapanırken tüm kayıtların kopyasını alır; son 30 gün saklanır.<div id="msyB" class="mute" style="font-size:var(--fs-xs);margin-top:4px"></div><div class="btns" style="margin:8px 0 0"><button class="btn sm" data-a="msYedek"><i class="fa fa-check"></i> Şimdi yedek al</button><button class="btn sm" data-a="msKlasor" data-v="yedek">Yedek klasörünü aç</button><button class="btn sm" data-a="msKlasor" data-v="veri">Veri klasörünü aç</button>${MS.gunDenetle?'<button class="btn sm" data-a="gncDen"><i class="fa fa-refresh"></i> Güncellemeleri denetle</button>':''}${MS.guncelle?'<button class="btn sm" data-a="msGuncel">Dosyadan güncelleme yükle</button>':''}</div></div>`:''}<p style="margin-top:0">Tüm kayıtlarınızı bir yedek dosyası olarak saklayabilir, başka bir bilgisayara taşıyabilirsiniz.</p><div class="btns" style="margin:0">${yerel?'<button class="btn" data-a="yedekIndir"><i class="fa fa-upload"></i> Yedeği dosya olarak indir</button>':''}<button class="btn" data-a="yedek"><i class="fa fa-files-o"></i> Tüm verileri kopyala</button><button class="btn" data-a="geriYukle"><i class="fa fa-undo"></i> Yedekten geri yükle</button></div>
   <p class="mute" style="font-size:var(--fs-xs)">${S.cariler.length} cari · ${S.belgeler.length} belge · ${S.hareketler.length} hareket · ${S.cekler.length} çek/senet · ${S.urunler.length} ürün · ${(S.notlar||[]).length} not</p></div></div></div></div>`};
 async function isyeriKaydet(){const g=id=>$('#'+id).value.trim();
@@ -1297,46 +1382,49 @@ async function kirpKaydet(){const sx=K.x/K.sc,sy=K.y/K.sc,sw=Math.max(1,K.w/K.sc
 const b64=u=>btoa(String.fromCharCode(...new Uint8Array(u)));
 async function parolaOzet(p,tuz){if(!crypto?.subtle)throw new Error('Bu tarayıcı parola özelliğini desteklemiyor');const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(p),'PBKDF2',false,['deriveBits']);
   return b64(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:Uint8Array.from(atob(tuz),c=>c.charCodeAt(0)),iterations:150000},k,256))}
-async function parolaDogru(p){const pr=A().parola;if(!pr)return true;try{return await parolaOzet(p,pr.tuz)===pr.ozet}catch(e){return false}}
-function parolaModal(){const var_=!!A().parola;openDlg(mHead(var_?'Parolayı değiştir':'Parola belirle')+`<div class="mb">
+async function parolaDogru(p){const pr=PRL();if(!pr)return true;try{return await parolaOzet(p,pr.tuz)===pr.ozet}catch(e){return false}}
+function parolaModal(){const var_=!!PRL();openDlg(mHead(var_?'Parolayı değiştir':'Parola belirle')+`<div class="mb">
   ${var_?'<label class="f">Mevcut parola<input type="password" id="p-0" autocomplete="current-password"></label>':''}
   <label class="f">Yeni parola<input type="password" id="p-1" autocomplete="new-password"></label><label class="f">Yeni parola (tekrar)<input type="password" id="p-2" autocomplete="new-password"></label>
   <span class="hint">${var_?'Parolayı kaldırmak için sadece mevcut parolayı yazıp sol alttaki <b>Parolayı kaldır</b> düğmesine basın. ':''}En az 4 karakter. Program her açıldığında bu parola sorulur. Parolayı unutursanız programı açamazsınız; bir yere not edin.</span><div class="err" id="fErr"></div></div>
   <div class="mf">${var_?'<button class="btn x" data-a="parolaKaldirOk" style="margin-right:auto" title="Mevcut parolayı yazıp basın"><i class="fa fa-trash"></i> Parolayı kaldır</button>':''}<button class="btn w" data-a="kapat">Vazgeç</button><button class="btn g" data-a="parolaKaydet">Kaydet</button></div>`)}
 async function parolaKaydet(){const e=$('#fErr'),p1=$('#p-1').value,p2=$('#p-2').value;
-  if(A().parola&&!(await parolaDogru($('#p-0').value))){e.textContent='Mevcut parola yanlış.';return}
+  if(PRL()&&!(await parolaDogru($('#p-0').value))){e.textContent='Mevcut parola yanlış.';return}
   if(p1.length<4){e.textContent='Parola en az 4 karakter olmalı.';return}if(p1!==p2){e.textContent='İki parola aynı değil.';return}
   const tuz=b64(crypto.getRandomValues(new Uint8Array(16)));let ozet;try{ozet=await parolaOzet(p1,tuz)}catch(x){e.textContent=x.message;return}
-  if(await safe(()=>putA({parola:{tuz,ozet}}),'Parola kaydedildi')){acik=true;closeDlg()}}
+  if(await safe(()=>prlYaz({tuz,ozet}),'Parola kaydedildi')){acik=true;closeDlg()}}
 function parolaKaldirModal(){openDlg(mHead('Parolayı kaldır')+`<div class="mb"><label class="f">Mevcut parola<input type="password" id="p-0" autocomplete="current-password"></label><div class="err" id="fErr"></div></div>
   <div class="mf"><button class="btn w" data-a="kapat">Vazgeç</button><button class="btn x" data-a="parolaKaldirOk">Parolayı kaldır</button></div>`)}
 async function parolaKaldir(){const p0=$('#p-0').value;if(!p0){$('#fErr').textContent='Önce mevcut parolayı yazın.';$('#p-0').focus();return}if(!(await parolaDogru(p0))){$('#fErr').textContent='Mevcut parola yanlış.';return}
-  if(await safe(()=>putA({parola:null}),'Parola kaldırıldı'))closeDlg()}
+  if(await safe(()=>prlYaz(null),'Parola kaldırıldı'))closeDlg()}
 
 /* kilit ekranı */
 let acik=false;
 /* otomatik güncelleme (masaüstü uygulaması) */
 let GNC=null,gncZamanlayici=null;
-async function gncDenetle(sessiz){if(!MS?.gunDenetle)return;let d;try{d=await MS.gunDenetle()}catch(e){d={hata:String(e)}}
+const GH_SAYFA='https://github.com/jackillerrr/iste-hesap/releases/latest';
+async function telGunDenetle(){const r=await hIstek('https://raw.githubusercontent.com/jackillerrr/iste-hesap/main/guncelleme/surum.json?t='+Date.now(),null,null,6000);
+  const simdi=+(document.querySelector('meta[name=ih-surum]')?.content||0);return {var:+r.surum>simdi,simdi,yeni:+r.surum,tarih:r.tarih||'',notlar:Array.isArray(r.notlar)?r.notlar.map(String).slice(0,30):[],tel:true}}
+async function gncDenetle(sessiz){if(!MS?.gunDenetle&&!TEL)return;let d;try{d=TEL?await telGunDenetle():await MS.gunDenetle()}catch(e){d={hata:String(e)}}
   if(d.hata){if(!sessiz)toast('Güncelleme denetlenemedi. İnternet bağlantınızı kontrol edin.','err');return}
   GNC=d;gncDugme(d.var?'var':'yok')
   if(!sessiz){if(d.var)gncAc();else toast('Program güncel (sürüm '+d.simdi+')')}}
-function gncDugme(h){const b=$('#gncB');if(!b||!MS?.gunDenetle)return;b.hidden=h!=='var';b.classList.toggle('kont',h!=='var');b.classList.toggle('don',h==='bak');b.disabled=h==='bak';
+function gncDugme(h){const b=$('#gncB');if(!b||!(MS?.gunDenetle||TEL))return;b.hidden=h!=='var';b.classList.toggle('kont',h!=='var');b.classList.toggle('don',h==='bak');b.disabled=h==='bak';
   b.title=h==='var'?'Programın yeni sürümü hazır':'Güncellemeleri denetle';const sv=b.querySelector('svg');if(sv&&typeof ic==='function'){const t=document.createElement('span');t.innerHTML=ic(h==='var'?'download':'refresh');const yeni=t.firstElementChild;if(yeni)sv.replaceWith(yeni)}b.querySelector('span').textContent=h==='var'?'Güncelleme var':h==='bak'?'Denetleniyor…':'Güncelleme denetle'}
 async function gncTikla(){if(GNC?.var){gncAc();return}gncDugme('bak');const t=Date.now();await gncDenetle(false);await new Promise(r=>setTimeout(r,Math.max(0,600-(Date.now()-t))));gncDugme(GNC?.var?'var':'yok')}
-function gncIlk(){if(!MS?.gunDenetle||gncZamanlayici)return;gncDugme('yok');setTimeout(()=>gncDenetle(true),4000);gncZamanlayici=setInterval(()=>gncDenetle(true),6*3600e3)}
+function gncIlk(){if(!(MS?.gunDenetle||TEL)||gncZamanlayici)return;gncDugme('yok');setTimeout(()=>gncDenetle(true),4000);gncZamanlayici=setInterval(()=>gncDenetle(true),6*3600e3)}
 function gncAc(){const d=GNC;if(!d||!d.var){gncDenetle(false);return}
   openDlg(mHead('Yeni sürüm hazır')+`<div class="mb"><p style="margin-top:0">Yüklü sürüm <b>${d.simdi}</b> → yeni sürüm <b>${d.yeni}</b>${d.tarih?` <span class="mute">(${esc(fd(d.tarih))})</span>`:''}</p>
   ${d.notlar.length?`<div class="f" style="margin-bottom:6px">Bu sürümde neler var</div><ul class="gnl">${d.notlar.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
-  ${d.uygulamaGerekli?`<div class="msy" style="margin-top:12px">Bu güncelleme için uygulamanın yeni sürümünü (${esc(d.enAzUygulama)}) bir kez elle kurmanız gerekiyor.</div>`:'<p class="hint">Güncellemeden önce kayıtlarınızın yedeği otomatik alınır. Kayıtlarınız değişmez.</p>'}
-  <div class="err" id="fErr"></div></div><div class="mf"><button class="btn w" data-a="kapat">Sonra</button>${d.uygulamaGerekli?'<button class="btn g" data-a="gncSayfa">İndirme sayfasını aç</button>':'<button class="btn g" data-a="gncKur" id="gncK"><i class="fa fa-download"></i> Şimdi güncelle</button>'}</div>`)}
+  ${d.tel?`<div class="msy" style="margin-top:12px">Yeni sürümü kurmak için açılan sayfadan <b>IsteHesap…apk</b> dosyasını indirip açın. Kayıtlarınız silinmez. Önce eşitlemeniz iyi olur.</div>`:d.uygulamaGerekli?`<div class="msy" style="margin-top:12px">Bu güncelleme için uygulamanın yeni sürümünü (${esc(d.enAzUygulama)}) bir kez elle kurmanız gerekiyor.</div>`:'<p class="hint">Güncellemeden önce kayıtlarınızın yedeği otomatik alınır. Kayıtlarınız değişmez.</p>'}
+  <div class="err" id="fErr"></div></div><div class="mf"><button class="btn w" data-a="kapat">Sonra</button>${d.uygulamaGerekli||d.tel?'<button class="btn g" data-a="gncSayfa">İndirme sayfasını aç</button>':'<button class="btn g" data-a="gncKur" id="gncK"><i class="fa fa-download"></i> Şimdi güncelle</button>'}</div>`)}
 async function gncKur(){const b=$('#gncK');if(b){b.disabled=true;b.textContent='İndiriliyor…'}const r=await MS.gunKur();
   if(!r.ok){$('#fErr').textContent=r.hata||'Güncellenemedi';if(b){b.disabled=false;b.textContent='Tekrar dene'}}else if(b)b.textContent='Yükleniyor…'}
 async function msBilgi(){const e=$('#msyB');if(!MS||!e)return;try{const b=await MS.bilgi();e.textContent='Program sürümü '+(b.icerik||'-')+' · '+(b.sonYedek?'Son yedek: '+fd(b.sonYedek)+' · ':'')+b.yedekSayisi+' günlük yedek var · Veri klasörü: '+b.veri}catch(_){}}
-function kilitGerek(){return !!A().parola&&!acik}
+function kilitGerek(){return !!PRL()&&!acik}
 function kilitGoster(){let k=$('#kilit');document.body.classList.add('kilitli');if(k)return;const a=A();
   k=document.createElement('div');k.id='kilit';k.innerHTML=icx(`<form class="kl" onsubmit="return false">${a.logo?.src?`<img src="${a.logo.src}" alt="">`:`<div class="kl-f">${esc(a.firma)}</div>`}
-  <p class="mute">Devam etmek için parolanızı girin.</p><input type="password" id="kl-p" autocomplete="current-password" placeholder="Parola" aria-label="Parola"><div class="err" id="kl-e"></div>
+  <p class="mute">Devam etmek için ${TEL?"PIN'inizi":"parolanızı"} girin.</p><input type="password" id="kl-p" autocomplete="current-password" ${TEL?'inputmode="numeric"':''} placeholder="${TEL?'PIN':'Parola'}" aria-label="Parola"><div class="err" id="kl-e"></div>
   <button class="btn g" data-a="kilitAc" style="width:100%;justify-content:center;height:40px"><i class="fa fa-check"></i> Aç</button><small class="mute">İşte Hesap</small></form>`);
   document.body.appendChild(k);setTimeout(()=>$('#kl-p')?.focus(),50)}
 async function kilitAc(){const i=$('#kl-p');if(!i)return;if(await parolaDogru(i.value)){acik=true;$('#kilit')?.remove();document.body.classList.remove('kilitli');render();if(hatBekliyor){hatBekliyor=false;setTimeout(hatirlatIlk,300)}}
@@ -1346,13 +1434,13 @@ let hatBekliyor=false;
 
 /* ================= Şirketler (her şirketin kayıtları ayrı) ================= */
 let firmaKontrolEdildi=false;
-async function firmaKontrol(){if(firmaKontrolEdildi||!db||!COLS.every(k=>loaded[k]))return;firmaKontrolEdildi=true;
+async function firmaKontrol(){if(firmaKontrolEdildi||!db||!COLS.every(k=>loaded[k]))return;if(TEL&&!eslAl()?.son)return;firmaKontrolEdildi=true;
   const ad=A().firma,f=FL.find(x=>x.id===FIRMA);if(!f||f.ad!==ad){try{await db.doc('firmalar/'+FIRMA).set({...(f||{}),id:FIRMA,ad,zaman:f?.zaman||Date.now()})}catch(e){console.error(e)}}}
 function firmalar(){const l=[...FL];if(!l.some(f=>f.id===FIRMA))l.push({id:FIRMA,ad:A().firma,zaman:0});
   return l.map(f=>f.id===FIRMA?{...f,ad:A().firma}:f).sort((a,b)=>(a.zaman||0)-(b.zaman||0))}
 function usrMenu(){const a=A();return `<div class="dh">Şirketler</div>${firmalar().map(f=>`<a class="fl${f.id===FIRMA?' on':''}" ${f.id===FIRMA?'href="#hesabim"':`data-a="firmaSec" data-v="${esc(f.id)}"`}><span class="fi">${esc(bas(f.ad))}</span><span>${esc(f.ad)}</span></a>`).join('')}
   <a data-a="firmaYeni"><i class="fa fa-plus"></i>Yeni şirket ekle</a><hr>
-  <a href="#hesabim"><i class="fa fa-user"></i>Hesabım</a><a href="#tanimlar"><i class="fa fa-sliders"></i>Tanımlar</a>${MS?.gunDenetle?'<a data-a="gncMenu"><i class="fa fa-refresh"></i>Güncelleme denetle</a>':''}<a data-a="parola"><i class="fa fa-pencil"></i>${a.parola?'Parolayı değiştir':'Parola belirle'}</a>${a.parola?'<a data-a="kilitle"><i class="fa fa-power-off"></i>Kilitle</a>':''}`}
+  <a href="#hesabim"><i class="fa fa-user"></i>Hesabım</a><a href="#tanimlar"><i class="fa fa-sliders"></i>Tanımlar</a>${MS?.gunDenetle||TEL?'<a data-a="gncMenu"><i class="fa fa-refresh"></i>Güncelleme denetle</a>':''}<a data-a="parola"><i class="fa fa-pencil"></i>${PRL()?'Parolayı değiştir':'Parola belirle'}</a>${PRL()?'<a data-a="kilitle"><i class="fa fa-power-off"></i>Kilitle</a>':''}`}
 function firmaSec(id){try{localStorage.setItem(FK,id)}catch(e){toast('Şirket değiştirilemedi: tarayıcı hafızasına yazılamıyor','err');return}
   document.body.classList.remove('hazir');location.hash='#ana';location.reload()}
 function firmaYeniModal(){openDlg(mHead('Yeni şirket ekle')+`<div class="mb">
@@ -1516,10 +1604,17 @@ document.addEventListener('click',async e=>{
     case 'msKlasor':if(MS)MS.klasorAc(D.v);break;
     case 'msGuncel':if(MS?.guncelle)MS.guncelle();break;
     case 'gncDen':gncDenetle(false);break;
+    case 'eslAc':await MS.eslAc(D.v==='1');eslMacCiz();break;
+    case 'eslKod':await MS.eslKod();eslMacCiz();break;
+    case 'eslSil':await MS.eslSil(id);eslMacCiz();toast('Telefonun eşleştirmesi kaldırıldı');break;
+    case 'telEsitle':telEsitle(false);break;
+    case 'eslEsle':eslEsle();break;
+    case 'eslCoz':openDlg(mHead('Eşleştirmeyi kaldır')+`<div class="mb">Bu telefonun Mac ile eşleştirmesi kaldırılsın mı? Telefondaki kayıtlar silinmez; yeniden eşleştirmek için Mac'ten yeni kod almanız gerekir.</div><div class="mf"><button class="btn w" data-a="kapat">Vazgeç</button><button class="btn x" data-a="eslCozOk">Kaldır</button></div>`);break;
+    case 'eslCozOk':eslYaz(null);closeDlg();eslDugme();eslDurumYaz();render();break;
     case 'gncAc':gncTikla();break;
     case 'gncMenu':gncTikla();break;
     case 'gncKur':gncKur();break;
-    case 'gncSayfa':if(MS?.gunSayfa)MS.gunSayfa();break;
+    case 'gncSayfa':if(MS?.gunSayfa)MS.gunSayfa();else if(TEL)window.open(GH_SAYFA,'_blank');break;
     case 'msYedek':if(MS){const h=await MS.yedekAl();toast(h?'Yedek alındı: '+h:'Yedeklenecek kayıt yok');msBilgi()}break;
     case 'logoKirp':if(A().logo?.src)kirpAc(A().logo.src);break;
     case 'kirpOto':kirpOto();break;
@@ -1663,7 +1758,7 @@ document.addEventListener('click',async e=>{
         if(sil){const keep=new Set(arr.map(v=>v.id));for(const x of S[c])if(!keep.has(x.id))await del(c,x.id)}
         for(let k=0;k<arr.length;k+=8){await Promise.all(arr.slice(k,k+8).map(v=>put(c,v)));n+=Math.min(8,arr.length-k);btn.textContent=nf.format(n/Math.max(top,1)*100).replace(/,\d+$/,'')+'%'}}});
       if(ok){GY=null;closeDlg();toast(nf.format(n).replace(/,00$/,'')+' kayıt yüklendi')}else{btn.disabled=false;btn.textContent='Yükle'}break}
-    case 'yedekIndir':{const o={};for(const c of COLS)o[c]=S[c];const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(o)],{type:'application/json'}));a.download='iste-hesap-yedek-'+today()+'.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);toast(MS?'Yedek dosyası hazır: kaydedeceğiniz yeri seçin':'Yedek dosyası indirildi');break}
+    case 'yedekIndir':{const o={};for(const c of COLS)o[c]=S[c];dosyaVer(new Blob([JSON.stringify(o)],{type:'application/json'}),'iste-hesap-yedek-'+today()+'.json',MS?'Yedek dosyası hazır: kaydedeceğiniz yeri seçin':'Yedek dosyası indirildi');break}
     case 'yedek':{const o={};for(const c of COLS)o[c]=S[c];kopyala(JSON.stringify(o),'Tüm veriler kopyalandı');break}
     case 'kopyalaTablo':{const t=$('#kt');if(!t){toast('Kopyalanacak tablo yok','err');break}kopyala([...t.rows].map(r=>[...r.cells].map(c=>c.innerText.replace(/\s+/g,' ').trim()).join('\t')).join('\n'),'Tablo kopyalandı, Excel\'e yapıştırabilirsiniz');break}
   }
@@ -1729,7 +1824,7 @@ function baslik(){const cr=(a,b)=>`<span class="mute" style="font-weight:500">${
   if(v==='rapor'){if(R.id==='finans')return 'Finansal raporlar';if(R.id==='satis')return 'Satış raporları';const x=[...TF,...TS].find(y=>y[0]===R.id);return cr('Raporlar',x?x[1]:'Rapor')}return 'İşte Hesap'}
 function soft(){if($('#ov').classList.contains('on')||(R.v==='belge'&&E)||(R.v==='finans'&&P)){pending=true;return}render()}
 function render(){
-  pending=false;calc();const a=A();$('#sideFirma').textContent=a.firma;$('#usr').textContent=a.firma;if(R.v==='hesabim'&&MS)setTimeout(msBilgi,0);$('#usrM').innerHTML=icx(usrMenu());if(kilitGerek())kilitGoster();document.title='İşte Hesap · '+a.firma;
+  pending=false;calc();const a=A();$('#sideFirma').textContent=a.firma;$('#usr').textContent=a.firma;if(R.v==='hesabim'&&MS)setTimeout(msBilgi,0);if(R.v==='hesabim'){if(MS)setTimeout(eslMacCiz,0);if(TEL)setTimeout(eslTelCiz,0)}eslDugme();$('#usrM').innerHTML=icx(usrMenu());if(kilitGerek())kilitGoster();document.title='İşte Hesap · '+a.firma;
   $('#kurPill').innerHTML=`<span>USD <b>${nf.format(a.kurUSD)}</b></span><i></i><span>EUR <b>${nf.format(a.kurEUR)}</b></span>`;
 
   const cn=hatirlatmalar().length;$('#calN').textContent=cn>99?'99+':cn;$('#calN').dataset.z=cn?'0':'1';
@@ -1756,11 +1851,21 @@ async function localDB(){const K='isteHesap:';const mem={};const ls={};let idb=n
   const iput=MS?(k,v)=>MS.yaz(k,v):(k,v)=>new Promise((res,rej)=>{try{const t=idb.transaction('kv','readwrite');t.objectStore('kv').put(v,k);t.oncomplete=()=>res();t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error||new Error('yazma iptal edildi'))}catch(e){rej(e)}});
   for(const c of [...COLS.map(cn),'firmalar']){let v=(idb||MS)?await iget(c):undefined;if(v===undefined&&!MS){try{v=JSON.parse(localStorage.getItem(K+c)||'{}')}catch(_){v={}}if(idb&&Object.keys(v).length){try{await iput(c,v)}catch(_){}}}mem[c]=v||{}}
   const wr=async c=>{if(idb||MS){await iput(c,mem[c])}else{try{localStorage.setItem(K+c,JSON.stringify(mem[c]))}catch(e){throw new Error('Tarayıcı hafızası doldu ('+e.message+')')}}};
-  const snap=c=>({docs:Object.entries(mem[c]||{}).map(([id,v])=>({id,data:()=>v})),metadata:{fromCache:false}});
+  const snap=c=>({docs:Object.entries(mem[c]||{}).filter(([,v])=>!(v&&v._sil)).map(([id,v])=>({id,data:()=>v})),metadata:{fromCache:false}});
+  const zd=v=>{const t=Date.now();return {...v,_z:t,_m:t}};
   const fire=c=>(ls[c]||[]).forEach(f=>f(snap(c)));
   return {tur:MS?'dosya':idb?'idb':'ls',collection:c=>({onSnapshot:f=>{(ls[c]=ls[c]||[]).push(f);setTimeout(()=>f(snap(c)),0);return()=>{}}}),
-    doc:p=>{const [c,id]=p.split('/');mem[c]=mem[c]||{};return {set:async v=>{mem[c][id]=v;await wr(c);setTimeout(()=>fire(c),0)},delete:async()=>{delete mem[c][id];await wr(c);setTimeout(()=>fire(c),0)}}},
-    bulk:async(c,arr,yerine)=>{if(yerine||!mem[c])mem[c]={};for(const v of arr)mem[c][v.id]=v;await wr(c);setTimeout(()=>fire(c),0)}}}
+    doc:p=>{const [c,id]=p.split('/');mem[c]=mem[c]||{};return {set:async v=>{mem[c][id]=zd(v);await wr(c);setTimeout(()=>fire(c),0)},delete:async()=>{if(mem[c][id])mem[c][id]=zd({id,_sil:1});await wr(c);setTimeout(()=>fire(c),0)}}},
+    bulk:async(c,arr,yerine)=>{if(!mem[c])mem[c]={};const yeni=new Set(arr.map(v=>String(v.id)));
+      if(yerine)for(const id of Object.keys(mem[c]))if(!yeni.has(id)&&!mem[c][id]?._sil)mem[c][id]=zd({id,_sil:1});
+      for(const v of arr)mem[c][v.id]=zd(v);await wr(c);setTimeout(()=>fire(c),0)},
+    /* eşitleme: since'ten sonra bu cihazda değişen kayıtlar (tüm şirketler) */
+    anahtarlar:async()=>{let l=[];try{l=MS?await MS.anahtarlar():idb?await new Promise(res=>{const q=idb.transaction('kv').objectStore('kv').getAllKeys();q.onsuccess=()=>res(q.result||[]);q.onerror=()=>res([])}):[]}catch(_){}return [...new Set([...l.map(String),...Object.keys(mem)])]},
+    esitleTopla:async function(since){const out={};let n=0;for(const k of await this.anahtarlar()){const o=mem[k]||await iget(k)||{};const l=Object.values(o).filter(v=>v&&(!(since>0)||(+v._m||0)>=since));if(l.length){out[k]=l;n+=l.length}}return {degisiklikler:out,adet:n}},
+    /* gelen kayıtları birleştir: aynı kayıtta en son değiştirilen (_z) kazanır */
+    esitleUygula:async function(gelen,yerelM){let n=0;for(const [k,l] of Object.entries(gelen||{})){if(!Array.isArray(l)||!l.length)continue;const ac=k in mem;const o=ac?mem[k]:(await iget(k)||{});let d=0;
+        for(const v of l){if(!v||v.id==null)continue;const e=o[v.id];if(!e||(+v._z||0)>(+e._z||0)){o[v.id]={...v,_m:yerelM?Date.now():0};d++}}
+        if(d){n+=d;if(ac){await wr(k);setTimeout(()=>fire(k),0)}else await iput(k,o)}}return n}}}
 (yerel?localDB():window.claude.use('db')).then(d=>{
   if(yerel){clearTimeout(tm);st.textContent=MS?'Kayıtlar bu bilgisayarda, İşte Hesap veri klasöründe · her gün otomatik yedek':'Kayıtlar bu bilgisayarda, bu tarayıcıda tutuluyor'+(d&&d.tur==='ls'?' (sınırlı hafıza)':'')}
   if(!d){clearTimeout(tm);st.innerHTML='<b class="neg">Kayıtlara ulaşılamadı.</b> Claude hesabınızla giriş yaparak açın. ·';$('#view').innerHTML='<div class="wrap empty">Kayıtlara ulaşılamadı. Bu sayfayı Claude hesabınızla giriş yapmış olarak açın.</div>';return}
@@ -1770,7 +1875,7 @@ async function localDB(){const K='isteHesap:';const mem={};const ls={};let idb=n
     db.collection(cn(col)).onSnapshot(snap=>{
       S[col]=snap.docs.map(x=>{const v=x.data();return {...v,id:v.id||x.id}});
       if(!snap.metadata?.fromCache)loaded[col]=true;
-      if(col==='ayarlar')document.body.classList.add('hazir');if(COLS.every(k=>loaded[k])){gncIlk();if(!yerel){clearTimeout(tm);st.textContent=''}setTimeout(hatirlatIlk,500);firmaKontrol()}
+      if(col==='ayarlar')document.body.classList.add('hazir');if(COLS.every(k=>loaded[k])){dbHazirRes();gncIlk();if(!yerel){clearTimeout(tm);st.textContent=''}setTimeout(hatirlatIlk,500);firmaKontrol()}
       clearTimeout(render.t);render.t=setTimeout(soft,30);
     },err=>{console.error(err);st.textContent='Okuma hatası: '+(err.message||err)});
   }

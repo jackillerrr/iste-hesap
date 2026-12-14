@@ -8,6 +8,7 @@ Ladivu için ön muhasebe programı (cari hesaplar, satış/alış, kasa-banka, 
   - `index.html` programın kendisi (tek dosya, çevrimdışı çalışır).
   - `surum.json` en son sürümün numarası, tarihi, sha256 özeti ve notları. Uygulama açılışta ve 6 saatte bir bu dosyaya bakar.
 - `uygulama/` – Mac/Windows masaüstü kabuğu (Electron): pencere, menüler, veri klasörü, günlük otomatik yedek, güncelleme indirme.
+- `mobil/` – Android uygulaması (Capacitor). `guncelleme/index.html` her değiştiğinde GitHub Actions APK derleyip **Releases** sayfasına koyar.
 - `yayinla.py` – Yeni sürüm yayınlarken `surum.json` dosyasını üretir.
 
 ## Kayıtlar nerede?
@@ -23,3 +24,7 @@ Müşteri, satış, kasa vb. kayıtlar **bu depoda değil**, kullanıcının bil
 3. Değişiklikleri `main` dalına gönderin. Uygulamalar birkaç dakika içinde "Güncelleme var" düğmesini gösterir.
 
 Uygulama kabuğunda (uygulama/) değişiklik gerekiyorsa `surum.json` içindeki `enAzUygulama` alanı yükseltilir; eski kabuklar o güncellemeyi kurmak yerine indirme sayfasını önerir.
+
+## Android APK imzası
+
+APK, depo ayarlarındaki iki gizli değerle imzalanır: `IH_KEYSTORE_B64` (imza anahtarının base64 hali) ve `IH_KS_PASS` (parolası). Bunlar tanımlı değilse derleme deneme imzasıyla yapılır ve sürüm "ön sürüm" olarak işaretlenir.
