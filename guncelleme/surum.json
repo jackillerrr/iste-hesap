@@ -1,11 +1,11 @@
 {
-  "surum": 5,
+  "surum": 6,
   "tarih": "2026-12-14",
   "dosya": "index.html",
-  "sha256": "e0cb483850f711a5f01b74dfe17382a6f81b692c3486eb76cd7820144cecb73b",
+  "sha256": "134e10eb649251922772ccd713ddd5131644e180ad8e43dfea66e4fa2f2174d4",
   "enAzUygulama": "1.2.0",
   "notlar": [
     "Yan menüdeki Ayarlar bölümü kaldırıldı",
-    "Tanımlar artık Hesabım sayfasında ve Ladivu menüsünde"
+    "Tanımlar sağ üstteki Ladivu menüsüne taşındı (Yeni şirket ekle ve Hesabım ile birlikte)"
   ]
 }
