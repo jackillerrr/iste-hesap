@@ -1,4 +1,4 @@
-// Programın tek dosyalık sürümünü (guncelleme/index.html) Android uygulamasının web klasörüne kopyalar.
+// İşte Hesap: Programın tek dosyalık sürümünü (guncelleme/index.html) Android uygulamasının web klasörüne kopyalar.
 const fs = require('fs'), path = require('path');
 const kaynak = path.join(__dirname, '..', 'guncelleme', 'index.html');
 fs.mkdirSync(path.join(__dirname, 'www'), { recursive: true });
