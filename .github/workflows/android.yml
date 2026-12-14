@@ -67,7 +67,7 @@ jobs:
 
       - name: APK dosyası
         run: |
-          SURUM=$(grep -o 'name="ih-surum" content="[0-9]*"' guncelleme/index.html | grep -o '[0-9]*$')
+          SURUM=$(sed -n 's/.*name="ih-surum" content="\([0-9]*\)".*/\1/p' guncelleme/index.html | head -1)
           echo "IH_SURUM=$SURUM" >> "$GITHUB_ENV"
           cp mobil/android/app/build/outputs/apk/release/app-release.apk "IsteHesap-${SURUM}.apk"
 
