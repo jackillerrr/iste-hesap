@@ -1,15 +1,13 @@
 {
-  "surum": 13,
-  "surumAdi": "1.13",
+  "surum": 14,
+  "surumAdi": "1.14",
   "tarih": "2026-12-14",
   "dosya": "index.html",
-  "sha256": "d150e639f682dbc66242ad5933c11f4c746a32cf71d44cf47d126ea70f90c2e4",
+  "sha256": "6d6a2a2f8624af7ce0e67b151a9d2ff3567905534d1450304a89b96d3b718d56",
   "enAzUygulama": "1.3.0",
   "notlar": [
-    "Ladivu menüsü: Hesabım, Görünüm, Eşleştirme",
-    "Hesabım'da sadece işyeri bilgileri, parola ve yedek",
-    "Döviz kurları TCMB'den otomatik güncellenir (üstteki kura tıklayınca hemen günceller)",
-    "Tema ve renk paleti Görünüm sayfasında",
-    "Tanımlar yeniden yan panelde"
+    "Üstteki Ladivu yazısına basınca ana sayfa açılır; menü yanındaki oktan açılır",
+    "Temalar yeniden üst çubukta (tema ve renk paleti bir arada)",
+    "Sol üstte İşte Hesap yazısı daha belirgin"
   ]
 }
