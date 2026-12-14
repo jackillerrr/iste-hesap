@@ -1,0 +1,11 @@
+{
+  "surum": 3,
+  "tarih": "2026-12-14",
+  "dosya": "index.html",
+  "sha256": "5691e1756ccbf05aa8cee5eba8d979aa863e347dde51239524363243c090c101",
+  "enAzUygulama": "1.2.0",
+  "notlar": [
+    "Masaüstü uygulamasına otomatik güncelleme eklendi",
+    "Hesap ekstresinin altındaki (B)/(A) açıklaması kaldırıldı"
+  ]
+}
