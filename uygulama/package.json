@@ -1,7 +1,7 @@
 {
   "name": "iste-hesap",
   "productName": "İşte Hesap",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "description": "İşte Hesap ön muhasebe",
   "main": "main.js",
   "author": "Ladivu",

@@ -132,7 +132,7 @@ function uiBildir() { if (win) win.webContents.send('esl:degisti'); }
 let istekNo = 0; const bekleyen = new Map();
 ipcMain.on('esitle:cevap', (_e, m) => { const b = bekleyen.get(m.no); if (!b) return; bekleyen.delete(m.no); m.hata ? b.rej(new Error(m.hata)) : b.res(m.r); });
 async function rendererIste(veri) {
-  if (!win) { pencere(); await new Promise(r => win.webContents.once('did-finish-load', r)); }
+  if (!win) { pencere(true); await new Promise(r => win.webContents.once('did-finish-load', r)); }
   return new Promise((res, rej) => { const n = ++istekNo; bekleyen.set(n, { res, rej }); win.webContents.send('esitle:istek', { no: n, veri }); setTimeout(() => { if (bekleyen.has(n)) { bekleyen.delete(n); rej(new Error('Uygulama yanıt vermedi')); } }, 90000); });
 }
 function govde(req, sinir) { return new Promise((res, rej) => { const p = []; let n = 0; req.on('data', d => { n += d.length; if (n > sinir) { rej(new Error('çok büyük')); req.destroy(); } else p.push(d); }); req.on('end', () => { try { res(p.length ? JSON.parse(Buffer.concat(p).toString('utf8')) : {}); } catch (e) { rej(e); } }); req.on('error', rej); }); }
@@ -180,15 +180,17 @@ ipcMain.handle('gun:sayfa', () => shell.openExternal(SAYFA));
 ipcMain.handle('veri:yedekAl', async () => { const h = await yedekAl(true); return h ? path.basename(h) : null; });
 ipcMain.handle('veri:klasorAc', (_e, n) => shell.openPath(n === 'yedek' ? YEDEK : VERI));
 
-let win = null;
-function pencere() {
+let win = null, cikiyor = false;
+function pencere(gizli) {
   win = new BrowserWindow({
     width: 1440, height: 920, minWidth: 900, minHeight: 600, show: false,
     title: 'İşte Hesap', backgroundColor: '#f4f6f5',
     webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, nodeIntegration: false, sandbox: true, spellcheck: false }
   });
   win.loadFile(sayfa());
-  win.once('ready-to-show', () => win.show());
+  if (!gizli) win.once('ready-to-show', () => win.show());
+  // Mac'te kapatma düğmesi pencereyi gizler; program arka planda açık kalır (eşitleme için de)
+  win.on('close', e => { if (process.platform === 'darwin' && !cikiyor) { e.preventDefault(); win.hide(); } });
   // uygulama dışına gitme yok; bağlantılar varsayılan tarayıcıda açılır
   win.webContents.setWindowOpenHandler(({ url }) => { if (/^https?:/i.test(url)) shell.openExternal(url); return { action: 'deny' }; });
   win.webContents.on('will-navigate', (e, url) => { if (!url.startsWith('file:')) { e.preventDefault(); if (/^https?:/i.test(url)) shell.openExternal(url); } });
@@ -224,7 +226,7 @@ function menu() {
 
 if (!app.requestSingleInstanceLock()) { app.quit(); }
 else {
-  app.on('second-instance', () => { if (win) { if (win.isMinimized()) win.restore(); win.focus(); } });
+  app.on('second-instance', () => { if (win) { if (win.isMinimized()) win.restore(); if (!win.isVisible()) win.show(); win.focus(); } else pencere(); });
   app.whenReady().then(async () => {
     app.setAboutPanelOptions({ applicationName: 'İşte Hesap', applicationVersion: app.getVersion(), copyright: 'Ladivu' });
     menu();
@@ -235,10 +237,9 @@ else {
     try { await yedekAl(false); } catch (e) { console.error('yedek', e); }
     pencere();
     if (ES.acik) sunucu(true);
-    app.on('activate', () => { if (!BrowserWindow.getAllWindows().length) pencere(); });
+    app.on('activate', () => { if (win) { if (!win.isVisible()) win.show(); win.focus(); } else pencere(); });
   });
   app.on('window-all-closed', () => { if (process.platform !== 'darwin') app.quit(); });
-  let cikiyor = false;
   app.on('before-quit', async e => {
     if (cikiyor) return; e.preventDefault(); cikiyor = true;
     try { await Promise.all([...sira.values()].map(p => p.catch(() => {}))); await yedekAl(true); } catch (x) { console.error(x); }
