@@ -7,6 +7,15 @@ def junitVersion = rootProject.ext.junitVersion
 def androidxJunitVersion = rootProject.ext.androidxJunitVersion
 def androidxEspressoCoreVersion = rootProject.ext.androidxEspressoCoreVersion
 
+def ihSurumAdi() {
+    def f = rootProject.file('../../guncelleme/index.html')
+    if (!f.exists()) return "1.00"
+    def m = (f.getText('UTF-8').take(4096) =~ /name="ih-surum" content="(\d+)"/)
+    if (!m.find()) return "1.00"
+    def n = m.group(1).toInteger()
+    return "${1 + n.intdiv(100)}.${String.format('%02d', n % 100)}"
+}
+
 android {
     namespace = "com.ladivu.istehesap"
     compileSdk = rootProject.ext.compileSdkVersion
@@ -14,7 +23,7 @@ android {
         applicationId "com.ladivu.istehesap"
         minSdkVersion rootProject.ext.minSdkVersion
         versionCode((System.getenv("IH_VERSION_CODE") ?: "1").toInteger())
-        versionName "1.0." + (System.getenv("IH_VERSION_CODE") ?: "0")
+        versionName ihSurumAdi()
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.

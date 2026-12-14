@@ -19,6 +19,7 @@ fs.mkdirSync(YEDEK, { recursive: true });
 /* ---- program güncellemesi: yeni index.html, imza gerektirmeden Guncelleme klasörüne konur ---- */
 const PAKET = path.join(__dirname, 'app', 'index.html');
 const GDIR = path.join(KOK, 'Guncelleme'), GUN = path.join(GDIR, 'index.html');
+const surumAd = n => { n = Math.max(0, +n || 0); return (1 + Math.floor(n / 100)) + '.' + String(n % 100).padStart(2, '0'); };
 const surumYazi = t => { const m = /name="ih-surum" content="(\d+)"/.exec(String(t).slice(0, 4096)); return m ? +m[1] : 0; };
 function surum(f) { try { const fd = fs.openSync(f, 'r'), b = Buffer.alloc(4096); fs.readSync(fd, b, 0, 4096, 0); fs.closeSync(fd); const m = /name="ih-surum" content="(\d+)"/.exec(b.toString('utf8')); return m ? +m[1] : 0; } catch (e) { return 0; } }
 function sayfa() {
@@ -55,8 +56,8 @@ async function indirKur() {
 }
 async function menudenDenetle() {
   let d; try { d = await denetle(); } catch (e) { return dialog.showMessageBox(win, { type: 'warning', message: 'Güncelleme denetlenemedi', detail: 'İnternet bağlantınızı kontrol edin. (' + e.message + ')' }); }
-  if (!d.var) return dialog.showMessageBox(win, { type: 'info', message: 'Program güncel', detail: 'Yüklü sürüm: ' + d.simdi });
-  const r = await dialog.showMessageBox(win, { type: 'info', buttons: ['Şimdi güncelle', 'Sonra'], defaultId: 0, cancelId: 1, message: 'Yeni sürüm var: ' + d.yeni, detail: d.notlar.map(x => '• ' + x).join('\n') });
+  if (!d.var) return dialog.showMessageBox(win, { type: 'info', message: 'Program güncel', detail: 'Yüklü sürüm: ' + surumAd(d.simdi) });
+  const r = await dialog.showMessageBox(win, { type: 'info', buttons: ['Şimdi güncelle', 'Sonra'], defaultId: 0, cancelId: 1, message: 'Yeni sürüm var: ' + surumAd(d.yeni), detail: d.notlar.map(x => '• ' + x).join('\n') });
   if (r.response === 0) { const s = await indirKur(); if (!s.ok) dialog.showMessageBox(win, { type: 'warning', message: 'Güncellenemedi', detail: s.hata }); }
 }
 
@@ -66,11 +67,11 @@ async function guncellemeYukle() {
   const f = r.filePaths[0], yeni = surum(f), simdi = surum(sayfa());
   let ok = false; try { const t = fs.readFileSync(f, 'utf8'); ok = yeni > 0 && t.includes('isteHesapMasaustu') && t.length > 100000; } catch (e) {}
   if (!ok) return dialog.showMessageBox(win, { type: 'warning', message: 'Bu dosya bir İşte Hesap güncellemesi değil.' });
-  if (yeni <= simdi) return dialog.showMessageBox(win, { type: 'info', message: 'Bu sürüm zaten yüklü', detail: 'Yüklü sürüm: ' + simdi + ' · Seçilen dosya: ' + yeni });
+  if (yeni <= simdi) return dialog.showMessageBox(win, { type: 'info', message: 'Bu sürüm zaten yüklü', detail: 'Yüklü sürüm: ' + surumAd(simdi) + ' · Seçilen dosya: ' + surumAd(yeni) });
   await Promise.all([...sira.values()].map(p => p.catch(() => {})));
   try { await yedekAl(true); } catch (e) {}
   fs.mkdirSync(GDIR, { recursive: true }); fs.copyFileSync(f, GUN);
-  await dialog.showMessageBox(win, { type: 'info', message: 'Güncelleme yüklendi', detail: 'Sürüm ' + simdi + ' → ' + yeni + '. Kayıtlarınız yerinde; güncellemeden önce yedek alındı.' });
+  await dialog.showMessageBox(win, { type: 'info', message: 'Güncelleme yüklendi', detail: 'Sürüm ' + surumAd(simdi) + ' → ' + surumAd(yeni) + '. Kayıtlarınız yerinde; güncellemeden önce yedek alındı.' });
   if (win) win.loadFile(sayfa());
 }
 

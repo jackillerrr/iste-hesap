@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="ih-surum" content="9">
+<meta name="ih-surum" content="10">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>İşte Hesap</title>
 <meta name="claude:search" content="İşte Hesap: küçük işletme için bulut ön muhasebe programı. Sol menüde ana sayfa, müşteriler, tedarikçiler, ürünler, satışlar, alışlar, nakit yönetimi (hesaplar, çalışanlar, masraflar, çek ve senet portföyü), ayarlar ve raporlar bulunur. Koyu lacivert yan menü, mavi başlıklı paneller ve renkli özet kutuları olan cari hesap ve stok takip programı.">
@@ -1350,7 +1350,7 @@ V.hesabim=()=>{const a=A(),lg=a.logo;return `<div class="g2" style="align-items:
   <div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><span class="mute" style="font-size:var(--fs-xs)">Ana sayfadaki TL toplamlarında kullanılır.</span><button class="btn g" data-a="ayarKaydet"><i class="fa fa-check"></i> Kaydet</button></div></div></div>
   ${MS?.eslDurum||TEL?`<div class="panel"><div class="ph">${TEL?'Mac ile eşitleme':'Telefon eşitleme'}</div><div class="pb" id="eslP"><span class="mute">Yükleniyor…</span></div></div>`:''}
   <div class="panel"><div class="ph dk">Yedek</div><div class="pb">${MS?`<div class="msy" id="msy"><b>Otomatik yedek açık.</b> Program her gün ve kapanırken tüm kayıtların kopyasını alır; son 30 gün saklanır.<div id="msyB" class="mute" style="font-size:var(--fs-xs);margin-top:4px"></div><div class="btns" style="margin:8px 0 0"><button class="btn sm" data-a="msYedek"><i class="fa fa-check"></i> Şimdi yedek al</button><button class="btn sm" data-a="msKlasor" data-v="yedek">Yedek klasörünü aç</button><button class="btn sm" data-a="msKlasor" data-v="veri">Veri klasörünü aç</button>${MS.gunDenetle?'<button class="btn sm" data-a="gncDen"><i class="fa fa-refresh"></i> Güncellemeleri denetle</button>':''}${MS.guncelle?'<button class="btn sm" data-a="msGuncel">Dosyadan güncelleme yükle</button>':''}</div></div>`:''}<p style="margin-top:0">Tüm kayıtlarınızı bir yedek dosyası olarak saklayabilir, başka bir bilgisayara taşıyabilirsiniz.</p><div class="btns" style="margin:0">${yerel?'<button class="btn" data-a="yedekIndir"><i class="fa fa-upload"></i> Yedeği dosya olarak indir</button>':''}<button class="btn" data-a="yedek"><i class="fa fa-files-o"></i> Tüm verileri kopyala</button><button class="btn" data-a="geriYukle"><i class="fa fa-undo"></i> Yedekten geri yükle</button></div>
-  <p class="mute" style="font-size:var(--fs-xs)">${S.cariler.length} cari · ${S.belgeler.length} belge · ${S.hareketler.length} hareket · ${S.cekler.length} çek/senet · ${S.urunler.length} ürün · ${(S.notlar||[]).length} not</p></div></div></div></div>`};
+  <p class="mute" style="font-size:var(--fs-xs)">İşte Hesap ${surumAd(SURUM)} · ${S.cariler.length} cari · ${S.belgeler.length} belge · ${S.hareketler.length} hareket · ${S.cekler.length} çek/senet · ${S.urunler.length} ürün · ${(S.notlar||[]).length} not</p></div></div></div></div>`};
 async function isyeriKaydet(){const g=id=>$('#'+id).value.trim();
   const ad=g('a-f')||'Firma';if(await safe(()=>putA({firma:ad,adres:g('a-adr'),tel:g('a-tel'),eposta:g('a-em'),banka:g('a-bnk')}),'İşyeri bilgileri güncellendi')){const f=FL.find(x=>x.id===FIRMA);try{await db.doc('firmalar/'+FIRMA).set({...(f||{}),id:FIRMA,ad,zaman:f?.zaman||Date.now()})}catch(e){console.error(e)}}}
 function logoYukle(f){if(!f)return;if(f.size>8e6){toast('Resim çok büyük (en fazla 8 MB)','err');return}const r=new FileReader();r.onload=()=>kirpAc(r.result);r.readAsDataURL(f)}
@@ -1409,25 +1409,27 @@ async function parolaKaldir(){const p0=$('#p-0').value;if(!p0){$('#fErr').textCo
 let acik=false;
 /* otomatik güncelleme (masaüstü uygulaması) */
 let GNC=null,gncZamanlayici=null;
+const surumAd=n=>{n=Math.max(0,+n||0);return (1+Math.floor(n/100))+'.'+String(n%100).padStart(2,'0')};
+const SURUM=+(document.querySelector('meta[name=ih-surum]')?.content||0);
 const GH_SAYFA='https://github.com/jackillerrr/iste-hesap/releases/latest';
 async function telGunDenetle(){const r=await hIstek('https://raw.githubusercontent.com/jackillerrr/iste-hesap/main/guncelleme/surum.json?t='+Date.now(),null,null,6000);
   const simdi=+(document.querySelector('meta[name=ih-surum]')?.content||0);return {var:+r.surum>simdi,simdi,yeni:+r.surum,tarih:r.tarih||'',notlar:Array.isArray(r.notlar)?r.notlar.map(String).slice(0,30):[],tel:true}}
 async function gncDenetle(sessiz){if(!MS?.gunDenetle&&!TEL)return;let d;try{d=TEL?await telGunDenetle():await MS.gunDenetle()}catch(e){d={hata:String(e)}}
   if(d.hata){if(!sessiz)toast('Güncelleme denetlenemedi. İnternet bağlantınızı kontrol edin.','err');return}
   GNC=d;gncDugme(d.var?'var':'yok')
-  if(!sessiz){if(d.var)gncAc();else toast('Program güncel (sürüm '+d.simdi+')')}}
+  if(!sessiz){if(d.var)gncAc();else toast('Program güncel (sürüm '+surumAd(d.simdi)+')')}}
 function gncDugme(h){const b=$('#gncB');if(!b||!(MS?.gunDenetle||TEL))return;b.hidden=h!=='var';b.classList.toggle('kont',h!=='var');b.classList.toggle('don',h==='bak');b.disabled=h==='bak';
   b.title=h==='var'?'Programın yeni sürümü hazır':'Güncellemeleri denetle';const sv=b.querySelector('svg');if(sv&&typeof ic==='function'){const t=document.createElement('span');t.innerHTML=ic(h==='var'?'download':'refresh');const yeni=t.firstElementChild;if(yeni)sv.replaceWith(yeni)}b.querySelector('span').textContent=h==='var'?'Güncelleme var':h==='bak'?'Denetleniyor…':'Güncelleme denetle'}
 async function gncTikla(){if(GNC?.var){gncAc();return}gncDugme('bak');const t=Date.now();await gncDenetle(false);await new Promise(r=>setTimeout(r,Math.max(0,600-(Date.now()-t))));gncDugme(GNC?.var?'var':'yok')}
 function gncIlk(){if(!(MS?.gunDenetle||TEL)||gncZamanlayici)return;gncDugme('yok');setTimeout(()=>gncDenetle(true),4000);gncZamanlayici=setInterval(()=>gncDenetle(true),6*3600e3)}
 function gncAc(){const d=GNC;if(!d||!d.var){gncDenetle(false);return}
-  openDlg(mHead('Yeni sürüm hazır')+`<div class="mb"><p style="margin-top:0">Yüklü sürüm <b>${d.simdi}</b> → yeni sürüm <b>${d.yeni}</b>${d.tarih?` <span class="mute">(${esc(fd(d.tarih))})</span>`:''}</p>
+  openDlg(mHead('Yeni sürüm hazır')+`<div class="mb"><p style="margin-top:0">Yüklü sürüm <b>${surumAd(d.simdi)}</b> → yeni sürüm <b>${surumAd(d.yeni)}</b>${d.tarih?` <span class="mute">(${esc(fd(d.tarih))})</span>`:''}</p>
   ${d.notlar.length?`<div class="f" style="margin-bottom:6px">Bu sürümde neler var</div><ul class="gnl">${d.notlar.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
   ${d.tel?`<div class="msy" style="margin-top:12px">Yeni sürümü kurmak için açılan sayfadan <b>IsteHesap…apk</b> dosyasını indirip açın. Kayıtlarınız silinmez. Önce eşitlemeniz iyi olur.</div>`:d.uygulamaGerekli?`<div class="msy" style="margin-top:12px">Bu güncelleme için uygulamanın yeni sürümünü (${esc(d.enAzUygulama)}) bir kez elle kurmanız gerekiyor.</div>`:'<p class="hint">Güncellemeden önce kayıtlarınızın yedeği otomatik alınır. Kayıtlarınız değişmez.</p>'}
   <div class="err" id="fErr"></div></div><div class="mf"><button class="btn w" data-a="kapat">Sonra</button>${d.uygulamaGerekli||d.tel?'<button class="btn g" data-a="gncSayfa">İndirme sayfasını aç</button>':'<button class="btn g" data-a="gncKur" id="gncK"><i class="fa fa-download"></i> Şimdi güncelle</button>'}</div>`)}
 async function gncKur(){const b=$('#gncK');if(b){b.disabled=true;b.textContent='İndiriliyor…'}const r=await MS.gunKur();
   if(!r.ok){$('#fErr').textContent=r.hata||'Güncellenemedi';if(b){b.disabled=false;b.textContent='Tekrar dene'}}else if(b)b.textContent='Yükleniyor…'}
-async function msBilgi(){const e=$('#msyB');if(!MS||!e)return;try{const b=await MS.bilgi();e.textContent='Program sürümü '+(b.icerik||'-')+' · '+(b.sonYedek?'Son yedek: '+fd(b.sonYedek)+' · ':'')+b.yedekSayisi+' günlük yedek var · Veri klasörü: '+b.veri}catch(_){}}
+async function msBilgi(){const e=$('#msyB');if(!MS||!e)return;try{const b=await MS.bilgi();e.textContent='Program sürümü '+surumAd(b.icerik||SURUM)+' · '+(b.sonYedek?'Son yedek: '+fd(b.sonYedek)+' · ':'')+b.yedekSayisi+' günlük yedek var · Veri klasörü: '+b.veri}catch(_){}}
 function kilitGerek(){return !!PRL()&&!acik}
 function kilitGoster(){let k=$('#kilit');document.body.classList.add('kilitli');if(k)return;const a=A();
   k=document.createElement('div');k.id='kilit';k.innerHTML=icx(`<form class="kl" onsubmit="return false">${a.logo?.src?`<img src="${a.logo.src}" alt="">`:`<div class="kl-f">${esc(a.firma)}</div>`}

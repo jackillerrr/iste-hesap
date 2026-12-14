@@ -1,11 +1,12 @@
 {
-  "surum": 9,
+  "surum": 10,
+  "surumAdi": "1.10",
   "tarih": "2026-12-14",
   "dosya": "index.html",
-  "sha256": "c59c39813ffb63b42ab450d383462c343a9efb35716b5a8f08b328e5251ccad6",
+  "sha256": "a8df4c72dd6a22761fb487ecf23102e58e4ff42693d619cc322d838834a792e9",
   "enAzUygulama": "1.3.0",
   "notlar": [
-    "Telefon, Mac'in farklı ağlardaki adreslerini hatırlar; ağ değişince yeniden eşleştirme gerekmez",
-    "Telefonda Hesabım → Mac ile eşitleme bölümünden Mac'in yeni adresi kod sormadan girilebilir"
+    "Sürüm numaraları artık 1.10, 1.11 … biçiminde",
+    "Hesabım sayfasında program sürümü görünür"
   ]
 }

@@ -65,6 +65,7 @@ jobs:
           IH_KS_PASS: ${{ secrets.IH_KS_PASS }}
           IH_KEY_ALIAS: iste-hesap
           IH_VERSION_CODE: ${{ github.run_number }}
+          IH_VERSION_NAME_DOSYA: guncelleme/index.html
         run: |
           chmod +x gradlew
           for i in 1 2 3 4; do
@@ -77,8 +78,9 @@ jobs:
       - name: APK dosyası
         run: |
           SURUM=$(sed -n 's/.*name="ih-surum" content="\([0-9]*\)".*/\1/p' guncelleme/index.html | head -1)
-          echo "IH_SURUM=$SURUM" >> "$GITHUB_ENV"
-          cp mobil/android/app/build/outputs/apk/release/app-release.apk "IsteHesap-${SURUM}.apk"
+          AD="$((1 + SURUM / 100)).$(printf '%02d' $((SURUM % 100)))"
+          echo "IH_SURUM=$AD" >> "$GITHUB_ENV"
+          cp mobil/android/app/build/outputs/apk/release/app-release.apk "IsteHesap-${AD}.apk"
 
       - name: Yayınla
         uses: softprops/action-gh-release@v2
