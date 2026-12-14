@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="ih-surum" content="7">
+<meta name="ih-surum" content="8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>İşte Hesap</title>
 <meta name="claude:search" content="İşte Hesap: küçük işletme için bulut ön muhasebe programı. Sol menüde ana sayfa, müşteriler, tedarikçiler, ürünler, satışlar, alışlar, nakit yönetimi (hesaplar, çalışanlar, masraflar, çek ve senet portföyü), ayarlar ve raporlar bulunur. Koyu lacivert yan menü, mavi başlıklı paneller ve renkli özet kutuları olan cari hesap ve stok takip programı.">
@@ -1440,7 +1440,7 @@ function firmalar(){const l=[...FL];if(!l.some(f=>f.id===FIRMA))l.push({id:FIRMA
   return l.map(f=>f.id===FIRMA?{...f,ad:A().firma}:f).sort((a,b)=>(a.zaman||0)-(b.zaman||0))}
 function usrMenu(){const a=A();return `<div class="dh">Şirketler</div>${firmalar().map(f=>`<a class="fl${f.id===FIRMA?' on':''}" ${f.id===FIRMA?'href="#hesabim"':`data-a="firmaSec" data-v="${esc(f.id)}"`}><span class="fi">${esc(bas(f.ad))}</span><span>${esc(f.ad)}</span></a>`).join('')}
   <a data-a="firmaYeni"><i class="fa fa-plus"></i>Yeni şirket ekle</a><hr>
-  <a href="#hesabim"><i class="fa fa-user"></i>Hesabım</a><a href="#tanimlar"><i class="fa fa-sliders"></i>Tanımlar</a>${MS?.gunDenetle||TEL?'<a data-a="gncMenu"><i class="fa fa-refresh"></i>Güncelleme denetle</a>':''}<a data-a="parola"><i class="fa fa-pencil"></i>${PRL()?'Parolayı değiştir':'Parola belirle'}</a>${PRL()?'<a data-a="kilitle"><i class="fa fa-power-off"></i>Kilitle</a>':''}`}
+  <a href="#hesabim"><i class="fa fa-user"></i>Hesabım</a><a href="#tanimlar"><i class="fa fa-sliders"></i>Tanımlar</a>${TEL?(eslAl()?'<a data-a="telEsitle"><i class="fa fa-mobile"></i>Mac ile eşitle</a>':'<a data-a="eslGit"><i class="fa fa-mobile"></i>Mac ile eşleştir</a>'):MS?.eslDurum?'<a data-a="eslGit"><i class="fa fa-mobile"></i>Telefon eşitleme</a>':''}${MS?.gunDenetle||TEL?'<a data-a="gncMenu"><i class="fa fa-refresh"></i>Güncelleme denetle</a>':''}<a data-a="parola"><i class="fa fa-pencil"></i>${PRL()?'Parolayı değiştir':'Parola belirle'}</a>${PRL()?'<a data-a="kilitle"><i class="fa fa-power-off"></i>Kilitle</a>':''}`}
 function firmaSec(id){try{localStorage.setItem(FK,id)}catch(e){toast('Şirket değiştirilemedi: tarayıcı hafızasına yazılamıyor','err');return}
   document.body.classList.remove('hazir');location.hash='#ana';location.reload()}
 function firmaYeniModal(){openDlg(mHead('Yeni şirket ekle')+`<div class="mb">
@@ -1608,6 +1608,7 @@ document.addEventListener('click',async e=>{
     case 'eslKod':await MS.eslKod();eslMacCiz();break;
     case 'eslSil':await MS.eslSil(id);eslMacCiz();toast('Telefonun eşleştirmesi kaldırıldı');break;
     case 'telEsitle':telEsitle(false);break;
+    case 'eslGit':{const kay=()=>{const e=$('#eslP');if(e)e.closest('.panel').scrollIntoView({behavior:'smooth',block:'start'})};if(R.v==='hesabim')kay();else{location.hash='#hesabim';setTimeout(kay,350)}break}
     case 'eslEsle':eslEsle();break;
     case 'eslCoz':openDlg(mHead('Eşleştirmeyi kaldır')+`<div class="mb">Bu telefonun Mac ile eşleştirmesi kaldırılsın mı? Telefondaki kayıtlar silinmez; yeniden eşleştirmek için Mac'ten yeni kod almanız gerekir.</div><div class="mf"><button class="btn w" data-a="kapat">Vazgeç</button><button class="btn x" data-a="eslCozOk">Kaldır</button></div>`);break;
     case 'eslCozOk':eslYaz(null);closeDlg();eslDugme();eslDurumYaz();render();break;

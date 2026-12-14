@@ -1,12 +1,10 @@
 {
-  "surum": 7,
+  "surum": 8,
   "tarih": "2026-12-14",
   "dosya": "index.html",
-  "sha256": "3bb44beb78d8e5f3482c3e4755148b4e4b158f97da7b8292560c20e1b89eed00",
+  "sha256": "0cfb078e7c1ee85b2505dc4d8d193315347d4ce238b9f3a38bdf49c6066d04c5",
   "enAzUygulama": "1.3.0",
   "notlar": [
-    "Android telefon uygulaması: Mac ile aynı Wi-Fi'deyken eşitleme",
-    "Mac'te Hesabım → Telefon eşitleme bölümü",
-    "Silinen kayıtlar da eşitlenir"
+    "Ladivu menüsüne eşitleme eklendi (Mac'te Telefon eşitleme, telefonda Mac ile eşitle)"
   ]
 }
