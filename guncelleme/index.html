@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="ih-surum" content="11">
+<meta name="ih-surum" content="12">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>İşte Hesap</title>
 <meta name="claude:search" content="İşte Hesap: küçük işletme için bulut ön muhasebe programı. Sol menüde ana sayfa, müşteriler, tedarikçiler, ürünler, satışlar, alışlar, nakit yönetimi (hesaplar, çalışanlar, masraflar, çek ve senet portföyü), ayarlar ve raporlar bulunur. Koyu lacivert yan menü, mavi başlıklı paneller ve renkli özet kutuları olan cari hesap ve stok takip programı.">
@@ -1405,7 +1405,7 @@ V.hesabim=()=>{const a=A(),lg=a.logo;return `<div class="g2" style="align-items:
   <div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><span class="mute" style="font-size:var(--fs-xs)">Ana sayfadaki TL toplamlarında kullanılır.</span><button class="btn g" data-a="ayarKaydet"><i class="fa fa-check"></i> Kaydet</button></div></div></div>
   ${MS?.eslDurum||TEL?`<div class="panel"><div class="ph">${TEL?'Mac ile eşitleme':'Telefon eşitleme'}</div><div class="pb" id="eslP"><span class="mute">Yükleniyor…</span></div></div>`:''}
   <div class="panel"><div class="ph dk">Yedek</div><div class="pb">${MS?`<div class="msy" id="msy"><b>Otomatik yedek açık.</b> Program her gün ve kapanırken tüm kayıtların kopyasını alır; son 30 gün saklanır.<div id="msyB" class="mute" style="font-size:var(--fs-xs);margin-top:4px"></div><div class="btns" style="margin:8px 0 0"><button class="btn sm" data-a="msYedek"><i class="fa fa-check"></i> Şimdi yedek al</button><button class="btn sm" data-a="msKlasor" data-v="yedek">Yedek klasörünü aç</button><button class="btn sm" data-a="msKlasor" data-v="veri">Veri klasörünü aç</button>${MS.gunDenetle?'<button class="btn sm" data-a="gncDen"><i class="fa fa-refresh"></i> Güncellemeleri denetle</button>':''}${MS.guncelle?'<button class="btn sm" data-a="msGuncel">Dosyadan güncelleme yükle</button>':''}</div></div>`:''}<p style="margin-top:0">Tüm kayıtlarınızı bir yedek dosyası olarak saklayabilir, başka bir bilgisayara taşıyabilirsiniz.</p><div class="btns" style="margin:0">${yerel?'<button class="btn" data-a="yedekIndir"><i class="fa fa-upload"></i> Yedeği dosya olarak indir</button>':''}<button class="btn" data-a="yedek"><i class="fa fa-files-o"></i> Tüm verileri kopyala</button><button class="btn" data-a="geriYukle"><i class="fa fa-undo"></i> Yedekten geri yükle</button></div>
-  <p class="mute" style="font-size:var(--fs-xs)">İşte Hesap ${surumAd(SURUM)} · ${S.cariler.length} cari · ${S.belgeler.length} belge · ${S.hareketler.length} hareket · ${S.cekler.length} çek/senet · ${S.urunler.length} ürün · ${(S.notlar||[]).length} not</p></div></div></div></div>`};
+  <p class="mute" style="font-size:var(--fs-xs)"><span id="srmY">İşte Hesap ${surumAd(SURUM)}</span> · ${S.cariler.length} cari · ${S.belgeler.length} belge · ${S.hareketler.length} hareket · ${S.cekler.length} çek/senet · ${S.urunler.length} ürün · ${(S.notlar||[]).length} not</p></div></div></div></div>`};
 async function isyeriKaydet(){const g=id=>$('#'+id).value.trim();
   const ad=g('a-f')||'Firma';if(await safe(()=>putA({firma:ad,adres:g('a-adr'),tel:g('a-tel'),eposta:g('a-em'),banka:g('a-bnk')}),'İşyeri bilgileri güncellendi')){const f=FL.find(x=>x.id===FIRMA);try{await db.doc('firmalar/'+FIRMA).set({...(f||{}),id:FIRMA,ad,zaman:f?.zaman||Date.now()})}catch(e){console.error(e)}}}
 function logoYukle(f){if(!f)return;if(f.size>8e6){toast('Resim çok büyük (en fazla 8 MB)','err');return}const r=new FileReader();r.onload=()=>kirpAc(r.result);r.readAsDataURL(f)}
@@ -1484,7 +1484,8 @@ function gncAc(){const d=GNC;if(!d||!d.var){gncDenetle(false);return}
   <div class="err" id="fErr"></div></div><div class="mf"><button class="btn w" data-a="kapat">Sonra</button>${d.uygulamaGerekli||d.tel?'<button class="btn g" data-a="gncSayfa">İndirme sayfasını aç</button>':'<button class="btn g" data-a="gncKur" id="gncK"><i class="fa fa-download"></i> Şimdi güncelle</button>'}</div>`)}
 async function gncKur(){const b=$('#gncK');if(b){b.disabled=true;b.textContent='İndiriliyor…'}const r=await MS.gunKur();
   if(!r.ok){$('#fErr').textContent=r.hata||'Güncellenemedi';if(b){b.disabled=false;b.textContent='Tekrar dene'}}else if(b)b.textContent='Yükleniyor…'}
-async function msBilgi(){const e=$('#msyB');if(!MS||!e)return;try{const b=await MS.bilgi();e.textContent='Program sürümü '+surumAd(b.icerik||SURUM)+' · '+(b.sonYedek?'Son yedek: '+fd(b.sonYedek)+' · ':'')+b.yedekSayisi+' günlük yedek var · Veri klasörü: '+b.veri}catch(_){}}
+async function srmYaz(){const e=$('#srmY');if(!e)return;let k='';try{if(MS?.bilgi)k=' · Mac uygulaması '+((await MS.bilgi()).surum||'-');else if(TEL&&CP.App?.getInfo)k=' · Android uygulaması '+((await CP.App.getInfo()).version||'-')}catch(_){}e.textContent='Program '+surumAd(SURUM)+k}
+async function msBilgi(){const e=$('#msyB');if(!MS||!e)return;try{const b=await MS.bilgi();e.textContent='Program '+surumAd(b.icerik||SURUM)+' · Mac uygulaması '+(b.surum||'-')+' · '+(b.sonYedek?'Son yedek: '+fd(b.sonYedek)+' · ':'')+b.yedekSayisi+' günlük yedek var · Veri klasörü: '+b.veri}catch(_){}}
 function kilitGerek(){return !!PRL()&&!acik}
 function kilitGoster(){let k=$('#kilit');document.body.classList.add('kilitli');if(k)return;const a=A();
   k=document.createElement('div');k.id='kilit';k.innerHTML=icx(`<form class="kl" onsubmit="return false">${a.logo?.src?`<img src="${a.logo.src}" alt="">`:`<div class="kl-f">${esc(a.firma)}</div>`}
@@ -1895,7 +1896,7 @@ function baslik(){const cr=(a,b)=>`<span class="mute" style="font-weight:500">${
   if(v==='rapor'){if(R.id==='finans')return 'Finansal raporlar';if(R.id==='satis')return 'Satış raporları';const x=[...TF,...TS].find(y=>y[0]===R.id);return cr('Raporlar',x?x[1]:'Rapor')}return 'İşte Hesap'}
 function soft(){if($('#ov').classList.contains('on')||(R.v==='belge'&&E)||(R.v==='finans'&&P)){pending=true;return}render()}
 function render(){
-  pending=false;calc();const a=A();$('#sideFirma').textContent=a.firma;$('#usr').textContent=a.firma;if(R.v==='hesabim'&&MS)setTimeout(msBilgi,0);if(R.v==='hesabim'){if(MS)setTimeout(eslMacCiz,0);if(TEL)setTimeout(eslTelCiz,0)}eslDugme();$('#usrM').innerHTML=icx(usrMenu());if(kilitGerek())kilitGoster();document.title='İşte Hesap · '+a.firma;
+  pending=false;calc();const a=A();$('#sideFirma').textContent=a.firma;$('#usr').textContent=a.firma;if(R.v==='hesabim'&&MS)setTimeout(msBilgi,0);if(R.v==='hesabim')setTimeout(srmYaz,0);if(R.v==='hesabim'){if(MS)setTimeout(eslMacCiz,0);if(TEL)setTimeout(eslTelCiz,0)}eslDugme();$('#usrM').innerHTML=icx(usrMenu());if(kilitGerek())kilitGoster();document.title='İşte Hesap · '+a.firma;
   $('#kurPill').innerHTML=`<span>USD <b>${nf.format(a.kurUSD)}</b></span><i></i><span>EUR <b>${nf.format(a.kurEUR)}</b></span>`;
 
   const cn=hatirlatmalar().length;$('#calN').textContent=cn>99?'99+':cn;$('#calN').dataset.z=cn?'0':'1';

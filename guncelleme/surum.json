@@ -1,13 +1,11 @@
 {
-  "surum": 11,
-  "surumAdi": "1.11",
+  "surum": 12,
+  "surumAdi": "1.12",
   "tarih": "2026-12-14",
   "dosya": "index.html",
-  "sha256": "e50b12aaacdfdd5ee1a60b070ebe7733b8d9eda3f28ea6c56eb460813fc6312f",
+  "sha256": "dc2d4dd1eaf4e704aa1bbd50deae503c0b352fe1f6bc371cb17294f466cac3c1",
   "enAzUygulama": "1.3.0",
   "notlar": [
-    "Müşteri ve tedarikçi sayfasında önceki satış/alışlara tıklayınca altında detay açılır (ürünler, tutarlar, açıklama)",
-    "Tek bir satış ya da alış belgesi artık yazdırılabilir ve PDF olarak kaydedilebilir",
-    "Müşteri sayfasındaki listelerde Tutar sütunu artık sığıyor"
+    "Hesabım sayfasında program sürümü ile Mac/Android uygulaması sürümü birlikte görünür"
   ]
 }
