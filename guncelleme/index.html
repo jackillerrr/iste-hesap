@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="ih-surum" content="8">
+<meta name="ih-surum" content="9">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>İşte Hesap</title>
 <meta name="claude:search" content="İşte Hesap: küçük işletme için bulut ön muhasebe programı. Sol menüde ana sayfa, müşteriler, tedarikçiler, ürünler, satışlar, alışlar, nakit yönetimi (hesaplar, çalışanlar, masraflar, çek ve senet portföyü), ayarlar ve raporlar bulunur. Koyu lacivert yan menü, mavi başlıklı paneller ve renkli özet kutuları olan cari hesap ve stok takip programı.">
@@ -482,16 +482,21 @@ async function hIstek(url,data,basliklar,zaman){const H=CP.CapacitorHttp;if(!H)t
   const r=await H.request({url,method:data?'POST':'GET',headers:{'Content-Type':'application/json',...(basliklar||{})},data:data||undefined,connectTimeout:zaman||4000,readTimeout:120000});
   let d=r.data;if(typeof d==='string'){try{d=JSON.parse(d)}catch(_){}}if(r.status>=400)throw new Error((d&&d.hata)||('Mac yanıtı '+r.status));return d}
 const macUrl=(ip,yol)=>'http://'+ip+':47321'+yol;
-async function macBul(c){const p=String(c.ip).split('.');if(p.length!==4)return null;const on=p.slice(0,3).join('.');let bulunan=null;const l=[];for(let i=1;i<255;i++)l.push(on+'.'+i);
-  for(let i=0;i<l.length&&!bulunan;i+=32)await Promise.all(l.slice(i,i+32).map(async ip=>{try{const d=await hIstek(macUrl(ip,'/ih/durum'),null,null,900);if(d&&d.macId===c.macId)bulunan=ip}catch(_){}}));return bulunan}
+const macMi=async(ip,c,z)=>{try{const d=await hIstek(macUrl(ip,'/ih/durum'),null,null,z||900);return !!(d&&d.macId===c.macId)}catch(_){return false}};
+async function macBul(c){const bil=[...new Set([c.ip,...(c.ipler||[])].filter(Boolean))];
+  for(const ip of bil)if(ip!==c.ip&&await macMi(ip,c,1500))return ip;
+  for(const on of [...new Set(bil.map(ip=>ip.split('.').slice(0,3).join('.')))]){let bulunan=null;const l=[];for(let i=1;i<255;i++)l.push(on+'.'+i);
+    for(let i=0;i<l.length&&!bulunan;i+=32)await Promise.all(l.slice(i,i+32).map(async ip=>{if(await macMi(ip,c))bulunan=ip}));if(bulunan)return bulunan}
+  return null}
+const ipEkle=(c,ip)=>{c.ip=ip;c.ipler=[...new Set([ip,...(c.ipler||[])])].slice(0,8)};
 let eslCalisiyor=false;
 async function telEsitle(sessiz){const c=eslAl();if(!c)return;if(eslCalisiyor)return;eslCalisiyor=true;eslDugme('bak');
   try{await dbHazirP;const key=await anahtarToken(c.token);const t0=Date.now();const out=await db.esitleTopla(c.gonderim||0);
     const govde=await sifreleW(key,{since:c.macSaat||0,degisiklikler:out.degisiklikler,zaman:Date.now()});
     let r;try{r=await hIstek(macUrl(c.ip,'/ih/esitle'),govde,{'X-Cihaz':c.cihazId},sessiz?2500:4000)}
-    catch(e){if(/eşleştir|Eşleştirme|saati/i.test(e.message))throw e;if(sessiz)throw e;toast('Mac aranıyor…');const ip=await macBul(c);if(!ip)throw new Error('Mac bulunamadı. Mac\'te İşte Hesap açık mı, telefon aynı Wi-Fi\'de mi?');c.ip=ip;eslYaz(c);r=await hIstek(macUrl(ip,'/ih/esitle'),govde,{'X-Cihaz':c.cihazId})}
+    catch(e){if(/eşleştir|Eşleştirme|saati/i.test(e.message))throw e;if(sessiz)throw e;toast('Mac aranıyor…');const ip=await macBul(c);if(!ip)throw new Error('Mac bulunamadı. Mac\'te İşte Hesap açık mı, telefon aynı Wi-Fi\'de mi? Mac başka bir ağdaysa Hesabım → Mac ile eşitleme bölümüne Mac\'in yeni adresini yazın.');ipEkle(c,ip);eslYaz(c);r=await hIstek(macUrl(ip,'/ih/esitle'),govde,{'X-Cihaz':c.cihazId})}
     const v=await cozW(key,r);const n=await db.esitleUygula(v.degisiklikler,false);
-    Object.assign(c,{gonderim:t0,macSaat:v.simdi,son:Date.now()});eslYaz(c);
+    Object.assign(c,{gonderim:t0,macSaat:v.simdi,son:Date.now()});ipEkle(c,c.ip);eslYaz(c);
     toast('Eşitlendi · '+out.adet+' kayıt gönderildi, '+n+' kayıt alındı');eslDurumYaz()}
   catch(e){if(!sessiz)toast('Eşitlenemedi: '+(e.message||e),'err')}finally{eslCalisiyor=false;eslDugme()}}
 function eslDugme(h){const b=$('#eslB');if(!b)return;const c=eslAl();b.hidden=!TEL||!c;b.classList.toggle('don',h==='bak');b.disabled=h==='bak';const s=b.querySelector('span');if(s)s.textContent=h==='bak'?'Eşitleniyor…':'Eşitle'}
@@ -499,6 +504,8 @@ function eslDurumYaz(){const c=eslAl();if(!TEL)return;const st=$('#status');if(s
 function eslTelCiz(){const e=$('#eslP');if(!e||!TEL)return;const c=eslAl();
   e.innerHTML=icx(c?`<p style="margin-top:0"><b>${esc(c.macAd||'Mac')}</b> ile eşleşmiş.<br><span class="mute" style="font-size:var(--fs-sm)">${c.son?'Son eşitleme: '+new Date(c.son).toLocaleString('tr-TR',{dateStyle:'medium',timeStyle:'short'}):'Henüz eşitlenmedi'} · Mac adresi ${esc(c.ip)}</span></p>
     <div class="btns" style="margin:0"><button class="btn g" data-a="telEsitle"><i class="fa fa-refresh"></i> Şimdi eşitle</button><button class="btn w" data-a="eslCoz">Eşleştirmeyi kaldır</button></div>
+    <div style="margin-top:14px"><label class="f">Mac adresi <span class="mute" style="font-weight:400">(Mac başka bir ağdaysa)</span><div style="display:flex;gap:8px;margin-top:4px"><input id="es-yip" inputmode="decimal" value="${esc(c.ip)}" style="flex:1"><button class="btn w" data-a="eslIp">Kaydet ve eşitle</button></div></label>
+    <span class="hint">Yeniden eşleştirme gerekmez. Mac'in yeni adresi Mac'te Hesabım → Telefon eşitleme bölümünde yazar. Bilinen ağlar: ${esc([...new Set(c.ipler||[c.ip])].join(', '))}</span><div class="err" id="esErr"></div></div>
     <p class="hint">Mac'le aynı Wi-Fi'deyken ve Mac'te İşte Hesap açıkken eşitler. Uygulama açılırken de kendiliğinden dener.</p>`
    :`<p style="margin-top:0">Mac'teki İşte Hesap'ta <b>Hesabım → Telefon eşitleme</b> bölümünü açın; orada yazan adresi ve kodu buraya girin. Telefon ve Mac aynı Wi-Fi'de olmalı.</p>
     <div class="mg"><label class="f">Mac adresi<input id="es-ip" inputmode="decimal" placeholder="192.168.1.20" value="${esc(eslAl()?.ip||'')}"></label><label class="f">Eşleştirme kodu<input id="es-kod" inputmode="numeric" maxlength="7" placeholder="123 456"></label></div>
@@ -1610,6 +1617,9 @@ document.addEventListener('click',async e=>{
     case 'telEsitle':telEsitle(false);break;
     case 'eslGit':{const kay=()=>{const e=$('#eslP');if(e)e.closest('.panel').scrollIntoView({behavior:'smooth',block:'start'})};if(R.v==='hesabim')kay();else{location.hash='#hesabim';setTimeout(kay,350)}break}
     case 'eslEsle':eslEsle();break;
+    case 'eslIp':{const ip=$('#es-yip').value.trim(),c=eslAl();if(!/^\d{1,3}(\.\d{1,3}){3}$/.test(ip)){$('#esErr').textContent='Adresi 192.168.1.20 biçiminde yazın.';break}
+      $('#esErr').textContent='Kontrol ediliyor…';if(!(await macMi(ip,c,4000))){$('#esErr').textContent='Bu adreste eşleştirdiğiniz Mac bulunamadı. Mac\'te İşte Hesap açık ve telefonla aynı Wi-Fi\'de mi?';break}
+      ipEkle(c,ip);eslYaz(c);$('#esErr').textContent='';telEsitle(false);break}
     case 'eslCoz':openDlg(mHead('Eşleştirmeyi kaldır')+`<div class="mb">Bu telefonun Mac ile eşleştirmesi kaldırılsın mı? Telefondaki kayıtlar silinmez; yeniden eşleştirmek için Mac'ten yeni kod almanız gerekir.</div><div class="mf"><button class="btn w" data-a="kapat">Vazgeç</button><button class="btn x" data-a="eslCozOk">Kaldır</button></div>`);break;
     case 'eslCozOk':eslYaz(null);closeDlg();eslDugme();eslDurumYaz();render();break;
     case 'gncAc':gncTikla();break;
