@@ -1,14 +1,11 @@
 {
-  "surum": 15,
-  "surumAdi": "1.15",
-  "tarih": "2026-12-14",
+  "surum": 16,
+  "surumAdi": "1.16",
+  "tarih": "2026-12-15",
   "dosya": "index.html",
-  "sha256": "af8cc6c98e82668ef0f26d69b6b55e8704a0784e39ca72b28d951d747522d7ec",
+  "sha256": "f45c68af1d24ce9d1d513dfac42aadae1be997746a3a64ae9dc59f6ed3e85779",
   "enAzUygulama": "1.3.0",
   "notlar": [
-    "Üst çubukta eski tema simgeleri (açık / sistem / koyu) geri geldi",
-    "Ladivu menüsünde Temalar sayfası (tema ve renk paleti)",
-    "Üstteki Ladivu yazısına basınca ana sayfa açılır; menü yanındaki oktan açılır",
-    "Sol üstte İşte Hesap yazısı daha belirgin"
+    "Ladivu menüsündeki şirket adına basınca ana sayfa açılır"
   ]
 }

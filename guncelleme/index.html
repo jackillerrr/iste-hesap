@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="ih-surum" content="15">
+<meta name="ih-surum" content="16">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>İşte Hesap</title>
 <meta name="claude:search" content="İşte Hesap: küçük işletme için bulut ön muhasebe programı. Sol menüde ana sayfa, müşteriler, tedarikçiler, ürünler, satışlar, alışlar, nakit yönetimi (hesaplar, çalışanlar, masraflar, çek ve senet portföyü), ayarlar ve raporlar bulunur. Koyu lacivert yan menü, mavi başlıklı paneller ve renkli özet kutuları olan cari hesap ve stok takip programı.">
@@ -1518,7 +1518,7 @@ async function firmaKontrol(){if(firmaKontrolEdildi||!db||!COLS.every(k=>loaded[
   const ad=A().firma,f=FL.find(x=>x.id===FIRMA);if(!f||f.ad!==ad){try{await db.doc('firmalar/'+FIRMA).set({...(f||{}),id:FIRMA,ad,zaman:f?.zaman||Date.now()})}catch(e){console.error(e)}}}
 function firmalar(){const l=[...FL];if(!l.some(f=>f.id===FIRMA))l.push({id:FIRMA,ad:A().firma,zaman:0});
   return l.map(f=>f.id===FIRMA?{...f,ad:A().firma}:f).sort((a,b)=>(a.zaman||0)-(b.zaman||0))}
-function usrMenu(){const a=A();return `<div class="dh">Şirketler</div>${firmalar().map(f=>`<a class="fl${f.id===FIRMA?' on':''}" ${f.id===FIRMA?'href="#hesabim"':`data-a="firmaSec" data-v="${esc(f.id)}"`}><span class="fi">${esc(bas(f.ad))}</span><span>${esc(f.ad)}</span></a>`).join('')}
+function usrMenu(){const a=A();return `<div class="dh">Şirketler</div>${firmalar().map(f=>`<a class="fl${f.id===FIRMA?' on':''}" ${f.id===FIRMA?'href="#ana"':`data-a="firmaSec" data-v="${esc(f.id)}"`}><span class="fi">${esc(bas(f.ad))}</span><span>${esc(f.ad)}</span></a>`).join('')}
   <a data-a="firmaYeni"><i class="fa fa-plus"></i>Yeni şirket ekle</a><hr>
   <a href="#hesabim"><i class="fa fa-user"></i>Hesabım</a><a href="#gorunum"><i class="fa fa-palette"></i>Temalar</a>${TEL||MS?.eslDurum?'<a href="#eslestirme"><i class="fa fa-mobile"></i>Eşleştirme</a>':''}${MS?.gunDenetle||TEL?'<a data-a="gncMenu"><i class="fa fa-refresh"></i>Güncelleme denetle</a>':''}${PRL()?'<a data-a="kilitle"><i class="fa fa-power-off"></i>Kilitle</a>':''}`}
 function firmaSec(id){try{localStorage.setItem(FK,id)}catch(e){toast('Şirket değiştirilemedi: tarayıcı hafızasına yazılamıyor','err');return}
