@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="ih-surum" content="3">
+<meta name="ih-surum" content="4">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>İşte Hesap</title>
 <meta name="claude:search" content="İşte Hesap: küçük işletme için bulut ön muhasebe programı. Sol menüde ana sayfa, müşteriler, tedarikçiler, ürünler, satışlar, alışlar, nakit yönetimi (hesaplar, çalışanlar, masraflar, çek ve senet portföyü), ayarlar ve raporlar bulunur. Koyu lacivert yan menü, mavi başlıklı paneller ve renkli özet kutuları olan cari hesap ve stok takip programı.">
@@ -303,7 +303,7 @@ body.kilitli>*:not(#kilit){visibility:hidden!important}#kilit{position:fixed;ins
 .krb{position:absolute;border:2px solid #fff;outline:1px solid rgb(0 0 0/.5);box-shadow:0 0 0 9999px rgb(0 0 0/.45);cursor:move}.krb i{position:absolute;width:14px;height:14px;background:#fff;border:2px solid var(--accent);border-radius:3px}
 .krb i[data-h=nw]{left:-8px;top:-8px;cursor:nwse-resize}.krb i[data-h=ne]{right:-8px;top:-8px;cursor:nesw-resize}.krb i[data-h=sw]{left:-8px;bottom:-8px;cursor:nesw-resize}.krb i[data-h=se]{right:-8px;bottom:-8px;cursor:nwse-resize}
 .msy{padding:12px 14px;border-radius:var(--r);background:var(--accent-soft);border:1px solid var(--accent-line);margin-bottom:14px;font-size:var(--fs-sm)}.msy b{color:var(--accent)}
-.gnc{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:999px;border:0;background:var(--accent-bg);color:#fff;font:inherit;font-size:var(--fs-sm);font-weight:600;cursor:pointer;animation:gncN 2.4s ease-in-out 3}.gnc[hidden]{display:none}.gnc .ic{width:15px;height:15px}.gnc:hover{background:var(--accent-hover)}@keyframes gncN{50%{box-shadow:0 0 0 6px var(--accent-soft)}}
+.gnc{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:999px;border:0;background:var(--accent-bg);color:#fff;font:inherit;font-size:var(--fs-sm);font-weight:600;cursor:pointer;animation:gncN 2.4s ease-in-out 3}.gnc[hidden]{display:none}.gnc.kont{background:var(--surface);color:var(--ink-2);border:1px solid var(--border);animation:none}.gnc.kont:hover{background:var(--hover);color:var(--ink)}.gnc.don .ic{animation:gncD 1s linear infinite}@keyframes gncD{to{transform:rotate(360deg)}}.gnc .ic{width:15px;height:15px}.gnc:hover{background:var(--accent-hover)}@keyframes gncN{50%{box-shadow:0 0 0 6px var(--accent-soft)}}
 .gnl{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px;font-size:var(--fs-sm)}
 @media(max-width:560px){.gnc span{display:none}.gnc{padding:0 10px}}
 .hlist{display:flex;flex-direction:column;gap:0;max-height:min(60vh,520px);overflow:auto;padding-top:4px!important}
@@ -349,7 +349,6 @@ body.kilitli>*:not(#kilit){visibility:hidden!important}#kilit{position:fixed;ins
     <a href="#rapor-satis" data-m="rapor-satis"><i data-ic="chart"></i>Satış raporları</a>
     <div class="sec">Ayarlar</div>
     <a href="#tanimlar" data-m="tanimlar"><i data-ic="sliders"></i>Tanımlar</a>
-    <a href="#hesabim" data-m="hesabim"><i data-ic="settings"></i>Hesabım</a>
   </nav>
   <div class="sidefoot"><span id="status"></span><div class="theme sb" role="group" aria-label="Tema"><button data-a="tema" data-v="light" aria-label="Açık tema"><i data-ic="sun"></i></button><button data-a="tema" data-v="system" aria-label="Sistem teması"><i data-ic="monitor"></i></button><button data-a="tema" data-v="dark" aria-label="Koyu tema"><i data-ic="moon"></i></button></div></div>
 </aside>
@@ -358,7 +357,7 @@ body.kilitli>*:not(#kilit){visibility:hidden!important}#kilit{position:fixed;ins
   <header id="top"><button class="hb" id="hb" aria-label="Menüyü aç"><i data-ic="menu"></i></button><h1 id="ptitle">Ana sayfa</h1>
     <div class="tr"><a class="kur" href="#hesabim" id="kurPill" title="Kurları güncelle"></a>
       <div class="theme" id="theme" role="group" aria-label="Tema"><button data-a="tema" data-v="light" title="Açık tema" aria-label="Açık tema"><i data-ic="sun"></i></button><button data-a="tema" data-v="system" title="Sistem teması" aria-label="Sistem teması"><i data-ic="monitor"></i></button><button data-a="tema" data-v="dark" title="Koyu tema" aria-label="Koyu tema"><i data-ic="moon"></i></button></div>
-      <a class="cal" href="#takvim" title="Takvim ve hatırlatmalar"><i data-ic="calendar"></i><em id="calN" data-z="1">0</em></a><button class="gnc" id="gncB" data-a="gncAc" hidden title="Programın yeni sürümü hazır"><i data-ic="download"></i><span>Güncelleme var</span></button><div class="dd r" data-r="1"><button class="usrb" id="usrB" data-dd title="Hesabım" aria-label="Hesap menüsü"><span id="usr">Ladivu</span><i data-ic="down"></i></button><div class="ddm" id="usrM" style="min-width:260px"></div></div></div></header>
+      <a class="cal" href="#takvim" title="Takvim ve hatırlatmalar"><i data-ic="calendar"></i><em id="calN" data-z="1">0</em></a><button class="gnc kont" id="gncB" data-a="gncAc" hidden title="Güncellemeleri denetle"><i data-ic="refresh"></i><span>Güncelleme denetle</span></button><div class="dd r" data-r="1"><button class="usrb" id="usrB" data-dd title="Hesabım" aria-label="Hesap menüsü"><span id="usr">Ladivu</span><i data-ic="down"></i></button><div class="ddm" id="usrM" style="min-width:260px"></div></div></div></header>
   <div id="view"><div class="empty">Yükleniyor…</div></div>
 </div>
 
@@ -1321,9 +1320,12 @@ let acik=false;
 let GNC=null,gncZamanlayici=null;
 async function gncDenetle(sessiz){if(!MS?.gunDenetle)return;let d;try{d=await MS.gunDenetle()}catch(e){d={hata:String(e)}}
   if(d.hata){if(!sessiz)toast('Güncelleme denetlenemedi. İnternet bağlantınızı kontrol edin.','err');return}
-  GNC=d;const b=$('#gncB');if(b){b.hidden=!d.var;b.querySelector('span').textContent='Güncelleme var'}
+  GNC=d;gncDugme(d.var?'var':'yok')
   if(!sessiz){if(d.var)gncAc();else toast('Program güncel (sürüm '+d.simdi+')')}}
-function gncIlk(){if(!MS?.gunDenetle||gncZamanlayici)return;setTimeout(()=>gncDenetle(true),4000);gncZamanlayici=setInterval(()=>gncDenetle(true),6*3600e3)}
+function gncDugme(h){const b=$('#gncB');if(!b||!MS?.gunDenetle)return;b.hidden=h!=='var';b.classList.toggle('kont',h!=='var');b.classList.toggle('don',h==='bak');b.disabled=h==='bak';
+  b.title=h==='var'?'Programın yeni sürümü hazır':'Güncellemeleri denetle';const sv=b.querySelector('svg');if(sv&&typeof ic==='function'){const t=document.createElement('span');t.innerHTML=ic(h==='var'?'download':'refresh');const yeni=t.firstElementChild;if(yeni)sv.replaceWith(yeni)}b.querySelector('span').textContent=h==='var'?'Güncelleme var':h==='bak'?'Denetleniyor…':'Güncelleme denetle'}
+async function gncTikla(){if(GNC?.var){gncAc();return}gncDugme('bak');const t=Date.now();await gncDenetle(false);await new Promise(r=>setTimeout(r,Math.max(0,600-(Date.now()-t))));gncDugme(GNC?.var?'var':'yok')}
+function gncIlk(){if(!MS?.gunDenetle||gncZamanlayici)return;gncDugme('yok');setTimeout(()=>gncDenetle(true),4000);gncZamanlayici=setInterval(()=>gncDenetle(true),6*3600e3)}
 function gncAc(){const d=GNC;if(!d||!d.var){gncDenetle(false);return}
   openDlg(mHead('Yeni sürüm hazır')+`<div class="mb"><p style="margin-top:0">Yüklü sürüm <b>${d.simdi}</b> → yeni sürüm <b>${d.yeni}</b>${d.tarih?` <span class="mute">(${esc(fd(d.tarih))})</span>`:''}</p>
   ${d.notlar.length?`<div class="f" style="margin-bottom:6px">Bu sürümde neler var</div><ul class="gnl">${d.notlar.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
@@ -1351,7 +1353,7 @@ function firmalar(){const l=[...FL];if(!l.some(f=>f.id===FIRMA))l.push({id:FIRMA
   return l.map(f=>f.id===FIRMA?{...f,ad:A().firma}:f).sort((a,b)=>(a.zaman||0)-(b.zaman||0))}
 function usrMenu(){const a=A();return `<div class="dh">Şirketler</div>${firmalar().map(f=>`<a class="fl${f.id===FIRMA?' on':''}" ${f.id===FIRMA?'href="#hesabim"':`data-a="firmaSec" data-v="${esc(f.id)}"`}><span class="fi">${esc(bas(f.ad))}</span><span>${esc(f.ad)}</span></a>`).join('')}
   <a data-a="firmaYeni"><i class="fa fa-plus"></i>Yeni şirket ekle</a><hr>
-  <a href="#hesabim"><i class="fa fa-user"></i>Hesabım</a><a data-a="parola"><i class="fa fa-pencil"></i>${a.parola?'Parolayı değiştir':'Parola belirle'}</a>${a.parola?'<a data-a="kilitle"><i class="fa fa-power-off"></i>Kilitle</a>':''}`}
+  <a href="#hesabim"><i class="fa fa-user"></i>Hesabım</a>${MS?.gunDenetle?'<a data-a="gncMenu"><i class="fa fa-refresh"></i>Güncelleme denetle</a>':''}<a data-a="parola"><i class="fa fa-pencil"></i>${a.parola?'Parolayı değiştir':'Parola belirle'}</a>${a.parola?'<a data-a="kilitle"><i class="fa fa-power-off"></i>Kilitle</a>':''}`}
 function firmaSec(id){try{localStorage.setItem(FK,id)}catch(e){toast('Şirket değiştirilemedi: tarayıcı hafızasına yazılamıyor','err');return}
   document.body.classList.remove('hazir');location.hash='#ana';location.reload()}
 function firmaYeniModal(){openDlg(mHead('Yeni şirket ekle')+`<div class="mb">
@@ -1515,7 +1517,8 @@ document.addEventListener('click',async e=>{
     case 'msKlasor':if(MS)MS.klasorAc(D.v);break;
     case 'msGuncel':if(MS?.guncelle)MS.guncelle();break;
     case 'gncDen':gncDenetle(false);break;
-    case 'gncAc':gncAc();break;
+    case 'gncAc':gncTikla();break;
+    case 'gncMenu':gncTikla();break;
     case 'gncKur':gncKur();break;
     case 'gncSayfa':if(MS?.gunSayfa)MS.gunSayfa();break;
     case 'msYedek':if(MS){const h=await MS.yedekAl();toast(h?'Yedek alındı: '+h:'Yedeklenecek kayıt yok');msBilgi()}break;

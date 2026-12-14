@@ -1,11 +1,12 @@
 {
-  "surum": 3,
+  "surum": 4,
   "tarih": "2026-12-14",
   "dosya": "index.html",
-  "sha256": "5691e1756ccbf05aa8cee5eba8d979aa863e347dde51239524363243c090c101",
+  "sha256": "0c483047f07ec07161947bd99111f9efd3e4e096a10b7fc774f9de752ba4cf94",
   "enAzUygulama": "1.2.0",
   "notlar": [
-    "Masaüstü uygulamasına otomatik güncelleme eklendi",
-    "Hesap ekstresinin altındaki (B)/(A) açıklaması kaldırıldı"
+    "Sağ üstteki Ladivu menüsüne 'Güncelleme denetle' eklendi",
+    "Yeni sürüm olduğunda sağ üstte 'Güncelleme var' düğmesi çıkar",
+    "Yan menüdeki Hesabım kaldırıldı (Ladivu menüsünden açılır)"
   ]
 }
