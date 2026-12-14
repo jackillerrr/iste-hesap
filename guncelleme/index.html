@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="ih-surum" content="17">
+<meta name="ih-surum" content="18">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>İşte Hesap</title>
 <meta name="claude:search" content="İşte Hesap: küçük işletme için bulut ön muhasebe programı. Sol menüde ana sayfa, müşteriler, tedarikçiler, ürünler, satışlar, alışlar, nakit yönetimi (hesaplar, çalışanlar, masraflar, çek ve senet portföyü), ayarlar ve raporlar bulunur. Koyu lacivert yan menü, mavi başlıklı paneller ve renkli özet kutuları olan cari hesap ve stok takip programı.">
@@ -321,6 +321,9 @@ tr.bdr>td{padding:0 0 10px!important;background:var(--surface-2)!important}tr.bd
 .tmb{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--ink-2);font:inherit;font-size:var(--fs-sm);font-weight:500;cursor:pointer}.tmb:hover{background:var(--hover);color:var(--ink)}.tmb .ic{width:16px;height:16px}.dd.open .tmb{border-color:var(--accent-line);color:var(--accent)}
 .tmm{min-width:280px;padding:6px 8px 10px!important}.tmm .theme{display:flex;width:100%}.tmm .theme button{flex:1;width:auto;display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:0 8px}.tpl{grid-template-columns:repeat(3,1fr);gap:6px}.tpl button{padding:7px;gap:6px}.tpl .sw{height:22px}.tpl b{font-size:var(--fs-xs)}
 @media(max-width:700px){.tmb span{display:none}.tmb{padding:0 9px}}
+label.ekdl{display:flex;align-items:flex-start;gap:10px;margin:8px 0 6px;padding:10px 12px;border:1px solid var(--border);border-radius:var(--r);cursor:pointer;background:var(--surface-2)}label.ekdl input{width:18px;height:18px;margin:2px 0 0;flex:none;accent-color:var(--accent-bg)}label.ekdl b{display:block;font-weight:600}label.ekdl small{display:block;color:var(--mute);font-size:var(--fs-xs);font-weight:400}label.ekdl:has(input:checked){border-color:var(--accent-line);background:var(--accent-soft)}
+tr.eksd>td{padding-top:3px!important;padding-bottom:3px!important;font-size:var(--fs-xs);color:var(--ink-2);background:var(--surface-2);border-bottom-style:dashed}tr.eksd span{padding-left:14px;position:relative}tr.eksd span::before{content:"•";position:absolute;left:4px;color:var(--mute)}tr.eksd small{margin-left:8px;color:var(--mute)}
+#prt tr.kd td{font-size:7.3pt;color:#444;background:#fafbfa;padding-top:2px;padding-bottom:2px}#prt tr.kd td:last-child{font-weight:400}
 .hlist{display:flex;flex-direction:column;gap:0;max-height:min(60vh,520px);overflow:auto;padding-top:4px!important}
 .hrow{display:flex;align-items:center;gap:12px;padding:10px 2px;border-bottom:1px solid var(--border)}.hrow:last-child{border-bottom:0}
 .hrow .dt{flex:none;width:42px;height:44px;border-radius:var(--r);background:var(--surface-2);border:1px solid var(--border);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}.hrow .dt b{font-size:var(--fs-base)}.hrow .dt small{font-size:10px;color:var(--mute)}
@@ -1019,28 +1022,31 @@ function eksVeri(id,bas,bit){const all=ekstre(id);let devir=0,once=0,bo=0,al=0;c
 const bkY=b=>b>0.004?'(B)':b<-0.004?'(A)':'';
 const bkT=b=>nf.format(Math.abs(b))+(bkY(b)?' '+bkY(b):'');
 const eksDonem=(b,e)=>b||e?(b?fd(b):'İlk kayıt')+' – '+(e?fd(e):fd(today())):'Tüm hareketler';
+const eksKalem=r=>{if(r.a!=='belgeAc')return [];const b=S.belgeler.find(x=>x.id===r.id);if(!b)return [];
+  return (b.satirlar||[]).map(x=>{const h=satirHesap(x);return {ad:(x.ad||'')+(x.aciklama?' ('+x.aciklama+')':''),mik:mikYaz(x.miktar)+(x.birim?' '+x.birim:''),fiyat:+x.fiyat||0,tutar:h.t,satis:b.tur==='satis'}})};
 function ekstreSor(id,hemen){const c=cari(id);if(!c)return;const st=L.eks;const p=st.p||'buyil';const [b,e]=p==='ozel'?[st.bas,st.bit]:eksAr(p);
   openDlg(mHead('Hesap ekstresi')+`<div class="mb"><div style="font-weight:600;margin-bottom:12px">${esc(c.ad)}</div>
   <label class="f">Hangi dönem?<div class="seg" id="ek-p" style="display:flex;flex-wrap:wrap;margin-top:5px">${EKP.map(([k,v])=>`<button type="button" data-a="ekP" data-v="${k}" class="${p===k?'on':''}" style="flex:1 1 auto">${v}</button>`).join('')}</div></label>
   <div class="mg"><label class="f">Başlangıç<input type="date" id="ek-b" value="${b}"></label><label class="f">Bitiş<input type="date" id="ek-e" value="${e}"></label></div>
+  <label class="ekdl"><input type="checkbox" id="ek-d" ${st.detay?'checked':''}><span><b>Detaylı ekstre</b><small>Satış ve alışların altında ürünleri de gösterir</small></span></label>
   <span class="hint">Başlangıçtan önceki hareketler ekstrenin başında “Devir bakiyesi” olarak tek satırda gösterilir.</span><div class="err" id="fErr"></div></div>
   <div class="mf"><button class="btn w" data-a="kapat">Vazgeç</button><button class="btn w" data-a="ekGit" data-id="${esc(id)}" data-v="yazdir"><i class="fa fa-print"></i> Yazdır</button><button class="btn w" data-a="ekGit" data-id="${esc(id)}" data-v="pdf"><i class="fa fa-file-pdf-o"></i> PDF kaydet</button><button class="btn g" data-a="ekGit" data-id="${esc(id)}" data-v="goster"><i class="fa fa-list"></i> Ekranda göster</button></div>`)}
 function ekP(v){document.querySelectorAll('#ek-p button').forEach(x=>x.classList.toggle('on',x.dataset.v===v));if(v!=='ozel'){const [b,e]=eksAr(v);$('#ek-b').value=b;$('#ek-e').value=e}}
 function ekGit(id,ne){const b=$('#ek-b').value,e=$('#ek-e').value;if(b&&e&&b>e){$('#fErr').textContent='Başlangıç tarihi bitişten sonra olamaz.';return}
-  const p=$('#ek-p button.on')?.dataset.v||'ozel';L.eks={id,p,bas:b,bit:e};closeDlg();
+  const p=$('#ek-p button.on')?.dataset.v||'ozel';L.eks={id,p,bas:b,bit:e,detay:!!$('#ek-d')?.checked};closeDlg();
   if(ne==='goster'){if(location.hash==='#ekstre-'+id)render();else location.hash='#ekstre-'+id}else if(ne==='pdf')ekstrePDF(id);else ekstreYazdir(id)}
-const eksAd=c=>(c.ad+' - Hesap ekstresi '+eksDonem(L.eks.bas,L.eks.bit)).replace(/[\/\\:*?"<>|]/g,'-').replace(/–/g,'-').replace(/\s+/g,' ').trim();
+const eksAd=c=>(c.ad+' - '+(L.eks.detay?'Detaylı hesap ekstresi ':'Hesap ekstresi ')+eksDonem(L.eks.bas,L.eks.bit)).replace(/[\/\\:*?"<>|]/g,'-').replace(/–/g,'-').replace(/\s+/g,' ').trim();
 function eksBilgi(c){return[c.adres,[c.tel,c.email].filter(Boolean).join(' · '),[c.vergiDairesi,c.vergiNo].filter(Boolean).join(' / ')].filter(Boolean)}
 
 /* ---- yazdır ---- */
 function ekstreHTML(id){const c=cari(id),dv=c.doviz||'TL',st=L.eks,v=eksVeri(id,st.bas,st.bit);const fi=A().firma||'';
   const ay=A(),fb=[ay.adres,[ay.tel,ay.eposta].filter(Boolean).join(' · ')].filter(Boolean);
-  return `<div class="pr-h"><div>${ay.logo?.src?`<img src="${ay.logo.src}" alt="" style="max-height:52px;max-width:200px;display:block;margin-bottom:4px"><b style="font-size:9pt">${esc(fi)}</b>`:`<b class="pr-f">${esc(fi)}</b>`}${fb.map(x=>`<span style="display:block;font-size:8pt;white-space:pre-line">${esc(x)}</span>`).join('')}</div><div class="pr-r"><b>HESAP EKSTRESİ</b><span>Düzenleme: ${fd(today())}</span></div></div>
+  return `<div class="pr-h"><div>${ay.logo?.src?`<img src="${ay.logo.src}" alt="" style="max-height:52px;max-width:200px;display:block;margin-bottom:4px"><b style="font-size:9pt">${esc(fi)}</b>`:`<b class="pr-f">${esc(fi)}</b>`}${fb.map(x=>`<span style="display:block;font-size:8pt;white-space:pre-line">${esc(x)}</span>`).join('')}</div><div class="pr-r"><b>${st.detay?'DETAYLI HESAP EKSTRESİ':'HESAP EKSTRESİ'}</b><span>Düzenleme: ${fd(today())}</span></div></div>
   <div class="pr-c"><div><b>${esc(c.ad)}</b>${eksBilgi(c).map(x=>`<span>${esc(x)}</span>`).join('')}</div><div class="pr-r"><span>Dönem: <b>${eksDonem(st.bas,st.bit)}</b></span><span>Para birimi: <b>${dv}</b></span></div></div>
   <div class="pr-s"><div><small>Devir bakiyesi</small><b>${bkT(v.devir)}</b></div><div><small>Dönem borç</small><b>${nf.format(v.borc)}</b></div><div><small>Dönem alacak</small><b>${nf.format(v.alacak)}</b></div><div><small>Kapanış bakiyesi</small><b>${bkT(v.son)}</b></div></div>
   <table class="pr-t"><thead><tr><th>Tarih</th><th>İşlem</th><th>Açıklama</th><th class="n">Borç</th><th class="n">Alacak</th><th class="n">Bakiye</th></tr></thead><tbody>
   ${st.bas&&v.once?`<tr class="dv"><td>${fd(st.bas)}</td><td>Devir bakiyesi</td><td>${fd(st.bas)} öncesi</td><td></td><td></td><td class="n">${bkT(v.devir)}</td></tr>`:''}
-  ${v.rows.map(r=>`<tr><td>${fd(r.d)}</td><td>${esc(r.ad)}</td><td>${esc(r.ac)}</td><td class="n">${r.e>0?nf.format(r.e):''}</td><td class="n">${r.e<0?nf.format(-r.e):''}</td><td class="n">${bkT(r.b)}</td></tr>`).join('')}
+  ${v.rows.map(r=>`<tr><td>${fd(r.d)}</td><td>${esc(r.ad)}</td><td>${esc(r.ac)}</td><td class="n">${r.e>0?nf.format(r.e):''}</td><td class="n">${r.e<0?nf.format(-r.e):''}</td><td class="n">${bkT(r.b)}</td></tr>${st.detay?eksKalem(r).map(k=>`<tr class="kd"><td></td><td colspan="2">${esc(k.ad)} <span style="color:#777">· ${esc(k.mik)} × ${nf.format(k.fiyat)}</span></td><td class="n">${k.satis?nf.format(k.tutar):''}</td><td class="n">${k.satis?'':nf.format(k.tutar)}</td><td></td></tr>`).join(''):''}`).join('')}
   ${!v.rows.length?'<tr><td colspan="6" style="text-align:center;color:#777">Bu dönemde hareket yok.</td></tr>':''}</tbody>
   <tfoot><tr><td colspan="3">Dönem toplamı</td><td class="n">${nf.format(v.borc)}</td><td class="n">${nf.format(v.alacak)}</td><td class="n">${bkT(v.son)}</td></tr></tfoot></table>
   ${ay.banka?`<div style="margin-top:14px;font-size:8.5pt"><b style="font-size:7pt;color:#666;display:block;margin-bottom:2px">BANKA HESAP BİLGİLERİ</b><span style="white-space:pre-line;color:#1a1f24">${esc(ay.banka)}</span></div>`:''}`}
@@ -1097,7 +1103,7 @@ function ekstrePDFBlob(id){const c=cari(id),dv=c.doviz||'TL',st=L.eks,v=eksVeri(
   d.sayfa();let y=40;const ay=A(),lg=ay.logo;
   if(lg?.src&&lg.w&&lg.h){d.resimAyarla(lg.src,lg.w,lg.h);const k=Math.min(170/lg.w,46/lg.h),lw=lg.w*k,lh=lg.h*k;d.resim(ML,y-6+(46-lh)/2,lw,lh);y+=40}
   else{d.kutu(ML,y,4,26,YES);d.yazi(ML+12,y+18,fi,{f:'b',sz:17,max:300});y+=32}
-  d.yazi(MR,40+11,'HESAP EKSTRESİ',{f:'b',sz:11,renk:KOY,hiza:'r'});d.yazi(MR,40+25,'Düzenleme tarihi: '+fd(today()),{sz:8,renk:MID,hiza:'r'});
+  d.yazi(MR,40+11,st.detay?'DETAYLI HESAP EKSTRESİ':'HESAP EKSTRESİ',{f:'b',sz:11,renk:KOY,hiza:'r'});d.yazi(MR,40+25,'Düzenleme tarihi: '+fd(today()),{sz:8,renk:MID,hiza:'r'});
   const fb=[lg?.src?fi:'',String(ay.adres||'').replace(/\s*\n\s*/g,', '),[ay.tel,ay.eposta].filter(Boolean).join(' · ')].filter(Boolean);
   for(const t of fb){y+=11;d.yazi(ML,y,t,{sz:7.8,renk:MID,max:330,f:t===fi?'b':'r'})}
   y+=10;d.cizgi(ML,y,MR,y,.8);y+=20;
@@ -1116,7 +1122,10 @@ function ekstrePDFBlob(id){const c=cari(id),dv=c.doviz||'TL',st=L.eks,v=eksVeri(
     const f=o.f||'r',sz=7.8,b=y+10.3;d.yazi(X.t,b,tar,{f,sz});d.yazi(X.i,b,isl,{f,sz,max:X.a-X.i-8});d.yazi(X.a,b,ac,{f,sz,max:AW,renk:o.f?TX:'0.3 0.33 0.36'});
     d.yazi(X.bo,b,bo,{f,sz,hiza:'r'});d.yazi(X.al,b,al,{f,sz,hiza:'r'});d.yazi(X.ba,b,ba,{f:'b',sz,hiza:'r'});y+=RH};
   if(st.bas&&v.once)satir(fd(st.bas),'Devir bakiyesi',fd(st.bas)+' öncesi '+v.once+' hareket','','',bkT(v.devir),{bg:HB});
-  for(const r of v.rows)satir(fd(r.d),r.ad,r.ac,r.e>0?nf.format(r.e):'',r.e<0?nf.format(-r.e):'',bkT(r.b));
+  const KH=12;const kalem=k=>{if(y+KH>ALT){d.sayfa();y=40;d.yazi(ML,y+8,c.ad+' — Hesap ekstresi (devam)',{f:'b',sz:9,max:360});d.yazi(MR,y+8,eksDonem(st.bas,st.bit),{sz:8,renk:MID,hiza:'r'});y+=20;y=thead(y);z=0}
+    const b=y+8.6,sz=6.9;d.yazi(X.i+8,b,'• '+k.ad,{sz,renk:'0.3 0.33 0.36',max:X.bo-62-X.i-8-80});d.yazi(X.bo-62,b,k.mik+' × '+nf.format(k.fiyat),{sz,renk:MID,hiza:'r'});
+    d.yazi(k.satis?X.bo:X.al,b,nf.format(k.tutar),{sz,renk:MID,hiza:'r'});y+=KH};
+  for(const r of v.rows){satir(fd(r.d),r.ad,r.ac,r.e>0?nf.format(r.e):'',r.e<0?nf.format(-r.e):'',bkT(r.b));if(st.detay)for(const k of eksKalem(r))kalem(k)}
   if(!v.rows.length){d.yazi((ML+MR)/2,y+14,'Bu dönemde hareket yok.',{sz:8.5,renk:MID,hiza:'c'});y+=22}
   if(y+50>ALT){d.sayfa();y=40}
   d.cizgi(ML,y+2,MR,y+2,.8,'0.6 0.63 0.66');y+=4;satir('','Dönem toplamı','',nf.format(v.borc),nf.format(v.alacak),bkT(v.son),{f:'b',bg:HB});
@@ -1127,11 +1136,11 @@ function ekstrePDFBlob(id){const c=cari(id),dv=c.doviz||'TL',st=L.eks,v=eksVeri(
 function ekstrePDF(id){const c=cari(id);if(!c)return;try{const bl=ekstrePDFBlob(id);dosyaVer(bl,eksAd(c)+'.pdf',MS?'PDF hazır: kaydedeceğiniz yeri seçin':'PDF indirildi: İndirilenler klasörü')}catch(e){console.error(e);toast('PDF oluşturulamadı','err')}}
 
 V.ekstre=id=>{const c=cari(id);if(!c)return yok();const dv=c.doviz||'TL';
-  if(L.eks.id!==id){const p=L.eks.p&&L.eks.p!=='ozel'?L.eks.p:'buyil';const [b,e]=eksAr(p);L.eks={id,p,bas:b,bit:e}}
+  if(L.eks.id!==id){const p=L.eks.p&&L.eks.p!=='ozel'?L.eks.p:'buyil';const [b,e]=eksAr(p);L.eks={id,p,bas:b,bit:e,detay:!!L.eks.detay}}
   const st=L.eks,v=eksVeri(id,st.bas,st.bit),rows=v.rows,dvr=st.bas&&v.once;
-  return `<div class="btns"><a class="btn o" href="#cari-${esc(id)}"><i class="fa fa-reply"></i> ${c.tip==='calisan'?'Çalışan':'Cari'} Sayfası</a><button class="btn w" data-a="ekstreSor" data-id="${esc(id)}"><i class="fa fa-calendar"></i> ${eksDonem(st.bas,st.bit)} <span class="mute" style="font-weight:400">· değiştir</span></button><span style="flex:1"></span><button class="btn w" data-a="ekstrePDF" data-id="${esc(id)}"><i class="fa fa-file-pdf-o"></i> PDF kaydet</button><button class="btn w" data-a="ekstreYazdir" data-id="${esc(id)}"><i class="fa fa-print"></i> Yazdır</button><button class="btn i" data-a="kopyalaTablo"><i class="fa fa-files-o"></i> Excel'e kopyala</button></div>
+  return `<div class="btns"><a class="btn o" href="#cari-${esc(id)}"><i class="fa fa-reply"></i> ${c.tip==='calisan'?'Çalışan':'Cari'} Sayfası</a><button class="btn w" data-a="ekstreSor" data-id="${esc(id)}"><i class="fa fa-calendar"></i> ${eksDonem(st.bas,st.bit)} <span class="mute" style="font-weight:400">· değiştir</span></button><div class="seg" style="display:inline-flex"><button data-a="ekDetay" data-v="0" class="${st.detay?'':'on'}">Özet</button><button data-a="ekDetay" data-v="1" class="${st.detay?'on':''}">Detaylı</button></div><span style="flex:1"></span><button class="btn w" data-a="ekstrePDF" data-id="${esc(id)}"><i class="fa fa-file-pdf-o"></i> PDF kaydet</button><button class="btn w" data-a="ekstreYazdir" data-id="${esc(id)}"><i class="fa fa-print"></i> Yazdır</button><button class="btn i" data-a="kopyalaTablo"><i class="fa fa-files-o"></i> Excel'e kopyala</button></div>
   <div class="g4" style="margin-bottom:14px">${[['Devir bakiyesi',bkT(v.devir),st.bas?fd(st.bas)+' öncesi':'Dönem başı'],['Dönem borç',nf.format(v.borc),'Cariye yazılan'],['Dönem alacak',nf.format(v.alacak),'Cariden düşülen'],['Kapanış bakiyesi',bkT(v.son),eksDonem(st.bas,st.bit)]].map(([a,b,k])=>`<div class="panel" style="margin:0;padding:12px 14px"><small class="mute" style="font-size:var(--fs-xs)">${a}</small><div style="font-size:var(--fs-lg);font-weight:600;font-variant-numeric:tabular-nums;margin-top:2px">${b} <span class="mute" style="font-size:var(--fs-xs);font-weight:500">${dv}</span></div><small class="mute" style="font-size:var(--fs-xs)">${k}</small></div>`).join('')}</div>
-  <div class="panel"><div class="ph">${esc(c.ad)} — Hesap ekstresi <span>${dv}</span></div><div class="pb">${rows.length||dvr?`<table class="t stack" id="kt"><thead><tr><th>Tarih</th><th>İşlem</th><th>Açıklama</th><th class="n">Borç</th><th class="n">Alacak</th><th class="n">Bakiye</th></tr></thead><tbody>${dvr?`<tr style="background:var(--surface-2);font-weight:500"><td>${fd(st.bas)}</td><td>Devir bakiyesi</td><td class="mute">${fd(st.bas)} öncesi ${v.once} hareket</td><td class="n"></td><td class="n"></td><td class="n">${bkT(v.devir)}</td></tr>`:''}${rows.map(r=>`<tr${r.a?` class="ck" data-a="${r.a}" data-id="${esc(r.id)}"`:''}><td>${fd(r.d)}</td><td>${esc(r.ad)}</td><td>${esc(r.ac)}</td><td class="n">${r.e>0?nf.format(r.e):''}</td><td class="n">${r.e<0?nf.format(-r.e):''}</td><td class="n ${bRenk(r.b)}">${nf.format(Math.abs(r.b))} ${bkY(r.b)}</td></tr>`).join('')}</tbody><tfoot><tr style="font-weight:600"><td colspan="3">Dönem toplamı</td><td class="n">${nf.format(v.borc)}</td><td class="n">${nf.format(v.alacak)}</td><td class="n">${bkT(v.son)}</td></tr></tfoot></table>`:'<div class="empty">Bu dönemde hareket yok.</div>'}</div></div>`};
+  <div class="panel"><div class="ph">${esc(c.ad)} — ${st.detay?'Detaylı hesap ekstresi':'Hesap ekstresi'} <span>${dv}</span></div><div class="pb">${rows.length||dvr?`<table class="t stack" id="kt"><thead><tr><th>Tarih</th><th>İşlem</th><th>Açıklama</th><th class="n">Borç</th><th class="n">Alacak</th><th class="n">Bakiye</th></tr></thead><tbody>${dvr?`<tr style="background:var(--surface-2);font-weight:500"><td>${fd(st.bas)}</td><td>Devir bakiyesi</td><td class="mute">${fd(st.bas)} öncesi ${v.once} hareket</td><td class="n"></td><td class="n"></td><td class="n">${bkT(v.devir)}</td></tr>`:''}${rows.map(r=>`<tr${r.a?` class="ck" data-a="${r.a}" data-id="${esc(r.id)}"`:''}><td>${fd(r.d)}</td><td>${esc(r.ad)}</td><td>${esc(r.ac)}</td><td class="n">${r.e>0?nf.format(r.e):''}</td><td class="n">${r.e<0?nf.format(-r.e):''}</td><td class="n ${bRenk(r.b)}">${nf.format(Math.abs(r.b))} ${bkY(r.b)}</td></tr>${st.detay?eksKalem(r).map(k=>`<tr class="eksd"><td></td><td colspan="2"><span>${esc(k.ad)}</span><small>${esc(k.mik)} × ${nf.format(k.fiyat)}</small></td><td class="n">${k.satis?nf.format(k.tutar):''}</td><td class="n">${k.satis?'':nf.format(k.tutar)}</td><td></td></tr>`).join(''):''}`).join('')}</tbody><tfoot><tr style="font-weight:600"><td colspan="3">Dönem toplamı</td><td class="n">${nf.format(v.borc)}</td><td class="n">${nf.format(v.alacak)}</td><td class="n">${bkT(v.son)}</td></tr></tfoot></table>`:'<div class="empty">Bu dönemde hareket yok.</div>'}</div></div>`};
 
 /* ================= Çalışanlar ================= */
 V.calisanlar=()=>{const st=L.calisan;const all=S.cariler.filter(c=>c.tip==='calisan');
@@ -1680,6 +1689,7 @@ document.addEventListener('click',async e=>{
   switch(a){
     case 'kapat':closeDlg();break;
     case 'ekstreSor':ekstreSor(id);break;
+    case 'ekDetay':L.eks.detay=D.v==='1';render();break;
     case 'belgeKatla':{L.bac.has(id)?L.bac.delete(id):L.bac.add(id);soft();break}
     case 'belgePDF':belgePDF(id);break;
     case 'belgeYazdir':belgeYazdir(id);break;

@@ -1,12 +1,13 @@
 {
-  "surum": 17,
-  "surumAdi": "1.17",
+  "surum": 18,
+  "surumAdi": "1.18",
   "tarih": "2026-12-15",
   "dosya": "index.html",
-  "sha256": "ae563ff870f42b8479e96ee4b3a21358d933402db0a5392ef98ed0acb15e999e",
+  "sha256": "b0e8f24340bc88c506c679cc9f686618e6bbe9ee5cff8fc7e74c19b84c424b6b",
   "enAzUygulama": "1.3.0",
   "notlar": [
-    "Üst çubuktaki Ladivu'ya basınca menü eskisi gibi açılır",
-    "Menüdeki şirket adına basınca ana sayfa açılır"
+    "Detaylı hesap ekstresi: satış ve alışların altında ürünler (miktar, fiyat, tutar)",
+    "Ekstre penceresinde Detaylı ekstre seçeneği, ekstre sayfasında Özet / Detaylı geçişi",
+    "Detaylı ekstre PDF ve yazdırmada da"
   ]
 }
