@@ -1,11 +1,11 @@
 {
-  "surum": 42,
-  "surumAdi": "1.42",
+  "surum": 43,
+  "surumAdi": "1.43",
   "tarih": "2026-12-15",
   "dosya": "index.html",
-  "sha256": "5f799232cc94bc6e87c3a730adbe486993c959db740948d89005c29706a738b0",
+  "sha256": "309557e251e1b3c833d3094b10ab2fd28bc38365d33e8f6e058b0ed8876a59f2",
   "enAzUygulama": "1.3.0",
   "notlar": [
-    "Etiket: uzunluk yönünde rulonun tamamı kullanılıyor, 'Kaydır (mm)' ayarı eklendi, müşteri adı (Not 2) kalın ve büyük"
+    "Etiket: boşluk iki uca eşit dağıtıldı (kaydır ayarı kaldırıldı), müşteri adı kalın"
   ]
 }

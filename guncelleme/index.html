@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="ih-surum" content="42">
+<meta name="ih-surum" content="43">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>İşte Hesap</title>
 <meta name="claude:search" content="İşte Hesap: küçük işletme için bulut ön muhasebe programı. Sol menüde ana sayfa, müşteriler, tedarikçiler, ürünler, satışlar, alışlar, nakit yönetimi (hesaplar, çalışanlar, masraflar, çek ve senet portföyü), ayarlar ve raporlar bulunur. Koyu lacivert yan menü, mavi başlıklı paneller ve renkli özet kutuları olan cari hesap ve stok takip programı.">
@@ -286,7 +286,7 @@ table.t{width:100%;border-collapse:separate;border-spacing:0}
 .asg{display:flex;gap:4px}.asp{display:inline-flex;flex-direction:column;align-items:flex-start;gap:0;min-width:74px;padding:4px 8px;border-radius:8px;border:1px dashed var(--border-2);background:transparent;color:var(--mute);font:inherit;font-size:var(--fs-xs);font-weight:500;cursor:pointer;text-align:start;line-height:1.25}
 .asp small{font-size:10px;opacity:.85;font-weight:400}.asp .ic{width:11px;height:11px;margin-right:2px;vertical-align:-1px}.asp.sr{border-style:solid;border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}.asp.ok{border:1px solid transparent;background:var(--accent);color:#fff}.asp:disabled{cursor:default}.asp:not(:disabled):hover{filter:brightness(.97)}
 table.spk td{vertical-align:middle}.spk .ck{cursor:pointer}
-.etl{width:198mm;height:94mm;box-sizing:border-box;border:.5mm solid #000;display:grid;grid-template-columns:30mm 1fr;background:#fff;color:#000;font-family:Inter,Arial,Helvetica,sans-serif;overflow:hidden}
+.etl{width:196mm;height:94mm;box-sizing:border-box;border:.5mm solid #000;display:grid;grid-template-columns:30mm 1fr;background:#fff;color:#000;font-family:Inter,Arial,Helvetica,sans-serif;overflow:hidden}
 .etl-m{border-right:.5mm solid #000;display:flex;align-items:center;justify-content:center;overflow:hidden}.etl-m span{writing-mode:vertical-rl;transform:rotate(180deg);font-weight:800;font-size:17mm;letter-spacing:.5mm;white-space:nowrap}
 .etl-g{display:grid;grid-template-columns:30mm 1fr;grid-template-rows:10mm 11mm 16mm 10mm 10mm 7mm 10mm 1fr}
 .etl-g>div{border-bottom:.3mm solid #000;display:flex;align-items:center;padding:0 2mm;overflow:hidden;white-space:nowrap;text-transform:uppercase}
@@ -297,10 +297,10 @@ table.spk td{vertical-align:middle}.spk .ck{cursor:pointer}
 .etl-alt>div{display:flex;align-items:center;justify-content:center;border-right:.3mm solid #000}.etl-alt>.etl-k:first-child,.etl-alt>.etl-n:nth-child(2){border-bottom:.3mm solid #000}
 .etl-n{font-size:6mm;font-weight:800}.etl-f{border-right:0!important;font-weight:900;font-size:9mm;text-align:center;line-height:1.05;white-space:normal;padding:0 3mm;text-transform:uppercase}
 .etl-s{grid-template-columns:30mm 1fr}.etl-sv{display:flex;align-items:center;justify-content:center;text-align:center;padding:6mm;font-weight:900;font-size:13mm;line-height:1.1;text-transform:uppercase;overflow:hidden}
-.etk-prev{display:flex;flex-wrap:wrap;gap:14px}.etk-pw{width:calc(198mm * .42);height:calc(94mm * .42);overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.18);border-radius:3px;background:#fff}.etk-ps{transform:scale(.42);transform-origin:0 0}
+.etk-prev{display:flex;flex-wrap:wrap;gap:14px}.etk-pw{width:calc(196mm * .42);height:calc(94mm * .42);overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.18);border-radius:3px;background:#fff}.etk-ps{transform:scale(.42);transform-origin:0 0}
 .etk-t input{min-height:32px}
 @media print{body.etk-yaz #prt{display:block}body.etk-yaz #prt .etp{width:100mm;height:200mm;position:relative;overflow:hidden;page-break-after:always;break-after:page}body.etk-yaz #prt .etp:last-child{page-break-after:auto;break-after:auto}
-body.etk-yaz #prt .etp>.etl{position:absolute;top:calc(1mm + var(--kay,0mm));left:97mm;transform-origin:0 0;transform:rotate(90deg)}body.etk-yaz #prt .etp.ters>.etl{left:3mm;top:calc(199mm - var(--kay,0mm));transform:rotate(-90deg)}
+body.etk-yaz #prt .etp>.etl{position:absolute;top:2mm;left:97mm;transform-origin:0 0;transform:rotate(90deg)}body.etk-yaz #prt .etp.ters>.etl{left:3mm;top:198mm;transform:rotate(-90deg)}
 body.etk-yaz #prt .etl,body.etk-yaz #prt .etl *{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 .mks{position:relative;margin-top:5px}#dlg div.f{font-weight:500;font-size:var(--fs-sm);color:var(--ink-2)}
 .mks-b{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;font:inherit;font-weight:400;font-size:var(--fs-base);color:var(--ink);background:var(--surface);border:1px solid var(--border-2);border-radius:var(--r);padding:6px 12px;min-height:40px;cursor:pointer}
@@ -1743,7 +1743,7 @@ V.etiketler=()=>{const st=etkSt(),acik=S.siparisler.filter(x=>x.durum!=='iptal')
   <div class="scroll" style="margin-top:12px"><table class="t etk-t"><thead><tr><th>Paket</th><th>Modül</th><th>Parça (büyük yazılır)</th><th>Not 1</th><th>Not 2 (müşteri, kalın)</th><th></th></tr></thead><tbody>${st.paket.map(etkSatir).join('')}</tbody></table></div>
   <button class="btn sm" data-a="etkEkle" style="margin-top:8px"><i class="fa fa-plus"></i> Paket ekle</button><span class="hint" style="margin-left:10px">Paket numaraları sırayla 1/${st.paket.length}, 2/${st.paket.length}… diye kendiliğinden basılır.</span>`
   :`<div class="mg" style="margin-top:12px;align-items:start"><label class="f">Etiket yazısı<textarea data-et="serbest" rows="4" placeholder="ör. TABLO&#10;veya teslim adresi">${esc(st.serbest)}</textarea></label><label class="f" style="max-width:140px">Adet<input data-et="sAdet" inputmode="numeric" value="${esc(st.sAdet)}"></label></div>`}
-  <div class="flt" style="margin-top:12px"><label style="display:flex;gap:8px;align-items:center;font-size:var(--fs-sm)"><input type="checkbox" data-et="ters" ${st.ters?'checked':''} style="width:auto;min-height:0"> Yazıcıdan ters çıkıyorsa çevir (180°)</label><label style="display:flex;gap:8px;align-items:center;font-size:var(--fs-sm);margin-left:18px">Kaydır (mm)<input data-et="kay" value="${esc(st.kay||0)}" inputmode="decimal" style="width:70px;min-height:30px"></label><span class="hint">Etiketin sonunda boşluk kalıyorsa artı (ör. 3), LADİVU tarafında boşluk kalıyorsa eksi (ör. -3) yazın.</span></div></div>
+  <div class="flt" style="margin-top:12px"><label style="display:flex;gap:8px;align-items:center;font-size:var(--fs-sm)"><input type="checkbox" data-et="ters" ${st.ters?'checked':''} style="width:auto;min-height:0"> Yazıcıdan ters çıkıyorsa çevir (180°)</label></div></div>
   <div class="panel"><div class="ph">Önizleme<span>100 × 200 mm, yan yatık</span></div><div class="pb" id="etPrev">${etkOnizle(st)}</div></div>`};
 function etkSiptenDoldur(id){const s=sip(id),st=etkSt();if(!s)return toast('Sipariş seçin','err');const c=s.cari?cari(s.cari):null,sr=spSira(s).all;
   const ilk=(s.kalemler||[])[0]?.ad||'';st.sip=id;st.urun=(String(ilk).trim().split(/\s+/)[0]||'')+' koltuk takımı';st.firma=c?.ad||'';st.adres=String(c?.adres||'').replace(/\s*\n\s*/g,' ');
@@ -1751,7 +1751,7 @@ function etkSiptenDoldur(id){const s=sip(id),st=etkSt();if(!s)return toast('Sipa
   st.paket=sr.map(p=>({modul:kKisa(p.k),parca:(p.oto?YON[p.oto]+' ':'')+(p.b?.tip==='kollu'?'kollu modül':kKisa(p.k)),not1:p.k.kumas||'',not2:s.musteri||''}));
   if(!st.paket.length)st.paket=[{modul:'',parca:'',not1:'',not2:''}];etkKaydet();render();toast(st.paket.length+' paket dolduruldu; kontrol edip düzeltebilirsiniz')}
 function etkYazdir(){const st=etkSt(),l=etkListe(st);if(!l.length)return;let p=$('#prt');if(!p){p=document.createElement('div');p.id='prt';document.body.appendChild(p)}
-  const kay=Math.max(-15,Math.min(15,+String(st.kay||0).replace(',','.')||0));p.innerHTML=l.map(x=>`<div class="etp${st.ters?' ters':''}" style="--kay:${kay}mm">${x}</div>`).join('');const sty=document.createElement('style');sty.textContent='@page{size:100mm 200mm;margin:0}';document.head.appendChild(sty);
+  p.innerHTML=l.map(x=>`<div class="etp${st.ters?' ters':''}">${x}</div>`).join('');const sty=document.createElement('style');sty.textContent='@page{size:100mm 200mm;margin:0}';document.head.appendChild(sty);
   const t=document.title;document.title='Etiket';document.body.classList.add('yazdiriliyor','etk-yaz');
   const son=()=>{document.body.classList.remove('yazdiriliyor','etk-yaz');document.title=t;p.innerHTML='';sty.remove();removeEventListener('afterprint',son)};
   addEventListener('afterprint',son);setTimeout(()=>{try{window.print()}catch(e){toast('Yazdırma açılamadı','err');son()}},80)}
