@@ -1,13 +1,13 @@
 {
-  "surum": 32,
-  "surumAdi": "1.32",
+  "surum": 33,
+  "surumAdi": "1.33",
   "tarih": "2026-12-15",
   "dosya": "index.html",
-  "sha256": "fda9dec106f9a64d835f2afab553e0833257cebd5940c93550ef5725fd001e55",
+  "sha256": "80a42c064e9cc8da6a4891d51b29ae3a5ee2bba84bc497255dfb3a1ff7100baf",
   "enAzUygulama": "1.3.0",
   "notlar": [
-    "Listelere dönünce kaldığınız yerden devam (kaydırma konumu korunur)",
-    "Son baktığınız kayıt listede işaretli görünür",
-    "Üst çubukta Geri düğmesi; klavyeden Cmd+[ veya Alt+Sol ok"
+    "Çalışanlar: Aktif / Pasif (ayrılanlar) / Tümü; açılışta aktifler",
+    "İşe giriş ve çıkış tarihleri; çalışma dönemleri ve toplam süre",
+    "İşten çıkış ve tekrar işe giriş (yeni dönem açılır)"
   ]
 }
