@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="ih-surum" content="37">
+<meta name="ih-surum" content="38">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>İşte Hesap</title>
 <meta name="claude:search" content="İşte Hesap: küçük işletme için bulut ön muhasebe programı. Sol menüde ana sayfa, müşteriler, tedarikçiler, ürünler, satışlar, alışlar, nakit yönetimi (hesaplar, çalışanlar, masraflar, çek ve senet portföyü), ayarlar ve raporlar bulunur. Koyu lacivert yan menü, mavi başlıklı paneller ve renkli özet kutuları olan cari hesap ve stok takip programı.">
@@ -673,14 +673,14 @@ function belgeToplam(b){let ara=0,ind=0,kdv=0;
   return {ara:r2(ara),ind:r2(ind),kdv:r2(kdv),genel:r2(ara-ind+kdv)}}
 
 /* ---------- bakiyeler (iç işaret: + = karşı taraf bize borçlu) ---------- */
-let C={bal:{},cek:{},senet:{},ciro:{},hb:{},stok:{}};
+let C={bal:{},cek:{},senet:{},ciro:{},alim:{},hb:{},stok:{}};
 function calc(){
-  const bal={},cek={},senet={},ciro={},hb={},stok={};
+  const bal={},cek={},senet={},ciro={},alim={},hb={},stok={};
   const add=(o,k,v)=>{if(k&&isFinite(v))o[k]=(o[k]||0)+v};
   for(const h of S.hesaplar)hb[h.id]=+h.acilis||0;
   for(const u of S.urunler)stok[u.id]=+u.acilisStok||0;
   for(const b of S.belgeler){if(b.iptal)continue;const t=belgeToplam(b).genel;
-    if(b.durum==='fatura'){if(b.cari){const tc=bCari(b)*bIs(b);add(bal,b.cari,b.tur==='satis'?tc:-tc);add(ciro,b.cari,tc)}else if(b.hesap)add(hb,b.hesap,(b.tur==='satis'?t:-t)*bIs(b))}
+    if(b.durum==='fatura'){if(b.cari){const tc=bCari(b)*bIs(b);add(bal,b.cari,b.tur==='satis'?tc:-tc);add(b.tur==='satis'?ciro:alim,b.cari,tc)}else if(b.hesap)add(hb,b.hesap,(b.tur==='satis'?t:-t)*bIs(b))}
     if(b.durum!=='siparis')for(const s of b.satirlar||[])if(s.urun)add(stok,s.urun,(b.tur==='alis'?1:-1)*bIs(b)*(+s.miktar||0));}
   for(const h of S.hareketler){const ct=h.cariTutar??h.tutar;
     if(h.tur==='tahsilat'){add(bal,h.cari,-ct);if(h.hesap&&!h.cek)add(hb,h.hesap,h.tutar)}
@@ -694,9 +694,9 @@ function calc(){
   for(const c of S.cekler){const o=c.tur==='senet'?senet:cek;
     if(c.yon==='alinan'){if(c.durum==='portfoy')add(o,c.cari,c.tutar);if(c.durum==='tahsil')add(hb,c.hesap,c.tutar);if(c.durum==='karsiliksiz')add(bal,c.cari,c.tutar)}
     else{if(c.durum==='odendi')add(hb,c.hesap,-c.tutar);if(c.durum==='bekliyor')add(o,c.cari,-c.tutar)}}
-  for(const o of [bal,cek,senet,ciro,hb,stok])for(const k in o)o[k]=r2(o[k]);
+  for(const o of [bal,cek,senet,ciro,alim,hb,stok])for(const k in o)o[k]=r2(o[k]);
   const kul={};for(const b of S.belgeler){if(b.iptal)continue;for(const x of b.satirlar||[])if(x.urun){const o=kul[x.urun]||(kul[x.urun]={satis:0,alis:0});o[b.tur]++}}
-  C={bal,cek,senet,ciro,hb,stok,kul};
+  C={bal,cek,senet,ciro,alim,hb,stok,kul};
 }
 const gosterBal=c=>{const b=C.bal[c.id]||0;return c.tip==='tedarikci'?-b:b};
 const yon=b=>b>0.004?'borçlu':b<-0.004?'alacaklı':'';
@@ -915,7 +915,7 @@ V.cari=id=>{
    <a class="sbox c-sa" data-a="ekstreSor" data-id="${esc(id)}" style="text-decoration:none;cursor:pointer"><i class="fa fa-money"></i><div><small>Açık bakiyesi</small><b class="${bRenk(b)}">${mp(Math.abs(b),dv)}</b><em>${yon(b)}</em></div><i class="fa fa-arrow-circle-right" style="font-size:var(--fs-lg)"></i></a>
    <a class="sbox c-sk" href="#cekler" style="text-decoration:none"><i class="fa fa-tag"></i><div><small>Çek bakiyesi</small><b>${mp(Math.abs(ck),dv)}</b><em>${yon(ck)}</em></div></a>
    <a class="sbox c-sk" href="#senetler" style="text-decoration:none"><i class="fa fa-tag"></i><div><small>Senet bakiyesi</small><b>${mp(Math.abs(sn),dv)}</b><em>${yon(sn)}</em></div></a>
-   <div class="sbox c-gn"><i class="fa fa-gavel"></i><div><small>${mus?'Cirosu':'Alışlar'}</small><b>${mp(C.ciro[id]||0,dv)}</b></div></div></div>
+   <div class="sbox c-gn"><i class="fa fa-gavel"></i><div><small>${mus?'Cirosu':'Alışlar'}</small><b>${mp((mus?C.ciro:C.alim)[id]||0,dv)}</b></div></div></div>
   <div class="btns">
    <button class="btn d" data-a="belgeYeni" data-tur="${mus?'satis':'alis'}" data-cari="${esc(id)}"><i class="fa fa-shopping-cart"></i> ${mus?'Satış yap':'Alış gir'}</button>
    <div class="dd"><button class="btn g" data-dd><i class="fa fa-try"></i> ${mus?'Tahsilat/ödeme':'Ödeme/tahsilat'} <i class="fa fa-caret-down"></i></button><div class="ddm">

@@ -1,12 +1,11 @@
 {
-  "surum": 37,
-  "surumAdi": "1.37",
+  "surum": 38,
+  "surumAdi": "1.38",
   "tarih": "2026-12-15",
   "dosya": "index.html",
-  "sha256": "02623120c5c463b763e72521c56c62577cf391d990e1fa3b22fae940c9385f5b",
+  "sha256": "92f41b4a5d0831662c494c2bbe9a2024ccdee47b3fefe0cbc1724a5c48ecb74e",
   "enAzUygulama": "1.3.0",
   "notlar": [
-    "Yeni renk paletleri: Petrol, Grafit, Gece & Altın, Borsa terminali, Klasik muhasebe (ETA tarzı)",
-    "Zümrüt varsayılan; her palet açık ve koyu temada ayrı görünür"
+    "Müşteri cirosuna o cariden yapılan alışlar karışıyordu; artık sadece satışlar sayılıyor (tedarikçide sadece alışlar)"
   ]
 }
