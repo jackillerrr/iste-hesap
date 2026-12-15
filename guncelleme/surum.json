@@ -1,11 +1,11 @@
 {
-  "surum": 40,
-  "surumAdi": "1.40",
+  "surum": 41,
+  "surumAdi": "1.41",
   "tarih": "2026-12-15",
   "dosya": "index.html",
-  "sha256": "a8429c9f68bfa187a5f9de898bca40142ef3115e4931b84ce6dbadd7c1f6dd73",
+  "sha256": "f22602fc46094bb1ebe46b9938e45f94ed645e737144c1ca73ed87d2d2052462",
   "enAzUygulama": "1.3.0",
   "notlar": [
-    "Yeni: Ayarlar > Etiketler. 100x200 mm paket etiketi (Türkçe/İngilizce), siparişten otomatik doldurma, paket no/toplam otomatik, serbest etiket"
+    "Etiket: kenarlardan 3 mm içeride (çerçeve tam basılır), paket no kutusu çizgileri düzeltildi, başlıklar biraz büyütüldü"
   ]
 }
