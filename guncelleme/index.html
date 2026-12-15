@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="ih-surum" content="33">
+<meta name="ih-surum" content="34">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>İşte Hesap</title>
 <meta name="claude:search" content="İşte Hesap: küçük işletme için bulut ön muhasebe programı. Sol menüde ana sayfa, müşteriler, tedarikçiler, ürünler, satışlar, alışlar, nakit yönetimi (hesaplar, çalışanlar, masraflar, çek ve senet portföyü), ayarlar ve raporlar bulunur. Koyu lacivert yan menü, mavi başlıklı paneller ve renkli özet kutuları olan cari hesap ve stok takip programı.">
@@ -241,6 +241,14 @@ table.t{width:100%;border-collapse:separate;border-spacing:0}
 .asg{display:flex;gap:4px}.asp{display:inline-flex;flex-direction:column;align-items:flex-start;gap:0;min-width:74px;padding:4px 8px;border-radius:8px;border:1px dashed var(--border-2);background:transparent;color:var(--mute);font:inherit;font-size:var(--fs-xs);font-weight:500;cursor:pointer;text-align:start;line-height:1.25}
 .asp small{font-size:10px;opacity:.85;font-weight:400}.asp .ic{width:11px;height:11px;margin-right:2px;vertical-align:-1px}.asp.sr{border-style:solid;border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}.asp.ok{border:1px solid transparent;background:var(--accent);color:#fff}.asp:disabled{cursor:default}.asp:not(:disabled):hover{filter:brightness(.97)}
 table.spk td{vertical-align:middle}.spk .ck{cursor:pointer}
+.mks{position:relative;margin-top:5px}#dlg div.f{font-weight:500;font-size:var(--fs-sm);color:var(--ink-2)}
+.mks-b{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;font:inherit;font-weight:400;font-size:var(--fs-base);color:var(--ink);background:var(--surface);border:1px solid var(--border-2);border-radius:var(--r);padding:6px 12px;min-height:40px;cursor:pointer}
+.mks-b small{display:block;font-size:var(--fs-xs);color:var(--mute);line-height:1.2}.mks.ac .mks-b,.mks-b:focus-visible{border-color:var(--accent);outline:0;box-shadow:0 0 0 3px var(--ring)}
+.mks-p{margin-top:4px;border:1px solid var(--border);border-radius:var(--r);background:var(--surface);box-shadow:var(--sh-lg);padding:8px;font-weight:400}
+.mks-q{width:100%;margin:0 0 6px!important}.mks-l{max-height:300px;overflow:auto;font-size:var(--fs-base);color:var(--ink)}
+.mks-h{font-weight:700;font-size:var(--fs-sm);padding:9px 10px 4px;color:var(--ink);position:sticky;top:0;background:var(--surface);text-transform:none}
+.mks-i{padding:7px 10px 7px 22px;border-radius:6px;cursor:pointer}.mks-i:hover,.mks-i.hl{background:var(--hover)}
+.mks-i.on{background:var(--accent);color:#fff}.mks-y{padding:10px}
 .dnm{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:end;margin-bottom:6px}.dnm .f{margin:0}.dnm .btn{margin-bottom:4px;box-shadow:none}
 #top .geri{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;border:1px solid var(--border);background:var(--surface);color:var(--ink-2);cursor:pointer;margin-right:6px;flex:none}#top .geri[hidden]{display:none}#top .geri:hover{color:var(--accent);border-color:var(--accent)}#top .geri .ic{width:16px;height:16px}
 tr.sonv>td{background:var(--accent-soft)!important;transition:background 1.2s}tr.sonv>td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
@@ -672,7 +680,7 @@ const inP=(d,key)=>{const [a,b]=perRange(L[key].p);return d>=a&&d<=b};
 let R={v:'ana',id:''};let E=null,P=null;let pending=false;
 const L={dz:'',sip:{t:'acik',q:'',as:''},musteri:{f:'aktif',s:'',b:'',q:''},tedarikci:{f:'aktif',s:'',b:'',q:''},urun:{f:'aktif',k:'',mk:'',q:''},
   satis:{t:'',p:'son1ay',ip:false,qt:'1',q:''},alis:{t:'',p:'son3ay',ip:false,qt:'1',q:''},masraf:{t:'odendi',p:'son3ay',q:''},
-  cek:{t:'portfoy',q:''},senet:{t:'portfoy',q:''},calisan:{q:'',f:'aktif'},eks:{},tak:{},bac:new Set(),rap:{p:'buay',h:''},dash:{s:'satis',n:6}};
+  cek:{t:'portfoy',q:''},senet:{t:'portfoy',q:''},calisan:{q:'',f:'aktif'},kasa:{q:'',id:''},eks:{},tak:{},bac:new Set(),rap:{p:'buay',h:''},dash:{s:'satis',n:6}};
 const V={};
 
 /* ================= Ana sayfa ================= */
@@ -1625,10 +1633,15 @@ function hesapHareket(id){const r=[];const h0=hesap(id);if(!h0)return r;
   for(const c of S.cekler){if(c.yon==='alinan'&&c.durum==='tahsil'&&c.hesap===id)r.push({d:c.islemTarih||c.vade,ad:(c.tur==='senet'?'Senet':'Çek')+' tahsili: '+cariAd(c.cari),ac:c.no,v:c.tutar});if(c.yon==='verilen'&&c.durum==='odendi'&&c.hesap===id)r.push({d:c.islemTarih||c.vade,ad:(c.tur==='senet'?'Senet':'Çek')+' ödemesi: '+cariAd(c.cari),ac:c.no,v:-c.tutar})}
   for(const b of S.belgeler)if(!b.cari&&b.hesap===id&&!b.iptal&&b.durum==='fatura')r.push({d:b.tarih,ad:'Perakende '+(b.iade?'iade':'satış')+(b.perakendeAd?': '+b.perakendeAd:''),ac:b.belgeNo,v:(b.tur==='satis'?belgeToplam(b).genel:-belgeToplam(b).genel)*bIs(b),a:'belgeAc',id:b.id,z:b.zaman});
   r.sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:(a.z||0)-(b.z||0));let s=0;for(const x of r){s+=x.v;x.b=r2(s)}return r}
-V.hesap=id=>{const h=hesap(id);if(!h)return yok();const r=hesapHareket(id).reverse(),dv=h.doviz||'TL';
+V.hesap=id=>{const h=hesap(id);if(!h)return yok();const ra=hesapHareket(id).reverse(),dv=h.doviz||'TL';
+  if(L.kasa.id!==id){L.kasa.id=id;L.kasa.q=''}const q=trl(L.kasa.q.trim());
+  const r=q?ra.filter(x=>{const t=trl([x.d==='0000'?'':fd(x.d),x.ad,x.ac,nf.format(Math.abs(x.v)),String(Math.abs(x.v)).replace('.',',')].join(' ')).replace(/\./g,'');return q.replace(/\./g,'').split(/\s+/).every(w=>t.includes(w))}):ra;
+  let gi=0,ci=0;for(const x of r){if(x.v>0)gi+=x.v;else ci-=x.v}
   return `<div class="btns"><a class="btn o" href="#hesaplar"><i class="fa fa-reply"></i> Hesaplarım</a><button class="btn w" data-a="hesapDuz" data-id="${esc(id)}"><i class="fa fa-pencil"></i> Düzenle</button><button class="btn i" data-a="virman" data-id="${esc(id)}"><i class="fa fa-exchange"></i> Virman</button><button class="btn r" data-a="masrafYeni" data-hesap="${esc(id)}"><i class="fa fa-plus"></i> Masraf gir</button><button class="btn w" data-a="kopyalaTablo"><i class="fa fa-files-o"></i> Excel'e kopyala</button></div>
   <div class="g4" style="margin-bottom:14px"><div class="sbox ${(C.hb[id]||0)<0?'c-sa':'c-gn'}"><i class="fa fa-money"></i><div><small>${esc(h.ad)} · ${GRAD[h.grup||'kasa']}</small><b>${m(C.hb[id]||0,dv)}</b></div></div></div>
-  <div class="panel"><div class="ph dk">Hesap hareketleri</div><div class="pb">${r.length?`<table class="t stack" id="kt"><thead><tr><th>Tarih</th><th>İşlem</th><th>Açıklama</th><th class="n">Giriş</th><th class="n">Çıkış</th><th class="n">Bakiye</th></tr></thead><tbody>${r.map(x=>`<tr${x.a?` class="ck" data-a="${x.a}" data-id="${esc(x.id)}"`:''}><td>${x.d==='0000'?'':fd(x.d)}</td><td>${esc(x.ad)}</td><td>${esc(x.ac||'')}</td><td class="n">${x.v>0?nf.format(x.v):''}</td><td class="n neg">${x.v<0?nf.format(-x.v):''}</td><td class="n">${nf.format(x.b)}</td></tr>`).join('')}</tbody></table>`:'<div class="mute">Hareket yok.</div>'}</div></div>`};
+  <div class="panel"><div class="ph dk">Hesap hareketleri${q?`<span>${r.length} / ${ra.length} kayıt · Giriş ${nf.format(r2(gi))} · Çıkış ${nf.format(r2(ci))}</span>`:''}</div><div class="pb">
+  <div class="srch"><label for="q-kasa">Ara:</label><input id="q-kasa" data-l="kasa.q" value="${esc(L.kasa.q)}" placeholder="tarih, cari, masraf kalemi, açıklama veya tutar… (ör. 12.03.2026, Yakıt, 1.500)" style="max-width:none"></div>
+  ${r.length?`<table class="t stack" id="kt"><thead><tr><th>Tarih</th><th>İşlem</th><th>Açıklama</th><th class="n">Giriş</th><th class="n">Çıkış</th><th class="n">Bakiye</th></tr></thead><tbody>${r.map(x=>`<tr${x.a?` class="ck" data-a="${x.a}" data-id="${esc(x.id)}"`:''}><td>${x.d==='0000'?'':fd(x.d)}</td><td>${esc(x.ad)}</td><td>${esc(x.ac||'')}</td><td class="n">${x.v>0?nf.format(x.v):''}</td><td class="n neg">${x.v<0?nf.format(-x.v):''}</td><td class="n">${nf.format(x.b)}</td></tr>`).join('')}</tbody></table>`:`<div class="mute">${q?'Aramaya uyan hareket yok.':'Hareket yok.'}</div>`}</div></div>`};
 
 /* ================= Masraflar ================= */
 V.masraflar=()=>{const st=L.masraf,t=today();
@@ -1645,7 +1658,7 @@ function masrafModal(h,pre={}){const a=A(),ed=!!h;h=h||{kalem:pre.kalem||a.masra
   const cal=S.cariler.filter(c=>c.tip==='calisan'&&c.aktif!==false).sort(sortTR),ted=S.cariler.filter(c=>c.tip==='tedarikci'&&c.aktif!==false).sort(sortTR);
   const kal=[...new Set([...a.masrafKalemleri,h.kalem].filter(Boolean))];
   openDlg(mHead(ed?'Masrafı düzenle':'Yeni masraf')+`<div class="mb">
-   <label class="f">Masraf kalemi<select id="m-k">${kal.map(k=>`<option${k===h.kalem?' selected':''}>${esc(k)}</option>`).join('')}</select></label>
+   <div class="f"><span>Masraf kalemi</span>${mkSec('m-k',h.kalem,kal)}</div>
    <div class="mg"><label class="f">İşlem tarihi<input type="date" id="m-t" value="${esc(h.tarih)}"></label><label class="f">Vadesi<input type="date" id="m-v" value="${esc(h.vade||'')}"></label><label class="f">Belge no<input id="m-b" value="${esc(h.belgeNo||'')}"></label></div>
    <label class="f">Nereden ödendi / kime borçlanıldı<select id="m-h"><option value="">Seçin…</option><option value="x"${kay==='x'?' selected':''}>Henüz ödenmedi (ödenecek olarak kaydet)</option>
     <optgroup label="Kasa / Banka / Kart">${S.hesaplar.filter(x=>x.grup!=='ortak'&&x.grup!=='veresiye').map(x=>`<option value="h:${esc(x.id)}"${kay==='h:'+x.id?' selected':''}>${esc(x.ad)} (${x.doviz||'TL'})</option>`).join('')}</optgroup>
@@ -1658,6 +1671,7 @@ function masrafModal(h,pre={}){const a=A(),ed=!!h;h=h||{kalem:pre.kalem||a.masra
 }
 async function masrafKaydet(id){const g=i=>$('#'+i).value,er=t=>{$('#fErr').textContent=t};const old=id?S.hareketler.find(x=>x.id===id):null;
   const t=num(g('m-tt')),k=g('m-h');if(!k)return er('Nereden ödendiğini seçin.');if(!(t>0))return er('Tutar girin.');if(!g('m-t'))return er('Tarih seçin.');
+  if(!g('m-k')){$('#fErr').textContent='Masraf kalemi seçin.';return}
   const h={...(old||{}),id:id||uid(),tur:'masraf',kalem:g('m-k'),tarih:g('m-t'),vade:g('m-v')||'',belgeNo:g('m-b'),tutar:r2(t),aciklama:g('m-n'),zaman:old?.zaman||Date.now()};delete h.hesap;delete h.cari;
   if(k==='x'){h.durum='odenecek';h.doviz='TL';if(!h.vade)h.vade=h.tarih}
   else if(k.startsWith('h:')){h.hesap=k.slice(2);const hs=hesap(h.hesap);h.doviz=hs?.doviz||'TL';h.durum=hs&&hs.grup==='ortak'?'onay':'odendi'}
@@ -1687,6 +1701,26 @@ const TAN=[['markalar','Ürün markalarınız','Marka','pb'],['kategoriler','Ür
 const mkBol=x=>{const i=String(x).indexOf(' - ');return i>0?[x.slice(0,i).trim(),x.slice(i+3).trim()]:['Genel',String(x).trim()]};
 const mkGruplar=()=>{const g={};(A().masrafKalemleri||[]).forEach((x,i)=>{const [gr,ad]=mkBol(x),k=trl(gr);(g[k]=g[k]||{ad:gr,l:[]}).l.push({ad,i})});
   return Object.values(g).map(o=>({...o,l:o.l.sort((a,b)=>a.ad.localeCompare(b.ad,'tr'))})).sort((a,b)=>a.ad.localeCompare(b.ad,'tr'))};
+/* aranabilir, gruplu masraf kalemi seçici (gizli input id'si eski select ile aynı) */
+function mkSec(id,val,ekstra=[]){const l=[...new Set([...(A().masrafKalemleri||[]),...ekstra].filter(Boolean))];const g={};
+  for(const x of l){const [gr,ad]=mkBol(x),k=trl(gr);(g[k]=g[k]||{ad:gr,l:[]}).l.push({ad,v:x})}
+  const gs=Object.values(g).map(o=>({...o,l:o.l.sort((a,b)=>a.ad.localeCompare(b.ad,'tr'))})).sort((a,b)=>a.ad.localeCompare(b.ad,'tr'));
+  const [vg,va]=val?mkBol(val):['',''];
+  return `<div class="mks"><input type="hidden" id="${id}" value="${esc(val||'')}"><button type="button" class="mks-b" data-a="mksAc"><span>${val?`<small>${esc(vg)}</small>${esc(va)}`:'<span class="mute">Masraf kalemi seçin</span>'}</span><i class="fa fa-caret-down"></i></button>
+  <div class="mks-p" hidden><input class="mks-q" placeholder="Ara… (grup veya kalem adı)" autocomplete="off"><div class="mks-l">${gs.map(o=>`<div class="mks-g" data-g="${esc(trl(o.ad))}"><div class="mks-h">${esc(o.ad)}</div>${o.l.map(x=>`<div class="mks-i${x.v===val?' on':''}" data-a="mksSec" data-v="${esc(x.v)}" data-s="${esc(trl(o.ad+' '+x.ad))}">${esc(x.ad)}</div>`).join('')}</div>`).join('')}<div class="mks-y mute" hidden>Eşleşen kalem yok.</div></div></div></div>`}
+function mksKapat(x){(x?[x]:document.querySelectorAll('.mks.ac')).forEach(k=>{k.classList.remove('ac');k.querySelector('.mks-p').hidden=true})}
+function mksFiltre(k){const q=trl(k.querySelector('.mks-q').value.trim());let n=0;
+  for(const g of k.querySelectorAll('.mks-g')){const gm=q&&g.dataset.g.includes(q);let c=0;for(const i of g.querySelectorAll('.mks-i')){const ok=!q||gm||q.split(/\s+/).every(w=>i.dataset.s.includes(w));i.hidden=!ok;if(ok)c++}g.hidden=!c;n+=c}
+  k.querySelector('.mks-y').hidden=n>0;k.querySelectorAll('.mks-i.hl').forEach(i=>i.classList.remove('hl'));const f=[...k.querySelectorAll('.mks-i')].find(i=>!i.hidden&&!i.closest('.mks-g').hidden);if(q&&f)f.classList.add('hl')}
+document.addEventListener('input',e=>{const k=e.target.closest?.('.mks');if(k&&e.target.classList.contains('mks-q'))mksFiltre(k)});
+document.addEventListener('keydown',e=>{const t=e.target;if(!t.classList?.contains('mks-q'))return;const k=t.closest('.mks');
+  const vis=[...k.querySelectorAll('.mks-i')].filter(i=>!i.hidden&&!i.closest('.mks-g').hidden);let j=vis.findIndex(i=>i.classList.contains('hl'));
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(!vis.length)return;vis[j]?.classList.remove('hl');j=e.key==='ArrowDown'?Math.min(vis.length-1,j+1):Math.max(0,j-1);vis[j].classList.add('hl');vis[j].scrollIntoView({block:'nearest'})}
+  else if(e.key==='Enter'){e.preventDefault();(vis[j]||vis.length===1&&vis[0])&&mksSec(k,(vis[j]||vis[0]).dataset.v)}
+  else if(e.key==='Escape'){e.preventDefault();e.stopPropagation();mksKapat(k);k.querySelector('.mks-b').focus()}},true);
+document.addEventListener('click',e=>{if(!e.target.closest?.('.mks'))mksKapat()},true);
+function mksSec(k,v){k.querySelector('input[type=hidden]').value=v;const [g,a]=mkBol(v);k.querySelector('.mks-b span').innerHTML=`<small>${esc(g)}</small>${esc(a)}`;
+  k.querySelectorAll('.mks-i').forEach(i=>i.classList.toggle('on',i.dataset.v===v));mksKapat(k);k.querySelector('.mks-b').focus()}
 V.tanimlar=()=>{const a=A();
   const kart=(baslik,ekle,items)=>`<div class="tkart"><div class="tkh2"><b>${esc(baslik.toLocaleUpperCase('tr'))}</b>${ekle}</div><div class="tkb">${items.length?items.map((x,j)=>`<button class="tch t${j%6}" ${x.at}>${esc(x.ad)}</button>`).join(''):'<span class="mute" style="font-size:var(--fs-sm)">Henüz tanım yok</span>'}</div></div>`;
   const mk=mkGruplar().map(g=>kart(g.ad,`<button class="tek" data-a="mkYeni" data-g="${esc(g.ad)}">Alt hesap ekle <i class="fa fa-plus"></i></button>`,g.l.map(x=>({ad:x.ad,at:`data-a="mkDuz" data-i="${x.i}"`})))).join('');
@@ -1998,7 +2032,7 @@ function cariSecModal(tip,mod){const l=S.cariler.filter(c=>c.tip===tip&&c.aktif!
 const csList=(l,q,tip)=>{const mod=$('#dlg').dataset.mod;const f=l.filter(c=>!q||trl(c.ad).includes(trl(q))).slice(0,80);return f.length?f.map(c=>`<a ${mod==='fin'?`data-a="fin" data-i="${tip==='musteri'?'tahsilat':'odeme'}" data-y="nakit"`:`data-a="belgeYeni" data-tur="${tip==='musteri'?'satis':'alis'}"`} data-cari="${esc(c.id)}" style="display:flex;align-items:center;gap:10px;padding:9px 12px;border-bottom:1px solid var(--border);cursor:pointer;text-decoration:none"><span class="ini" style="width:28px;height:28px;font-size:var(--fs-xs)">${esc(bas(c.ad))}</span><span style="flex:1">${esc(c.ad)}</span><span class="mute" style="font-variant-numeric:tabular-nums">${m(gosterBal(c),c.doviz||'TL')}</span></a>`).join(''):'<div class="empty">Bulunamadı</div>'};
 function topluMaasModal(){const l=S.cariler.filter(c=>c.tip==='calisan'&&c.aktif!==false).sort(sortTR);
   openDlg(mHead('Toplu maaş tahakkuku')+`<div class="mb"><p style="margin:0;font-size:var(--fs-sm)">Her çalışan için maaş tutarı çalışanın hesabına borç (masraf) olarak yazılır. Ödemeyi daha sonra çalışan sayfasından yaparsınız.</p>
-  <div class="mg"><label class="f">Tarih<input type="date" id="tm-t" value="${today()}"></label><label class="f">Masraf kalemi<select id="tm-k">${A().masrafKalemleri.map(k=>`<option${k==='Personel Giderleri Maaş'?' selected':''}>${esc(k)}</option>`).join('')}</select></label></div>
+  <div class="mg"><label class="f">Tarih<input type="date" id="tm-t" value="${today()}"></label><div class="f"><span>Masraf kalemi</span>${mkSec('tm-k',(A().masrafKalemleri||[]).find(k=>/maaş/i.test(mkBol(k)[1])&&/personel/i.test(k))||(A().masrafKalemleri||[]).find(k=>/maaş/i.test(k))||'')}</div></div>
   ${l.map(c=>`<div style="display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:10px;align-items:center"><span>${esc(c.ad)}</span><input data-tm="${esc(c.id)}" inputmode="decimal" value="${c.maas?esc(nf.format(c.maas)):''}" aria-label="${esc(c.ad)} maaş"></div>`).join('')||'<div class="mute">Aktif çalışan yok.</div>'}
   <label class="f">Not<input id="tm-n" value="${AY[new Date().getMonth()]} maaşı"></label><div class="err" id="fErr"></div></div>
   <div class="mf"><button class="btn w" data-a="kapat">Vazgeç</button><button class="btn g" data-a="topluMaasKaydet"><i class="fa fa-check"></i> Kaydet</button></div>`)}
@@ -2104,6 +2138,8 @@ document.addEventListener('click',async e=>{
       const hedefIc=c.tip==='tedarikci'?-v:v,fark=r2(hedefIc-(C.bal[id]||0));if(Math.abs(fark)<0.005){closeDlg();break}
       if(await safe(()=>put('hareketler',{id:uid(),tur:'duzelt',cari:id,tarih:$('#bd-t').value||today(),tutar:fark,aciklama:$('#bd-a').value,zaman:Date.now()}),'Bakiye düzeltildi'))closeDlg();break}
     case 'calisanYeni':calisanModal();break;
+    case 'mksAc':{const k=b.closest('.mks'),ac=!k.classList.contains('ac');mksKapat();if(ac){k.classList.add('ac');const p=k.querySelector('.mks-p');p.hidden=false;const q=k.querySelector('.mks-q');q.value='';mksFiltre(k);q.focus();k.querySelector('.mks-i.on')?.scrollIntoView({block:'center'})}break}
+    case 'mksSec':mksSec(b.closest('.mks'),D.v);break;
     case 'dnEkle':$('#dnl').insertAdjacentHTML('beforeend',donemSatir({giris:today()}));break;
     case 'dnSil':b.closest('.dnm')?.remove();break;
     case 'isCikis':case 'isGiris':{const c=cari(id);if(!c)break;const cik=a==='isCikis';openDlg(mHead(cik?'İşten çıkış':'Tekrar işe giriş')+`<div class="mb"><div style="font-weight:600;margin-bottom:10px">${esc(c.ad)}</div><label class="f req">${cik?'Çıkış tarihi':'İşe giriş tarihi'}<input type="date" id="is-t" value="${today()}"></label><span class="hint">${cik?'Çalışan pasif olur ve aktif listesinden kalkar; kayıtları ve bakiyesi durur.':'Yeni bir çalışma dönemi açılır, çalışan tekrar aktif olur. Önceki dönemler geçmişte kalır.'}</span><div class="err" id="fErr"></div></div><div class="mf"><button class="btn w" data-a="kapat">Vazgeç</button><button class="btn g" data-a="isTarihOk" data-id="${esc(id)}" data-v="${cik?'c':'g'}"><i class="fa fa-check"></i> Kaydet</button></div>`);break}
