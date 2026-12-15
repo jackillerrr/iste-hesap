@@ -1,11 +1,13 @@
 {
-  "surum": 29,
-  "surumAdi": "1.29",
+  "surum": 30,
+  "surumAdi": "1.30",
   "tarih": "2026-12-15",
   "dosya": "index.html",
-  "sha256": "49c286d4bdad0635f1933c82dbae3662b0afb0281c4c1ec01a92945b0b410f36",
+  "sha256": "a4e019d069c4b933353803e648ed0488b05c8964d3a078f707200cdd59e674e0",
   "enAzUygulama": "1.3.0",
   "notlar": [
-    "Sipariş durumları renkli: alındı gri, kesimde mavi, dikişte mor, döşemede turuncu, ambalajlı yeşil"
+    "Dizilim numaraları her zaman soldan başlar; iş emri tablosu da aynı sırada, her modül ayrı satır",
+    "İş emrinden yazdırma tarihi kaldırıldı; sayfa yatay A5'i dolduracak şekilde büyütüldü",
+    "Sipariş sayfasında her satırın dizilimdeki numarası yazar"
   ]
 }
