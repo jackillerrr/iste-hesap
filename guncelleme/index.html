@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="ih-surum" content="43">
+<meta name="ih-surum" content="44">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>İşte Hesap</title>
 <meta name="claude:search" content="İşte Hesap: küçük işletme için bulut ön muhasebe programı. Sol menüde ana sayfa, müşteriler, tedarikçiler, ürünler, satışlar, alışlar, nakit yönetimi (hesaplar, çalışanlar, masraflar, çek ve senet portföyü), ayarlar ve raporlar bulunur. Koyu lacivert yan menü, mavi başlıklı paneller ve renkli özet kutuları olan cari hesap ve stok takip programı.">
@@ -286,22 +286,20 @@ table.t{width:100%;border-collapse:separate;border-spacing:0}
 .asg{display:flex;gap:4px}.asp{display:inline-flex;flex-direction:column;align-items:flex-start;gap:0;min-width:74px;padding:4px 8px;border-radius:8px;border:1px dashed var(--border-2);background:transparent;color:var(--mute);font:inherit;font-size:var(--fs-xs);font-weight:500;cursor:pointer;text-align:start;line-height:1.25}
 .asp small{font-size:10px;opacity:.85;font-weight:400}.asp .ic{width:11px;height:11px;margin-right:2px;vertical-align:-1px}.asp.sr{border-style:solid;border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}.asp.ok{border:1px solid transparent;background:var(--accent);color:#fff}.asp:disabled{cursor:default}.asp:not(:disabled):hover{filter:brightness(.97)}
 table.spk td{vertical-align:middle}.spk .ck{cursor:pointer}
-.etl{width:196mm;height:94mm;box-sizing:border-box;border:.5mm solid #000;display:grid;grid-template-columns:30mm 1fr;background:#fff;color:#000;font-family:Inter,Arial,Helvetica,sans-serif;overflow:hidden}
-.etl-m{border-right:.5mm solid #000;display:flex;align-items:center;justify-content:center;overflow:hidden}.etl-m span{writing-mode:vertical-rl;transform:rotate(180deg);font-weight:800;font-size:17mm;letter-spacing:.5mm;white-space:nowrap}
-.etl-g{display:grid;grid-template-columns:30mm 1fr;grid-template-rows:10mm 11mm 16mm 10mm 10mm 7mm 10mm 1fr}
-.etl-g>div{border-bottom:.3mm solid #000;display:flex;align-items:center;padding:0 2mm;overflow:hidden;white-space:nowrap;text-transform:uppercase}
-.etl-k{font-weight:800;font-size:3.4mm;border-right:.3mm solid #000;justify-content:center;text-align:center;white-space:normal!important;line-height:1.05}.etl-k.nt{font-size:7mm}
-.etl-v{font-size:5mm}.etl-v.b{font-weight:800}.etl-v.xl{font-weight:900;font-size:8.5mm}.etl-v.mus{font-weight:900;font-size:6mm}.etl-v.sm{font-size:3.6mm;white-space:normal!important;line-height:1.1}
-.etl-made{grid-column:1/-1;justify-content:center;font-size:3.6mm;font-weight:700;letter-spacing:.3mm}
-.etl-alt{grid-column:1/-1;display:grid!important;grid-template-columns:30mm 22mm 1fr;grid-template-rows:1fr 1fr;align-items:stretch!important;padding:0!important;border-bottom:0!important}
+.etl{width:var(--ew,196mm);height:var(--eh,94mm);box-sizing:border-box;border:.5mm solid #000;display:grid;grid-template-columns:calc(30mm*var(--k,1)) 1fr;background:#fff;color:#000;font-family:Inter,Arial,Helvetica,sans-serif;overflow:hidden}
+.etl-m{border-right:.5mm solid #000;display:flex;align-items:center;justify-content:center;overflow:hidden}.etl-m span{writing-mode:vertical-rl;transform:rotate(180deg);font-weight:800;font-size:calc(17mm*var(--k,1));letter-spacing:calc(.5mm*var(--k,1));white-space:nowrap}
+.etl-g{display:grid;grid-template-columns:calc(30mm*var(--k,1)) 1fr;grid-template-rows:10fr 11fr 16fr 10fr 10fr 7fr 10fr 20fr}
+.etl-g>div{border-bottom:.3mm solid #000;display:flex;align-items:center;padding:0 calc(2mm*var(--k,1));overflow:hidden;white-space:nowrap;text-transform:uppercase}
+.etl-k{font-weight:800;font-size:calc(3.4mm*var(--k,1));border-right:.3mm solid #000;justify-content:center;text-align:center;white-space:normal!important;line-height:1.05}.etl-k.nt{font-size:calc(7mm*var(--k,1))}
+.etl-v{font-size:calc(5mm*var(--k,1))}.etl-v.b{font-weight:800}.etl-v.xl{font-weight:900;font-size:calc(8.5mm*var(--k,1))}.etl-v.mus{font-weight:900;font-size:calc(6mm*var(--k,1))}.etl-v.sm{font-size:calc(3.6mm*var(--k,1));white-space:normal!important;line-height:1.1}
+.etl-made{grid-column:1/-1;justify-content:center;font-size:calc(3.6mm*var(--k,1));font-weight:700;letter-spacing:calc(.3mm*var(--k,1))}
+.etl-alt{grid-column:1/-1;display:grid!important;grid-template-columns:calc(30mm*var(--k,1)) calc(22mm*var(--k,1)) 1fr;grid-template-rows:1fr 1fr;align-items:stretch!important;padding:0!important;border-bottom:0!important}
 .etl-alt>div{display:flex;align-items:center;justify-content:center;border-right:.3mm solid #000}.etl-alt>.etl-k:first-child,.etl-alt>.etl-n:nth-child(2){border-bottom:.3mm solid #000}
-.etl-n{font-size:6mm;font-weight:800}.etl-f{border-right:0!important;font-weight:900;font-size:9mm;text-align:center;line-height:1.05;white-space:normal;padding:0 3mm;text-transform:uppercase}
-.etl-s{grid-template-columns:30mm 1fr}.etl-sv{display:flex;align-items:center;justify-content:center;text-align:center;padding:6mm;font-weight:900;font-size:13mm;line-height:1.1;text-transform:uppercase;overflow:hidden}
-.etk-prev{display:flex;flex-wrap:wrap;gap:14px}.etk-pw{width:calc(196mm * .42);height:calc(94mm * .42);overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.18);border-radius:3px;background:#fff}.etk-ps{transform:scale(.42);transform-origin:0 0}
+.etl-n{font-size:calc(6mm*var(--k,1));font-weight:800}.etl-f{border-right:0!important;font-weight:900;font-size:calc(9mm*var(--k,1));text-align:center;line-height:1.05;white-space:normal;padding:0 calc(3mm*var(--k,1));text-transform:uppercase}
+.etl-s{grid-template-columns:calc(30mm*var(--k,1)) 1fr}.etl-sv{display:flex;align-items:center;justify-content:center;text-align:center;padding:calc(6mm*var(--k,1));font-weight:900;font-size:calc(13mm*var(--k,1));line-height:1.1;text-transform:uppercase;overflow:hidden}
+.etk-prev{display:flex;flex-wrap:wrap;gap:14px}.etk-pw{width:calc(var(--ew,196mm) * var(--ps,.42));height:calc(var(--eh,94mm) * var(--ps,.42));overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.18);border-radius:3px;background:#fff}.etk-ps{transform:scale(var(--ps,.42));transform-origin:0 0}
 .etk-t input{min-height:32px}
-@media print{body.etk-yaz #prt{display:block}body.etk-yaz #prt .etp{width:100mm;height:200mm;position:relative;overflow:hidden;page-break-after:always;break-after:page}body.etk-yaz #prt .etp:last-child{page-break-after:auto;break-after:auto}
-body.etk-yaz #prt .etp>.etl{position:absolute;top:2mm;left:97mm;transform-origin:0 0;transform:rotate(90deg)}body.etk-yaz #prt .etp.ters>.etl{left:3mm;top:198mm;transform:rotate(-90deg)}
-body.etk-yaz #prt .etl,body.etk-yaz #prt .etl *{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+@media print{body.etk-yaz #prt{display:block}body.etk-yaz #prt .etp{position:relative;overflow:hidden;page-break-after:always;break-after:page}body.etk-yaz #prt .etp:last-child{page-break-after:auto;break-after:auto}body.etk-yaz #prt .etp>.etl{position:absolute;transform-origin:0 0}body.etk-yaz #prt .etl,body.etk-yaz #prt .etl *{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 .mks{position:relative;margin-top:5px}#dlg div.f{font-weight:500;font-size:var(--fs-sm);color:var(--ink-2)}
 .mks-b{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;font:inherit;font-weight:400;font-size:var(--fs-base);color:var(--ink);background:var(--surface);border:1px solid var(--border-2);border-radius:var(--r);padding:6px 12px;min-height:40px;cursor:pointer}
 .mks-b small{display:block;font-size:var(--fs-xs);color:var(--mute);line-height:1.2}.mks.ac .mks-b,.mks-b:focus-visible{border-color:var(--accent);outline:0;box-shadow:0 0 0 3px var(--ring)}
@@ -1715,8 +1713,12 @@ V.hesap=id=>{const h=hesap(id);if(!h)return yok();const ra=hesapHareket(id).reve
 
 /* ================= Etiketler (100 × 200 mm, XP-470B vb.) ================= */
 const ETK_YAZI={tr:{urun:'ÜRÜN İSMİ',modul:'MODÜL',not:'NOT',adres:'ADRES',pno:'PAKET NO',ptop:'TOPLAM PAKET',made:'MADE IN TURKEY'},en:{urun:'PRODUCT',modul:'MODULE',not:'NOTE',adres:'ADDRESS',pno:'PACKAGE NO',ptop:'TOTAL PACKAGES',made:'MADE IN TURKEY'}};
-const etkBos=()=>({tur:'paket',dil:'tr',ters:false,kay:0,urun:'',adres:'',firma:'',paket:[{modul:'',parca:'',not1:'',not2:''}],serbest:'',sAdet:1,sip:''});
+const etkBos=()=>({tur:'paket',dil:'tr',ters:false,olcu:'100x200',ow:'',oh:'',urun:'',adres:'',firma:'',paket:[{modul:'',parca:'',not1:'',not2:''}],serbest:'',sAdet:1,sip:''});
 function etkSt(){if(!L.etk){try{L.etk={...etkBos(),...JSON.parse(localStorage.getItem('isteHesap:etk:'+FIRMA)||'{}')}}catch(_){L.etk=etkBos()}if(!Array.isArray(L.etk.paket)||!L.etk.paket.length)L.etk.paket=[{modul:'',parca:'',not1:'',not2:''}]}return L.etk}
+const ETK_HAZIR=[['100x200','100 × 200 mm'],['100x150','100 × 150 mm'],['100x100','100 × 100 mm'],['100x70','100 × 70 mm'],['80x50','80 × 50 mm'],['ozel','Özel ölçü…']];
+function etkOlcu(st){let w=100,h=200;if(st.olcu==='ozel'){w=+String(st.ow||'').replace(',','.')||100;h=+String(st.oh||'').replace(',','.')||200}else if(st.olcu){const p=String(st.olcu).split('x');w=+p[0]||100;h=+p[1]||200}
+  w=Math.max(30,Math.min(118,w));h=Math.max(30,Math.min(400,h));const rot=h>=w,L=rot?h:w,S=rot?w:h,ew=L-4,eh=S-6,k=Math.min(eh/94,ew/196);return {w,h,rot,ew,eh,k}}
+const etkVar=g=>`--ew:${g.ew}mm;--eh:${g.eh}mm;--k:${g.k.toFixed(4)}`;
 const etkKaydet=()=>{try{localStorage.setItem('isteHesap:etk:'+FIRMA,JSON.stringify(L.etk))}catch(_){}};
 function etkTek(st,p,i,n){const y=ETK_YAZI[st.dil]||ETK_YAZI.tr,ay=A(),mk=esc(String(ay.firma||'LADİVU').toLocaleUpperCase('tr'));
   return `<div class="etl" lang="${st.dil==='en'?'en':'tr'}"><div class="etl-m"><span>${mk}</span></div><div class="etl-g">
@@ -1730,7 +1732,7 @@ function etkTek(st,p,i,n){const y=ETK_YAZI[st.dil]||ETK_YAZI.tr,ay=A(),mk=esc(St
   </div></div>`}
 function etkSerbest(st){const ay=A(),mk=esc(String(ay.firma||'LADİVU').toLocaleUpperCase('tr'));return `<div class="etl etl-s" lang="tr"><div class="etl-m"><span>${mk}</span></div><div class="etl-sv">${esc(st.serbest).replace(/\n/g,'<br>')}</div></div>`}
 function etkListe(st){if(st.tur==='serbest'){const n=Math.max(1,Math.min(99,Math.round(+st.sAdet||1)));return Array.from({length:n},()=>etkSerbest(st))}const ps=st.paket;return ps.map((p,i)=>etkTek(st,p,i,ps.length))}
-const etkOnizle=st=>{const l=etkListe(st);return `<div class="etk-prev">${l.slice(0,6).map(x=>`<div class="etk-pw"><div class="etk-ps">${x}</div></div>`).join('')}${l.length>6?`<div class="mute" style="align-self:center">+${l.length-6} etiket daha</div>`:''}</div>`};
+const etkOnizle=st=>{const l=etkListe(st),g=etkOlcu(st);return `<div class="etk-prev" style="${etkVar(g)};--ps:${Math.min(1.3,82/g.ew).toFixed(3)}">${l.slice(0,6).map(x=>`<div class="etk-pw"><div class="etk-ps">${x}</div></div>`).join('')}${l.length>6?`<div class="mute" style="align-self:center">+${l.length-6} etiket daha</div>`:''}</div>`};
 const etkSatir=(p,i)=>`<tr data-ei="${i}"><td class="mute" style="width:34px"><b>${i+1}</b></td><td><input data-et="modul" value="${esc(p.modul)}" placeholder="ör. 4'lü koltuk"></td><td><input data-et="parca" value="${esc(p.parca)}" placeholder="ör. Sol kollu modül"></td><td><input data-et="not1" value="${esc(p.not1)}" placeholder="ör. Enzo 02"></td><td><input data-et="not2" value="${esc(p.not2)}" placeholder="ör. müşteri adı"></td><td style="white-space:nowrap"><button class="btn sm" data-a="etkKopya" data-i="${i}" title="Satırı çoğalt" aria-label="Satırı çoğalt"><i class="fa fa-files-o"></i></button> <button class="btn r sm" data-a="etkSil" data-i="${i}" aria-label="Satırı sil">×</button></td></tr>`;
 V.etiketler=()=>{const st=etkSt(),acik=S.siparisler.filter(x=>x.durum!=='iptal').sort((a,b)=>(b.tarih||'')<(a.tarih||'')?-1:1).slice(0,80);
   return `<div class="wrap" style="margin-bottom:14px"><div class="flt" style="flex-wrap:wrap;gap:10px">
@@ -1743,21 +1745,24 @@ V.etiketler=()=>{const st=etkSt(),acik=S.siparisler.filter(x=>x.durum!=='iptal')
   <div class="scroll" style="margin-top:12px"><table class="t etk-t"><thead><tr><th>Paket</th><th>Modül</th><th>Parça (büyük yazılır)</th><th>Not 1</th><th>Not 2 (müşteri, kalın)</th><th></th></tr></thead><tbody>${st.paket.map(etkSatir).join('')}</tbody></table></div>
   <button class="btn sm" data-a="etkEkle" style="margin-top:8px"><i class="fa fa-plus"></i> Paket ekle</button><span class="hint" style="margin-left:10px">Paket numaraları sırayla 1/${st.paket.length}, 2/${st.paket.length}… diye kendiliğinden basılır.</span>`
   :`<div class="mg" style="margin-top:12px;align-items:start"><label class="f">Etiket yazısı<textarea data-et="serbest" rows="4" placeholder="ör. TABLO&#10;veya teslim adresi">${esc(st.serbest)}</textarea></label><label class="f" style="max-width:140px">Adet<input data-et="sAdet" inputmode="numeric" value="${esc(st.sAdet)}"></label></div>`}
-  <div class="flt" style="margin-top:12px"><label style="display:flex;gap:8px;align-items:center;font-size:var(--fs-sm)"><input type="checkbox" data-et="ters" ${st.ters?'checked':''} style="width:auto;min-height:0"> Yazıcıdan ters çıkıyorsa çevir (180°)</label></div></div>
-  <div class="panel"><div class="ph">Önizleme<span>100 × 200 mm, yan yatık</span></div><div class="pb" id="etPrev">${etkOnizle(st)}</div></div>`};
+  <div class="flt" style="margin-top:12px;flex-wrap:wrap;gap:12px;align-items:center"><label style="display:flex;gap:8px;align-items:center;font-size:var(--fs-sm)">Etiket ölçüsü<select data-et="olcu" style="width:auto;min-height:32px">${ETK_HAZIR.map(([v,t])=>`<option value="${v}"${(st.olcu||'100x200')===v?' selected':''}>${t}</option>`).join('')}</select></label>
+   ${st.olcu==='ozel'?`<label style="display:flex;gap:6px;align-items:center;font-size:var(--fs-sm)">Genişlik<input data-et="ow" value="${esc(st.ow||'')}" inputmode="decimal" placeholder="100" style="width:70px;min-height:32px">mm</label><label style="display:flex;gap:6px;align-items:center;font-size:var(--fs-sm)">Uzunluk<input data-et="oh" value="${esc(st.oh||'')}" inputmode="decimal" placeholder="200" style="width:70px;min-height:32px">mm</label>${(+String(st.ow||0).replace(',','.'))>108?'<span class="hint" style="color:var(--red)">XP-470B en fazla 108 mm genişliğe basar.</span>':''}`:''}
+   <label style="display:flex;gap:8px;align-items:center;font-size:var(--fs-sm)"><input type="checkbox" data-et="ters" ${st.ters?'checked':''} style="width:auto;min-height:0"> Yazıcıdan ters çıkıyorsa çevir (180°)</label></div></div>
+  <div class="panel"><div class="ph">Önizleme<span>${(g=>`${nq.format(g.w)} × ${nq.format(g.h)} mm${g.rot?', yan yatık':''}`)(etkOlcu(st))}</span></div><div class="pb" id="etPrev">${etkOnizle(st)}</div></div>`};
 function etkSiptenDoldur(id){const s=sip(id),st=etkSt();if(!s)return toast('Sipariş seçin','err');const c=s.cari?cari(s.cari):null,sr=spSira(s).all;
   const ilk=(s.kalemler||[])[0]?.ad||'';st.sip=id;st.urun=(String(ilk).trim().split(/\s+/)[0]||'')+' koltuk takımı';st.firma=c?.ad||'';st.adres=String(c?.adres||'').replace(/\s*\n\s*/g,' ');
   if(c?.sinif&&/ihracat|export/i.test(c.sinif))st.dil='en';
   st.paket=sr.map(p=>({modul:kKisa(p.k),parca:(p.oto?YON[p.oto]+' ':'')+(p.b?.tip==='kollu'?'kollu modül':kKisa(p.k)),not1:p.k.kumas||'',not2:s.musteri||''}));
   if(!st.paket.length)st.paket=[{modul:'',parca:'',not1:'',not2:''}];etkKaydet();render();toast(st.paket.length+' paket dolduruldu; kontrol edip düzeltebilirsiniz')}
 function etkYazdir(){const st=etkSt(),l=etkListe(st);if(!l.length)return;let p=$('#prt');if(!p){p=document.createElement('div');p.id='prt';document.body.appendChild(p)}
-  p.innerHTML=l.map(x=>`<div class="etp${st.ters?' ters':''}">${x}</div>`).join('');const sty=document.createElement('style');sty.textContent='@page{size:100mm 200mm;margin:0}';document.head.appendChild(sty);
+  const g=etkOlcu(st);let pos;if(g.rot)pos=st.ters?`left:3mm;top:${g.h-2}mm;transform:rotate(-90deg)`:`left:${g.w-3}mm;top:2mm;transform:rotate(90deg)`;else pos=st.ters?`left:${g.w-2}mm;top:${g.h-3}mm;transform:rotate(180deg)`:'left:2mm;top:3mm';
+  p.innerHTML=l.map(x=>`<div class="etp" style="width:${g.w}mm;height:${g.h}mm;${etkVar(g)}">${x}</div>`).join('');const sty=document.createElement('style');sty.textContent=`@page{size:${g.w}mm ${g.h}mm;margin:0}body.etk-yaz #prt .etp>.etl{${pos}}`;document.head.appendChild(sty);
   const t=document.title;document.title='Etiket';document.body.classList.add('yazdiriliyor','etk-yaz');
   const son=()=>{document.body.classList.remove('yazdiriliyor','etk-yaz');document.title=t;p.innerHTML='';sty.remove();removeEventListener('afterprint',son)};
   addEventListener('afterprint',son);setTimeout(()=>{try{window.print()}catch(e){toast('Yazdırma açılamadı','err');son()}},80)}
 document.addEventListener('input',e=>{const t=e.target;if(!t.dataset?.et||R.v!=='etiketler')return;const st=etkSt(),k=t.dataset.et,tr=t.closest('tr[data-ei]');
   const v=t.type==='checkbox'?t.checked:t.value;if(tr)st.paket[+tr.dataset.ei][k]=v;else st[k]=v;etkKaydet();const pv=$('#etPrev');if(pv)pv.innerHTML=etkOnizle(st)});
-document.addEventListener('change',e=>{const t=e.target;if(t.dataset?.et==='ters'&&R.v==='etiketler'){etkSt().ters=t.checked;etkKaydet()}if(t.id==='etk-sip')etkSt().sip=t.value});
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset?.et==='ters'&&R.v==='etiketler'){etkSt().ters=t.checked;etkKaydet()}if(t.dataset?.et==='olcu'&&R.v==='etiketler'){etkSt().olcu=t.value;etkKaydet();render()}if(t.id==='etk-sip')etkSt().sip=t.value});
 
 /* ================= Masraflar ================= */
 V.masraflar=()=>{const st=L.masraf,t=today();
@@ -2258,7 +2263,7 @@ document.addEventListener('click',async e=>{
     case 'etkEkle':{const st=etkSt(),son=st.paket[st.paket.length-1]||{};st.paket.push({modul:son.modul||'',parca:'',not1:son.not1||'',not2:son.not2||''});etkKaydet();render();setTimeout(()=>{const r=document.querySelectorAll('.etk-t tbody tr');r[r.length-1]?.querySelector('[data-et=parca]')?.focus()},30);break}
     case 'etkKopya':{const st=etkSt();st.paket.splice(+D.i+1,0,{...st.paket[+D.i]});etkKaydet();render();break}
     case 'etkSil':{const st=etkSt();st.paket.splice(+D.i,1);if(!st.paket.length)st.paket=[{modul:'',parca:'',not1:'',not2:''}];etkKaydet();render();break}
-    case 'etkTemizle':{const st=etkSt();L.etk={...etkBos(),tur:st.tur,dil:st.dil,ters:st.ters,kay:st.kay};etkKaydet();render();break}
+    case 'etkTemizle':{const st=etkSt();L.etk={...etkBos(),tur:st.tur,dil:st.dil,ters:st.ters,olcu:st.olcu,ow:st.ow,oh:st.oh};etkKaydet();render();break}
     case 'etkSip':etkSiptenDoldur($('#etk-sip')?.value);break;
     case 'etkYazdir':etkYazdir();break;
     case 'mksAc':{const k=b.closest('.mks'),ac=!k.classList.contains('ac');mksKapat();if(ac){k.classList.add('ac');const p=k.querySelector('.mks-p');p.hidden=false;const q=k.querySelector('.mks-q');q.value='';mksFiltre(k);q.focus();k.querySelector('.mks-i.on')?.scrollIntoView({block:'center'})}break}

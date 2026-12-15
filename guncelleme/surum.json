@@ -1,11 +1,11 @@
 {
-  "surum": 43,
-  "surumAdi": "1.43",
+  "surum": 44,
+  "surumAdi": "1.44",
   "tarih": "2026-12-15",
   "dosya": "index.html",
-  "sha256": "309557e251e1b3c833d3094b10ab2fd28bc38365d33e8f6e058b0ed8876a59f2",
+  "sha256": "4985b413a9ce80f191016acbf82220e271f14fa9529284e514449f96e01f7238",
   "enAzUygulama": "1.3.0",
   "notlar": [
-    "Etiket: boşluk iki uca eşit dağıtıldı (kaydır ayarı kaldırıldı), müşteri adı kalın"
+    "Etiket ölçüsü seçilebilir: 100x200 (varsayılan), 100x150, 100x100, 100x70, 80x50 veya özel ölçü; düzen ölçüye göre orantılı"
   ]
 }
