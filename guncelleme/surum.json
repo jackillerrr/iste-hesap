@@ -1,14 +1,12 @@
 {
-  "surum": 22,
-  "surumAdi": "1.22",
+  "surum": 23,
+  "surumAdi": "1.23",
   "tarih": "2026-12-15",
   "dosya": "index.html",
-  "sha256": "47d4929333e7e9b8389955c4e27fd0d453f20dbcd627cea837ea9a86e1a75559",
+  "sha256": "6e57dba73d5a76725533f213fe52ae9ddf7a36275ed9563f876f4bc1e4465dc5",
   "enAzUygulama": "1.3.0",
   "notlar": [
-    "Dizilim: üstten görünüş, ölçülü çizim (köşe, şezlong, kol ve sehpa)",
-    "Ürün kartında ölçü ve çizim tipi",
-    "Siparişte ve satışta ürün fiyatı cari para birimine TCMB kuruyla çevrilir",
-    "Ürün bilgisi paketi yükleme (Yedekten geri yükle ile)"
+    "Siparişte ürün arama listesi artık kesilmiyor",
+    "Aramada 'Aldığım malzemeler'de kalan ürünler de ayrı başlıkla çıkıyor"
   ]
 }

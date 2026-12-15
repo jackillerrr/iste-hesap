@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="ih-surum" content="22">
+<meta name="ih-surum" content="23">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>İşte Hesap</title>
 <meta name="claude:search" content="İşte Hesap: küçük işletme için bulut ön muhasebe programı. Sol menüde ana sayfa, müşteriler, tedarikçiler, ürünler, satışlar, alışlar, nakit yönetimi (hesaplar, çalışanlar, masraflar, çek ve senet portföyü), ayarlar ve raporlar bulunur. Koyu lacivert yan menü, mavi başlıklı paneller ve renkli özet kutuları olan cari hesap ve stok takip programı.">
@@ -241,6 +241,7 @@ table.t{width:100%;border-collapse:separate;border-spacing:0}
 .asg{display:flex;gap:4px}.asp{display:inline-flex;flex-direction:column;align-items:flex-start;gap:0;min-width:74px;padding:4px 8px;border-radius:8px;border:1px dashed var(--border-2);background:transparent;color:var(--mute);font:inherit;font-size:var(--fs-xs);font-weight:500;cursor:pointer;text-align:start;line-height:1.25}
 .asp small{font-size:10px;opacity:.85;font-weight:400}.asp .ic{width:11px;height:11px;margin-right:2px;vertical-align:-1px}.asp.sr{border-style:solid;border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}.asp.ok{border:1px solid transparent;background:var(--accent);color:#fff}.asp:disabled{cursor:default}.asp:not(:disabled):hover{filter:brightness(.97)}
 table.spk td{vertical-align:middle}.spk .ck{cursor:pointer}
+#spSug{position:static;margin-top:6px;max-height:min(60vh,520px)}
 .czs{display:block;height:auto;color:var(--ink-2);font-family:inherit}.czs .cz-o{fill:var(--surface);stroke:currentColor;stroke-width:1.4}.czs .cz-b{fill:color-mix(in srgb,currentColor 14%,transparent);stroke:currentColor;stroke-width:.8}.czs .cz-h{fill:#b9875a;fill-opacity:.55;stroke:currentColor;stroke-width:.6}.czs .cz-s{stroke:currentColor;stroke-width:.6;stroke-dasharray:3 3}.czs .cz-d{stroke:currentColor;stroke-width:.6}.czs .cz-t{font-size:12px;fill:var(--mute)}.czs .cz-n{fill:var(--accent);stroke:none}.czs .cz-nt{font-size:10px;font-weight:700;fill:#fff}
 .dzl{display:flex;flex-wrap:wrap;gap:6px}.dz{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:78px;min-height:58px;padding:6px 10px;border:1.5px solid var(--border-2);border-radius:8px;background:var(--surface-2);font-size:var(--fs-xs);text-align:center}.dz b{position:absolute;top:3px;left:6px;font-size:10px;color:var(--mute)}.dz span{font-weight:600;color:var(--ink)}.dz em{font-style:normal;color:var(--mute)}.dz i{font-style:normal;font-weight:700;font-size:10px;color:var(--accent);margin-top:2px}.dz.y{border-color:var(--accent)}
 .atk{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:10px}.atk small{display:block;font-size:var(--fs-xs);color:var(--mute);margin-bottom:4px}.atl td{vertical-align:middle}
@@ -2154,8 +2155,10 @@ document.addEventListener('input',e=>{const t=e.target;
   if(t.id==='cs-q'){const tip=$('#dlg').dataset.tip;$('#cs-l').innerHTML=csList(S.cariler.filter(c=>c.tip===tip&&c.aktif!==false).sort(sortTR),t.value,tip)}
   if(t.closest('#dlg')&&t.id&&t.id.startsWith('sk-'))skTop();
   if(t.id==='spAra'){const q=trl(t.value.trim()),sg=$('#spSug');if(!q){sg.hidden=true;return}
-    const l=S.urunler.filter(u=>u.aktif!==false&&kulUyar(u,'satis')&&[u.ad,u.kod,u.barkod].some(x=>trl(x).includes(q))).sort(sortTR).slice(0,12);
-    sg.innerHTML=icx(l.length?l.map(u=>`<a data-ssug="${esc(u.id)}"><span class="sl">${urs(u,'k')}<span>${esc(u.ad)}${u.yonlu?' <span class="mute">· yönlü</span>':''}</span></span><span class="mute">${u.satisFiyat?nf.format(+u.satisFiyat):''}</span></a>`).join(''):'<div class="mute" style="padding:8px 10px">Sattığınız ürünler arasında bulunamadı.</div>');sg.hidden=false;return}
+    const hep=S.urunler.filter(u=>u.aktif!==false&&[u.ad,u.kod,u.barkod].some(x=>trl(x).includes(q))).sort((a,b)=>(trl(a.ad).startsWith(q)?0:1)-(trl(b.ad).startsWith(q)?0:1)||sortTR(a,b));
+    const l=hep.filter(u=>kulUyar(u,'satis')),d=hep.filter(u=>!kulUyar(u,'satis'));
+    const row=u=>`<a data-ssug="${esc(u.id)}"><span class="sl">${urs(u,'k')}<span>${esc(u.ad)}${u.yonlu?' <span class="mute">· yönlü</span>':''}</span></span><span class="mute">${u.satisFiyat?nf.format(+u.satisFiyat)+' '+esc(u.doviz||'TL'):''}</span></a>`;
+    sg.innerHTML=icx((l.length?l.slice(0,40).map(row).join('')+(l.length>40?`<div class="mute" style="padding:6px 10px;font-size:var(--fs-xs)">+${l.length-40} ürün daha; aramayı daraltın</div>`:''):'<div class="mute" style="padding:8px 10px">Sattığınız ürünler arasında bulunamadı.</div>')+(d.length?`<div class="mute" style="padding:8px 10px 4px;font-size:var(--fs-xs);border-top:1px solid var(--border)">Aldığınız malzemeler arasında eşleşenler</div>`+d.slice(0,10).map(row).join(''):''));sg.hidden=false;return}
   if(t.id==='uAra'){const q=trl(t.value.trim()),sg=$('#sug');if(!q){sg.hidden=true;return}
     const hep=S.urunler.filter(u=>u.aktif!==false&&[u.ad,u.kod,u.barkod].some(x=>trl(x).includes(q))).sort(sortTR);const tur=E?.tur||'satis';
     const l=hep.filter(u=>kulUyar(u,tur)).slice(0,10),d=hep.filter(u=>!kulUyar(u,tur)).slice(0,5);
