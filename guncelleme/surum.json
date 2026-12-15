@@ -1,11 +1,11 @@
 {
-  "surum": 38,
-  "surumAdi": "1.38",
+  "surum": 39,
+  "surumAdi": "1.39",
   "tarih": "2026-12-15",
   "dosya": "index.html",
-  "sha256": "92f41b4a5d0831662c494c2bbe9a2024ccdee47b3fefe0cbc1724a5c48ecb74e",
+  "sha256": "11c175a225b78cafb52bec6a49a4d6fc5b7aca7857d9db965de3b6bec755fd23",
   "enAzUygulama": "1.3.0",
   "notlar": [
-    "Müşteri cirosuna o cariden yapılan alışlar karışıyordu; artık sadece satışlar sayılıyor (tedarikçide sadece alışlar)"
+    "BizimHesap'tan yanlış türde gelen 31 iade belgesi düzeltildi (13 müşteri iadesi, 18 tedarikçiye iade); bakiye ve stok aynı, ciro ve raporlar BizimHesap ile aynı"
   ]
 }

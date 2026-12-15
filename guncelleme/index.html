@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="ih-surum" content="38">
+<meta name="ih-surum" content="39">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>İşte Hesap</title>
 <meta name="claude:search" content="İşte Hesap: küçük işletme için bulut ön muhasebe programı. Sol menüde ana sayfa, müşteriler, tedarikçiler, ürünler, satışlar, alışlar, nakit yönetimi (hesaplar, çalışanlar, masraflar, çek ve senet portföyü), ayarlar ve raporlar bulunur. Koyu lacivert yan menü, mavi başlıklı paneller ve renkli özet kutuları olan cari hesap ve stok takip programı.">
@@ -663,6 +663,12 @@ async function put(col,o){await db.doc(cn(col)+'/'+o.id).set(JSON.parse(JSON.str
 async function del(col,id){await db.doc(cn(col)+'/'+id).delete()}
 async function safe(fn,ok){if(!db){toast('Kayıtlara bağlı değil','err');return false}try{await fn();if(ok)toast(ok);return true}catch(e){console.error(e);toast('Kaydedilemedi: '+(e.message||e),'err');return false}}
 const putA=patch=>put('ayarlar',{...A(),...patch,id:'genel'});
+/* BizimHesap aktarımında iade türü kaybolan 31 belge: müşteri iadeleri alış, tedarikçi iadeleri satış olarak gelmişti (kullanıcı onayı 15.12.2026). Bakiye ve stok etkisi aynı, sadece tür düzelir. */
+const BHIADE={satis:['bhe4fb30c59a5f3a', 'bh37493c4aeb1b88', 'bhfedf18a320fc8e', 'bh9a479918bf8e7e', 'bha756a04d13d0f6', 'bh44787210694ec5', 'bhda9575ec7954ec', 'bh2f071b9d67368a', 'bh8563846db837df', 'bhcf470d7d315e81', 'bh75941497eec10b', 'bh2de45dad798599', 'bh325ad22c03aba1'],alis:['bhcd83bc7d91e510', 'bhe5b0a98b37a9bf', 'bhe3cda10c837af5', 'bh551560d47dac2e', 'bh3cd46225b70298', 'bhf6f8f5b3e6f20a', 'bh6ef1f9ee0a7f19', 'bhb686da8afe6a92', 'bh3a40dfdd2452fb', 'bha51eb2463544ce', 'bh76651ebbac566f', 'bhcc2b7ee2c7314c', 'bhcda5b6e6db2f8d', 'bhc37245086dfd3e', 'bh470e045ddca5f8', 'bhd785facb3f2f98', 'bhec18cd49692350', 'bh5a1e76b5e104d8']};let bhIadeYapildi=false;
+async function bhIadeDuzelt(){if(bhIadeYapildi)return;bhIadeYapildi=true;try{if(A().bhIadeFix)return;let n=0;
+  for(const [yeni,ids] of Object.entries(BHIADE))for(const id of ids){const b=S.belgeler.find(x=>x.id===id);if(!b||b.iade||b.tur===yeni)continue;await put('belgeler',{...b,tur:yeni,iade:true,bhIadeEski:b.tur});n++}
+  if(n){await putA({bhIadeFix:today()});toast(n+' iade belgesi düzeltildi (BizimHesap aktarımı)')}}catch(e){console.error(e)}}
+
 
 /* cariye işlenen tutar: belge carinin para biriminden farklıysa sevkte kaydedilen karşılık (cariTutar) */
 /* iade belgeleri: aynı tür (satış/alış), ters yönde işlenir */
@@ -2434,7 +2440,7 @@ async function localDB(){const K='isteHesap:';const mem={};const ls={};let idb=n
     db.collection(cn(col)).onSnapshot(snap=>{
       S[col]=snap.docs.map(x=>{const v=x.data();return {...v,id:v.id||x.id}});
       if(!snap.metadata?.fromCache)loaded[col]=true;
-      if(col==='ayarlar')document.body.classList.add('hazir');if(COLS.every(k=>loaded[k])){dbHazirRes();gncIlk();if(yerel)kurIlk();if(!yerel){clearTimeout(tm);st.textContent=''}setTimeout(hatirlatIlk,500);firmaKontrol()}
+      if(col==='ayarlar')document.body.classList.add('hazir');if(COLS.every(k=>loaded[k])){dbHazirRes();gncIlk();if(yerel)kurIlk();if(!yerel){clearTimeout(tm);st.textContent=''}setTimeout(hatirlatIlk,500);setTimeout(bhIadeDuzelt,1500);firmaKontrol()}
       clearTimeout(render.t);render.t=setTimeout(soft,30);
     },err=>{console.error(err);st.textContent='Okuma hatası: '+(err.message||err)});
   }
