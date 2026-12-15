@@ -1,14 +1,15 @@
 {
-  "surum": 26,
-  "surumAdi": "1.26",
+  "surum": 27,
+  "surumAdi": "1.27",
   "tarih": "2026-12-15",
   "dosya": "index.html",
-  "sha256": "fff95d2beff7d11449935265f9e6957fdd01ed2c884ce2b501cf20e97ec66885",
+  "sha256": "829df74413dee8ef673d05d53d88dde65dc9f771673ca9619a2c332debaf8a65",
   "enAzUygulama": "1.3.0",
   "notlar": [
-    "Dizilim çizimleri 2025 kataloğundaki teknik çizimlerle aynı (Strada, Stella, Emilio, Capella)",
-    "Diğer modeller için ortak çizim; takımlar (3+3+1) parçalara ayrılır",
-    "Siparişte para birimi seçilebilir; cari farklıysa sevkte kur karşılığı cariye işlenir",
-    "Ölçüsü girilmemiş ürünler için açıklama (soru işareti kalktı)"
+    "Aşamalar sadeleşti: alındı, kesim, dikim, döşeme, ambalajlı (iskelet ve hazırlama kaldırıldı)",
+    "Sipariş listesinde durum seçimi bütün modüllere uygulanır; ambalajlı olunca Sevk et düğmesi",
+    "Ürünler sütununda dizilim sırasıyla özet",
+    "Modüllerde sırt minderi ve kırlent (ölçü, adet, kumaş); iş emrinde de görünür",
+    "Atölye sekmesi kaldırıldı"
   ]
 }
