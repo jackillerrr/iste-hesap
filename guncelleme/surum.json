@@ -1,12 +1,14 @@
 {
-  "surum": 25,
-  "surumAdi": "1.25",
+  "surum": 26,
+  "surumAdi": "1.26",
   "tarih": "2026-12-15",
   "dosya": "index.html",
-  "sha256": "91497fc3bd67936368ea93fc37e3ce53afe8e1be56daf37f5b35fba9bbde4fb5",
+  "sha256": "fff95d2beff7d11449935265f9e6957fdd01ed2c884ce2b501cf20e97ec66885",
   "enAzUygulama": "1.3.0",
   "notlar": [
-    "Dizilim: çizimde parçaya tıklayınca yer ve kol seçimi",
-    "Dizilim parçaları sürükle-bırak ile sıralanır (fare ve dokunmatik)"
+    "Dizilim çizimleri 2025 kataloğundaki teknik çizimlerle aynı (Strada, Stella, Emilio, Capella)",
+    "Diğer modeller için ortak çizim; takımlar (3+3+1) parçalara ayrılır",
+    "Siparişte para birimi seçilebilir; cari farklıysa sevkte kur karşılığı cariye işlenir",
+    "Ölçüsü girilmemiş ürünler için açıklama (soru işareti kalktı)"
   ]
 }
