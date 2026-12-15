@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="ih-surum" content="31">
+<meta name="ih-surum" content="32">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>İşte Hesap</title>
 <meta name="claude:search" content="İşte Hesap: küçük işletme için bulut ön muhasebe programı. Sol menüde ana sayfa, müşteriler, tedarikçiler, ürünler, satışlar, alışlar, nakit yönetimi (hesaplar, çalışanlar, masraflar, çek ve senet portföyü), ayarlar ve raporlar bulunur. Koyu lacivert yan menü, mavi başlıklı paneller ve renkli özet kutuları olan cari hesap ve stok takip programı.">
@@ -241,6 +241,8 @@ table.t{width:100%;border-collapse:separate;border-spacing:0}
 .asg{display:flex;gap:4px}.asp{display:inline-flex;flex-direction:column;align-items:flex-start;gap:0;min-width:74px;padding:4px 8px;border-radius:8px;border:1px dashed var(--border-2);background:transparent;color:var(--mute);font:inherit;font-size:var(--fs-xs);font-weight:500;cursor:pointer;text-align:start;line-height:1.25}
 .asp small{font-size:10px;opacity:.85;font-weight:400}.asp .ic{width:11px;height:11px;margin-right:2px;vertical-align:-1px}.asp.sr{border-style:solid;border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}.asp.ok{border:1px solid transparent;background:var(--accent);color:#fff}.asp:disabled{cursor:default}.asp:not(:disabled):hover{filter:brightness(.97)}
 table.spk td{vertical-align:middle}.spk .ck{cursor:pointer}
+#top .geri{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;border:1px solid var(--border);background:var(--surface);color:var(--ink-2);cursor:pointer;margin-right:6px;flex:none}#top .geri[hidden]{display:none}#top .geri:hover{color:var(--accent);border-color:var(--accent)}#top .geri .ic{width:16px;height:16px}
+tr.sonv>td{background:var(--accent-soft)!important;transition:background 1.2s}tr.sonv>td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
 .as0{--asr:#6b7280;--asb:rgba(107,114,128,.12)}.as1{--asr:#2563eb;--asb:rgba(37,99,235,.13)}.as2{--asr:#7c3aed;--asb:rgba(124,58,237,.13)}.as3{--asr:#d97706;--asb:rgba(217,119,6,.15)}.as4{--asr:#16a34a;--asb:rgba(22,163,74,.15)}
 [data-mode=dark] .as0{--asr:#a1a1aa}[data-mode=dark] .as1{--asr:#60a5fa}[data-mode=dark] .as2{--asr:#a78bfa}[data-mode=dark] .as3{--asr:#fbbf24}[data-mode=dark] .as4{--asr:#4ade80}
 @media(prefers-color-scheme:dark){:root:not([data-mode=light]) .as0{--asr:#a1a1aa}:root:not([data-mode=light]) .as1{--asr:#60a5fa}:root:not([data-mode=light]) .as2{--asr:#a78bfa}:root:not([data-mode=light]) .as3{--asr:#fbbf24}:root:not([data-mode=light]) .as4{--asr:#4ade80}}
@@ -402,7 +404,7 @@ tr.eksd>td{padding-top:3px!important;padding-bottom:3px!important;font-size:var(
 </aside>
 <div id="scrim"></div>
 <div id="main">
-  <header id="top"><button class="hb" id="hb" aria-label="Menüyü aç"><i data-ic="menu"></i></button><h1 id="ptitle">Ana sayfa</h1>
+  <header id="top"><button class="hb" id="hb" aria-label="Menüyü aç"><i data-ic="menu"></i></button><button class="geri" id="geriB" data-a="geri" aria-label="Geri" title="Geri (⌘[ veya Alt+←)" hidden><i data-ic="back"></i></button><h1 id="ptitle">Ana sayfa</h1>
     <div class="tr"><a class="kur" data-a="kurGuncelle" id="kurPill" title="Kurları güncelle" style="cursor:pointer"></a>
       <div class="theme" id="theme" role="group" aria-label="Tema"><button data-a="tema" data-v="light" title="Açık tema" aria-label="Açık tema"><i data-ic="sun"></i></button><button data-a="tema" data-v="system" title="Sistem teması" aria-label="Sistem teması"><i data-ic="monitor"></i></button><button data-a="tema" data-v="dark" title="Koyu tema" aria-label="Koyu tema"><i data-ic="moon"></i></button></div>
       <a class="cal" href="#takvim" title="Takvim ve hatırlatmalar"><i data-ic="calendar"></i><em id="calN" data-z="1">0</em></a><button class="gnc kont" id="eslB" data-a="telEsitle" hidden title="Mac ile eşitle"><i data-ic="refresh"></i><span>Eşitle</span></button><button class="gnc kont" id="gncB" data-a="gncAc" hidden title="Güncellemeleri denetle"><i data-ic="refresh"></i><span>Güncelleme denetle</span></button><div class="dd r usrw" data-r="1"><button class="usrb" id="usrB" data-dd title="Menü" aria-label="Menüyü aç"><span id="usr">Ladivu</span><i data-ic="down"></i></button><div class="ddm" id="usrM" style="min-width:260px"></div></div></div></header>
@@ -1231,7 +1233,7 @@ function belgeListe(tur){const st=L[tur],sat=tur==='satis';
 
 /* ---------- belge düzenleyici ---------- */
 function belgeAc(o){
-  if(o.id){const b=S.belgeler.find(x=>x.id===o.id);if(!b)return;E=JSON.parse(JSON.stringify(b));}
+  if(o.id){const b=S.belgeler.find(x=>x.id===o.id);if(!b)return;E=JSON.parse(JSON.stringify(b));SOND='belge:'+b.id}
   else{const t=today();const c=o.cari?cari(o.cari):null;E={tur:o.tur,cari:o.cari||null,perakende:!!o.perakende,perakendeAd:'',hesap:o.perakende?(S.hesaplar.find(h=>(h.grup||'kasa')==='kasa')?.id||''):'',belgeNo:'',tarih:t,saat:pad(new Date().getHours())+':'+pad(new Date().getMinutes()),vade:addDays(t,c?.vadeGun||0),irsaliyeNo:'',sevk:t,siparisNo:'',aciklama:'',satirlar:[],doviz:c?.doviz||'TL',durum:''};if(o.iade)E.iade=true}
   E.donus=o.donus||location.hash||'#'+(E.tur==='satis'?'satislar':'alislar');
   P=null;if(location.hash==='#belge')render();else location.hash='#belge';
@@ -2009,6 +2011,7 @@ document.addEventListener('click',async e=>{
   if((a.startsWith('sp')||a.startsWith('sk'))&&await spAksiyon(a,D,id,b))return;
   switch(a){
     case 'kapat':closeDlg();break;
+    case 'geri':geriGit();break;
     case 'ekstreSor':ekstreSor(id);break;
     case 'ekDetay':L.eks.detay=D.v!=='0';L.eks.resim=D.v==='2';render();break;
     case 'belgeKatla':{L.bac.has(id)?L.bac.delete(id):L.bac.add(id);soft();break}
@@ -2232,7 +2235,7 @@ document.addEventListener('change',e=>{const t=e.target;
   if(t.dataset.p&&P){P[t.dataset.p]=t.value;if(['islem','yontem','hesap'].includes(t.dataset.p)){if(t.dataset.p==='islem'&&P.yontem==='ciro'&&P.islem==='tahsilat')P.yontem='nakit';render()}return}
   if(t.closest('#dlg')&&t.id&&t.id.startsWith('lm-'))lmTop();
 });
-document.addEventListener('keydown',e=>{
+document.addEventListener('keydown',e=>{if(((e.metaKey||e.ctrlKey)&&e.key==='[')||(e.altKey&&e.key==='ArrowLeft')){const t=e.target;if(!(t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)))&&!$('#ov').classList.contains('on')){e.preventDefault();geriGit();return}}
   if(e.key==='Escape'){if($('#ov').classList.contains('on'))closeDlg();document.querySelectorAll('.dd.open').forEach(x=>x.classList.remove('open'));if($('#sug'))$('#sug').hidden=true}
   if(e.key==='Enter'&&e.target.id==='kl-p'){e.preventDefault();kilitAc();return}
   if(e.key==='Enter'&&e.target.id==='uAra'){e.preventDefault();$('#sug [data-sug]')?.click()}
@@ -2247,8 +2250,15 @@ function temaUygula(v){const r=document.documentElement;if(v==='light'||v==='dar
 {let t='system';try{t=localStorage.getItem('isteHesap:tema')||'system'}catch(_){}temaUygula(t);setTimeout(()=>{try{paletIlk()}catch(_){}},0)}
 
 /* ================= Yönlendirme / çizim ================= */
-function route(){const h=decodeURIComponent(location.hash.slice(1))||'ana';const i=h.indexOf('-');R=i>0?{v:h.slice(0,i),id:h.slice(i+1)}:{v:h,id:''};
-  if(R.v!=='belge')E=null;if(R.v!=='finans')P=null;if(!V[R.v])R={v:'ana',id:''};R.nav=true;closeDlg();render();scrollTo(0,0)}
+/* listelerde kaldığı yer: sayfadan çıkarken kaydırma konumu saklanır, geri gelince aynı yere dönülür; son bakılan satır işaretlenir */
+const KAY={};let SONH=null,SOND='',NAVN=0;
+function route(){const h=decodeURIComponent(location.hash.slice(1))||'ana';if(SONH!=null)KAY[SONH]=scrollY;SONH=h;NAVN++;const i=h.indexOf('-');R=i>0?{v:h.slice(0,i),id:h.slice(i+1)}:{v:h,id:''};
+  if(R.id&&['cari','siparis','hesap','calisan'].includes(R.v))SOND=h;if(R.v==='belge'&&E?.id)SOND='belge:'+E.id;
+  if(R.v!=='belge')E=null;if(R.v!=='finans')P=null;if(!V[R.v])R={v:'ana',id:''};R.nav=true;closeDlg();render();
+  const y=!R.id&&!['belge','finans'].includes(R.v)&&KAY[h]?KAY[h]:0;scrollTo(0,y);if(y)requestAnimationFrame(()=>scrollTo(0,y));sonIsaret()}
+function sonIsaret(){if(!SOND||R.id)return;const v=$('#view');if(!v)return;const el=SOND.startsWith('belge:')?v.querySelector(`[data-a="belgeAc"][data-id="${CSS.escape(SOND.slice(6))}"]`):v.querySelector(`tr[data-href="#${CSS.escape(SOND)}"],tr[data-href="${CSS.escape(SOND)}"],a[href="#${CSS.escape(SOND)}"]`);
+  (el?.closest('tr')||el)?.classList.add('sonv')}
+function geriGit(){if(NAVN>1&&history.length>1)history.back();else{const m=MENU[R.v]?MENU[R.v]():'ana';location.hash='#'+(m===R.v?'ana':m)}}
 const MENU={siparis:()=>'siparisler',cari:()=>{const c=cari(R.id);return c?.tip==='tedarikci'?'tedarikciler':c?.tip==='calisan'?'calisanlar':'musteriler'},ekstre:()=>MENU.cari(),calisan:()=>'calisanlar',hesap:()=>'hesaplar',belge:()=>E?.tur==='alis'?'alislar':'satislar',finans:()=>{const c=cari(P?.cari);return c?.tip==='tedarikci'?'tedarikciler':c?.tip==='calisan'?'calisanlar':'musteriler'},rapor:()=>'rapor-'+(['satis','finans'].includes(R.id)?R.id:TS.some(x=>x[0]===R.id)?'satis':'finans')};
 const PH={siparisler:['Siparişler','Gelen siparişler, üretim aşamaları ve sevk.'],musteriler:['Müşteriler','Müşteri kartları, açık bakiyeler ve çek / senet durumu.'],tedarikciler:['Tedarikçiler','Tedarikçi kartları ve borç durumunuz.'],calisanlar:['Çalışanlar','Maaş, avans ve hakediş bakiyeleri.'],urunler:['Ürün ve hizmetler','Fiyatlar ve anlık stok miktarları.'],satislar:['Satışlar','Sipariş, irsaliye ve satış faturaları.'],alislar:['Alışlar','Tedarikçilerden yapılan alışlar.'],hesaplar:['Kasa ve banka','Kasa, banka, POS ve kart hesaplarınızın bakiyeleri.'],masraflar:['Masraflar','Ödenen, onaylanan ve ödenecek giderler.'],cekler:['Çek portföyü','Alınan ve verilen çeklerin durumu.'],senetler:['Senet portföyü','Alınan ve verilen senetlerin durumu.'],tanimlar:['Tanımlar','Masraf kalemleri, ürün kategori ve markaları, cari sınıfları.'],hesabim:['Hesabım','İşyeri bilgileri, parola ve yedek.'],gorunum:['Temalar','Tema ve renk paleti.'],eslestirme:['Eşleştirme','Telefon ile Mac arasında kayıt eşitleme.']};
 const GRP={siparisler:'Ticari',musteriler:'Cari hesaplar',tedarikciler:'Cari hesaplar',calisanlar:'Cari hesaplar',urunler:'Ticari',satislar:'Ticari',alislar:'Ticari',hesaplar:'Finans',masraflar:'Finans',cekler:'Finans',senetler:'Finans',tanimlar:'Ayarlar',hesabim:'Ayarlar'};
@@ -2274,6 +2284,7 @@ function render(){
   let html;try{html=V[R.v](R.id)}catch(err){console.error(err);html=`<div class="wrap empty">Bu sayfa açılırken bir hata oldu: ${esc(err.message)}</div>`}
   if(PH[R.v])html=`<div class="pgh"><div><h2>${PH[R.v][0]}</h2><p>${PH[R.v][1]}</p></div></div>`+html;
   $('#view').innerHTML=icx(html).replace(/<table class="t/g,'<div class="tw"><table class="t').replace(/<\/table>/g,'</table></div>');if(R.v==='ana')cizGrafik();
+  sonIsaret();$('#geriB')?.toggleAttribute('hidden',!(R.id||['belge','finans','gorunum','eslestirme','hesabim'].includes(R.v)));
   if(aid){const n=document.getElementById(aid);if(n&&n.tagName==='INPUT'){n.focus();try{n.setSelectionRange(ss,ss)}catch(_){}}}
 }
 addEventListener('hashchange',route);

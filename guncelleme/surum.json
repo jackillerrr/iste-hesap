@@ -1,14 +1,13 @@
 {
-  "surum": 31,
-  "surumAdi": "1.31",
+  "surum": 32,
+  "surumAdi": "1.32",
   "tarih": "2026-12-15",
   "dosya": "index.html",
-  "sha256": "8668a811ed21fa9312fcc8da3ac45b7dcf6535b989c3995f17afad5a377c802a",
+  "sha256": "fda9dec106f9a64d835f2afab553e0833257cebd5940c93550ef5725fd001e55",
   "enAzUygulama": "1.3.0",
   "notlar": [
-    "Yeni: satış ve alış iadeleri",
-    "Faturada Diğer > İade al / İade et; cari sayfasında Diğer işlemler > İade al / İade et",
-    "İade cari bakiyeden düşer, stok geri girer/çıkar; ekstre ve raporlarda eksi olarak görünür",
-    "İadeler raporu"
+    "Listelere dönünce kaldığınız yerden devam (kaydırma konumu korunur)",
+    "Son baktığınız kayıt listede işaretli görünür",
+    "Üst çubukta Geri düğmesi; klavyeden Cmd+[ veya Alt+Sol ok"
   ]
 }
