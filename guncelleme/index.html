@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="ih-surum" content="28">
+<meta name="ih-surum" content="29">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>İşte Hesap</title>
 <meta name="claude:search" content="İşte Hesap: küçük işletme için bulut ön muhasebe programı. Sol menüde ana sayfa, müşteriler, tedarikçiler, ürünler, satışlar, alışlar, nakit yönetimi (hesaplar, çalışanlar, masraflar, çek ve senet portföyü), ayarlar ve raporlar bulunur. Koyu lacivert yan menü, mavi başlıklı paneller ve renkli özet kutuları olan cari hesap ve stok takip programı.">
@@ -241,6 +241,11 @@ table.t{width:100%;border-collapse:separate;border-spacing:0}
 .asg{display:flex;gap:4px}.asp{display:inline-flex;flex-direction:column;align-items:flex-start;gap:0;min-width:74px;padding:4px 8px;border-radius:8px;border:1px dashed var(--border-2);background:transparent;color:var(--mute);font:inherit;font-size:var(--fs-xs);font-weight:500;cursor:pointer;text-align:start;line-height:1.25}
 .asp small{font-size:10px;opacity:.85;font-weight:400}.asp .ic{width:11px;height:11px;margin-right:2px;vertical-align:-1px}.asp.sr{border-style:solid;border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}.asp.ok{border:1px solid transparent;background:var(--accent);color:#fff}.asp:disabled{cursor:default}.asp:not(:disabled):hover{filter:brightness(.97)}
 table.spk td{vertical-align:middle}.spk .ck{cursor:pointer}
+.as0{--asr:#6b7280;--asb:rgba(107,114,128,.12)}.as1{--asr:#2563eb;--asb:rgba(37,99,235,.13)}.as2{--asr:#7c3aed;--asb:rgba(124,58,237,.13)}.as3{--asr:#d97706;--asb:rgba(217,119,6,.15)}.as4{--asr:#16a34a;--asb:rgba(22,163,74,.15)}
+[data-mode=dark] .as0{--asr:#a1a1aa}[data-mode=dark] .as1{--asr:#60a5fa}[data-mode=dark] .as2{--asr:#a78bfa}[data-mode=dark] .as3{--asr:#fbbf24}[data-mode=dark] .as4{--asr:#4ade80}
+@media(prefers-color-scheme:dark){:root:not([data-mode=light]) .as0{--asr:#a1a1aa}:root:not([data-mode=light]) .as1{--asr:#60a5fa}:root:not([data-mode=light]) .as2{--asr:#a78bfa}:root:not([data-mode=light]) .as3{--asr:#fbbf24}:root:not([data-mode=light]) .as4{--asr:#4ade80}}
+select.spd[class*=as]{color:var(--asr);background-color:var(--asb);border-color:var(--asr);font-weight:600}select.spd option{color:var(--ink);background:var(--surface)}
+.asp.sr[class*=as]{border-color:var(--asr);color:var(--asr);background:var(--asb)}.lbl.asl{color:var(--asr);background:var(--asb)}
 .spd{height:30px;padding:0 8px;border-radius:8px;font-size:var(--fs-sm);max-width:230px}.spdh{margin-left:auto;white-space:nowrap;display:flex;align-items:center;gap:8px;font-size:var(--fs-sm);font-weight:500;color:var(--ink-2)}.spoz{max-width:360px;font-size:var(--fs-sm)}
 .skb{border:1px solid var(--border);border-radius:var(--r);padding:10px 12px;margin:10px 0}.skb>b{display:block;font-size:var(--fs-sm);margin-bottom:6px}.skk{display:grid;grid-template-columns:1fr 70px 1.4fr auto;gap:8px;align-items:end;margin-bottom:6px}.skk .f{margin:0}.skk .btn{margin-bottom:4px;box-shadow:none}
 .dzbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;padding:8px 10px;border:1px solid var(--border);border-radius:8px;font-size:var(--fs-sm)}.dzp.sec{border-color:var(--accent);box-shadow:var(--ring)}.dzp[data-dz]{cursor:grab;touch-action:none;user-select:none}.dzp.drag{opacity:.85;z-index:5;position:relative;cursor:grabbing;box-shadow:var(--sh-lg)}.dzp.hedef{outline:2px dashed var(--accent);outline-offset:2px}
@@ -1377,7 +1382,7 @@ function spOzet(s){const ps=spParcalar(s);const run=ps.filter(p=>!['tekli','puf'
     let y=p.yon!==undefined?p.yon:p.k.yon;if(!y&&p.b.tip==='kollu'&&run.length>1){const j=run.indexOf(p);y=j===0?'sol':j===run.length-1?'sag':''}
     const t=(y?YON[y].toLocaleLowerCase('tr')+' ':'')+ad.toLocaleLowerCase('tr');const g=grp[grp.length-1];if(g&&g.m===model)g.l.push(t);else grp.push({m:model,l:[t]})}
   return grp.map(g=>(g.m?g.m+' ':'')+g.l.join(' + ')).join(' · ')}
-const spDurumSec=s=>{const mn=spMin(s),kr=spMax(s)>mn;return `<select class="spd" data-spd="${esc(s.id)}" aria-label="Durum">${ASL.map((x,j)=>`<option value="${j}"${j===mn?' selected':''}>${ASLAD[x]}${j===mn&&kr?' (karışık)':''}</option>`).join('')}</select>`};
+const spDurumSec=s=>{const mn=spMin(s),kr=spMax(s)>mn;return `<select class="spd as${mn}" data-spd="${esc(s.id)}" aria-label="Durum">${ASL.map((x,j)=>`<option value="${j}"${j===mn?' selected':''}>${ASLAD[x]}${j===mn&&kr?' (karışık)':''}</option>`).join('')}</select>`};
 
 V.siparisler=()=>{const st=L.sip;if(!['acik','sevk','iptal'].includes(st.t))st.t='acik';const q=trl(st.q||'').trim();
   const n={acik:0,sevk:0,iptal:0};for(const s of S.siparisler)n[spAcik(s)?'acik':s.durum]=(n[spAcik(s)?'acik':s.durum]||0)+1;
@@ -1396,13 +1401,13 @@ V.siparisler=()=>{const st=L.sip;if(!['acik','sevk','iptal'].includes(st.t))st.t
   :`<div class="empty">${S.siparisler.length?'Bu listede sipariş yok.':'Henüz sipariş yok. <b>Yeni sipariş</b> ile ilk siparişi girin.'}</div>`}</div>`};
 
 function asPill(s,k,j){const cur=kAs(k),ac=spAcik(s),x=ASL[j],tr=k.as?.[x];
-  return `<button class="asp${j<cur?' ok':j===cur?' sr':''}"${ac?` data-a="spAs" data-id="${esc(s.id)}" data-k="${esc(k.id)}" data-v="${j}"`:' disabled'} title="${esc(ASLAD[x])}${tr&&j<=cur?' · '+fd(tr):''}"><span>${j<cur?'<i class="fa fa-check"></i>':''}${ASLK[x]}</span>${tr&&j<=cur&&j?`<small>${fd(tr).slice(0,5)}</small>`:''}</button>`}
+  return `<button class="asp${j<cur?' ok':j===cur?' sr as'+j:''}"${ac?` data-a="spAs" data-id="${esc(s.id)}" data-k="${esc(k.id)}" data-v="${j}"`:' disabled'} title="${esc(ASLAD[x])}${tr&&j<=cur?' · '+fd(tr):''}"><span>${j<cur?'<i class="fa fa-check"></i>':''}${ASLK[x]}</span>${tr&&j<=cur&&j?`<small>${fd(tr).slice(0,5)}</small>`:''}</button>`}
 
 V.siparis=id=>{const s=sip(id);if(!s)return yok();const ac=spAcik(s),l=s.kalemler||[],t=spTop(s),dv=s.doviz||'TL',[d,c]=spDurum(s);const b=s.belge?S.belgeler.find(x=>x.id===s.belge):null;
   return `<div class="btns"><a class="btn o" href="#siparisler"><i class="fa fa-reply"></i> Siparişler</a>${!TEL?`<button class="btn i" data-a="spIsEmri" data-id="${esc(id)}"${l.length?'':' disabled'}><i class="fa fa-print"></i> İş emri yazdır</button>`:''}
    ${ac?`<button class="btn g" data-a="spSevk" data-id="${esc(id)}"${spHazir(s)?'':' disabled title="Bütün ürünler ambalajlanınca açılır"'}><i class="fa fa-truck"></i> Sevk et</button>`:''}
    <div class="dd"><button class="btn d" data-dd>Diğer <i class="fa fa-caret-down"></i></button><div class="ddm">${s.durum==='sevk'?`<a data-a="spGeriAl" data-id="${esc(id)}"><i class="fa fa-undo"></i>Sevki geri al</a>`:`<a data-a="spIptal" data-id="${esc(id)}"><i class="fa fa-ban"></i>${s.durum==='iptal'?'İptali geri al':'Siparişi iptal et'}</a><a data-a="spSil" data-id="${esc(id)}"><i class="fa fa-trash"></i>Siparişi sil</a>`}</div></div>
-   <span class="lbl ${c}" style="margin-left:4px">${d}</span></div>
+   <span class="lbl ${spAcik(s)&&l.length?'asl as'+spMin(s):c}" style="margin-left:4px">${d}</span></div>
   ${s.durum==='sevk'?`<div class="msy" style="padding:12px 16px;margin-bottom:14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap"><span><b>${fd(s.sevkTarih)}</b> tarihinde sevk edildi${b?` · satış faturası ${esc(b.belgeNo||'')} işlendi`:' · satış faturası bulunamadı (silinmiş olabilir)'}.</span>${b?`<button class="btn sm" data-a="belgeAc" data-id="${esc(b.id)}"><i class="fa fa-file-text-o"></i> Faturayı aç</button>`:''}</div>`:''}
   <div class="spg">
    <div class="panel"><div class="ph">Sipariş ${esc(s.no)}${ac?`<button class="btn sm" data-a="spDuz" data-id="${esc(id)}" style="margin-left:auto"><i class="fa fa-pencil"></i> Düzenle</button>`:''}</div><div class="pb"><dl class="spi">
