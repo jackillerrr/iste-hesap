@@ -1,15 +1,14 @@
 {
-  "surum": 21,
-  "surumAdi": "1.21",
+  "surum": 22,
+  "surumAdi": "1.22",
   "tarih": "2026-12-15",
   "dosya": "index.html",
-  "sha256": "c7a00c55b25adb1b7a8154f00ed49b1844d23d4d7d7e5d46531cbb8baaf57d05",
+  "sha256": "47d4929333e7e9b8389955c4e27fd0d453f20dbcd627cea837ea9a86e1a75559",
   "enAzUygulama": "1.3.0",
   "notlar": [
-    "Yeni: Siparişler (Ticari menüsünde)",
-    "Ürün ürün üretim aşamaları: gövde, kumaş, döşeme, ambalaj",
-    "Atölye görünümü ve toplu işaretleme",
-    "Sevk et: seçilen tarihle satış faturasına işlenir, geri alınabilir",
-    "A5 üretim emri, yönlü modüller, bayi iskontosu"
+    "Dizilim: üstten görünüş, ölçülü çizim (köşe, şezlong, kol ve sehpa)",
+    "Ürün kartında ölçü ve çizim tipi",
+    "Siparişte ve satışta ürün fiyatı cari para birimine TCMB kuruyla çevrilir",
+    "Ürün bilgisi paketi yükleme (Yedekten geri yükle ile)"
   ]
 }
