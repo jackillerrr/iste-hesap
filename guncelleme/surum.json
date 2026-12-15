@@ -1,12 +1,11 @@
 {
-  "surum": 34,
-  "surumAdi": "1.34",
+  "surum": 35,
+  "surumAdi": "1.35",
   "tarih": "2026-12-15",
   "dosya": "index.html",
-  "sha256": "6c7ea1cd75b6cfa2697d2efbf9c4c8548222696daebd316c1b9897b16f8e0d2d",
+  "sha256": "89a3349ba7edb800ce23322edf54bf82bc243550b284b3215f9d89c3d3aae263",
   "enAzUygulama": "1.3.0",
   "notlar": [
-    "Masraf kalemi seçimi: aranabilir, gruplu liste (grup başlıkları altında alt kalemler)",
-    "Kasa ve banka hareketlerinde arama çubuğu (tarih, cari, kalem, açıklama, tutar)"
+    "Masraf kalemi listesinde grup başlıkları büyük harfli, büyük ve renkli fonda"
   ]
 }
