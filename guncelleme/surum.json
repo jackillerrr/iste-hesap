@@ -1,15 +1,13 @@
 {
-  "surum": 27,
-  "surumAdi": "1.27",
+  "surum": 28,
+  "surumAdi": "1.28",
   "tarih": "2026-12-15",
   "dosya": "index.html",
-  "sha256": "829df74413dee8ef673d05d53d88dde65dc9f771673ca9619a2c332debaf8a65",
+  "sha256": "de255f7cf5d8b8e188b1fb35b54f63150f13b266c27335dd9c64fad47d0e4fa6",
   "enAzUygulama": "1.3.0",
   "notlar": [
-    "Aşamalar sadeleşti: alındı, kesim, dikim, döşeme, ambalajlı (iskelet ve hazırlama kaldırıldı)",
-    "Sipariş listesinde durum seçimi bütün modüllere uygulanır; ambalajlı olunca Sevk et düğmesi",
-    "Ürünler sütununda dizilim sırasıyla özet",
-    "Modüllerde sırt minderi ve kırlent (ölçü, adet, kumaş); iş emrinde de görünür",
-    "Atölye sekmesi kaldırıldı"
+    "Üretim emri yatay A5, tek sayfa: solda dizilim, sağda ürünler",
+    "Çakımcı bölümü kaldırıldı",
+    "Sipariş listesinde her satırda İş emri düğmesi (doğrudan yazdırır)"
   ]
 }
