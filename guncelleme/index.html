@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="ih-surum" content="39">
+<meta name="ih-surum" content="40">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>İşte Hesap</title>
 <meta name="claude:search" content="İşte Hesap: küçük işletme için bulut ön muhasebe programı. Sol menüde ana sayfa, müşteriler, tedarikçiler, ürünler, satışlar, alışlar, nakit yönetimi (hesaplar, çalışanlar, masraflar, çek ve senet portföyü), ayarlar ve raporlar bulunur. Koyu lacivert yan menü, mavi başlıklı paneller ve renkli özet kutuları olan cari hesap ve stok takip programı.">
@@ -286,6 +286,22 @@ table.t{width:100%;border-collapse:separate;border-spacing:0}
 .asg{display:flex;gap:4px}.asp{display:inline-flex;flex-direction:column;align-items:flex-start;gap:0;min-width:74px;padding:4px 8px;border-radius:8px;border:1px dashed var(--border-2);background:transparent;color:var(--mute);font:inherit;font-size:var(--fs-xs);font-weight:500;cursor:pointer;text-align:start;line-height:1.25}
 .asp small{font-size:10px;opacity:.85;font-weight:400}.asp .ic{width:11px;height:11px;margin-right:2px;vertical-align:-1px}.asp.sr{border-style:solid;border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}.asp.ok{border:1px solid transparent;background:var(--accent);color:#fff}.asp:disabled{cursor:default}.asp:not(:disabled):hover{filter:brightness(.97)}
 table.spk td{vertical-align:middle}.spk .ck{cursor:pointer}
+.etl{width:200mm;height:100mm;box-sizing:border-box;border:.5mm solid #000;display:grid;grid-template-columns:30mm 1fr;background:#fff;color:#000;font-family:Inter,Arial,Helvetica,sans-serif;overflow:hidden}
+.etl-m{border-right:.5mm solid #000;display:flex;align-items:center;justify-content:center;overflow:hidden}.etl-m span{writing-mode:vertical-rl;transform:rotate(180deg);font-weight:800;font-size:17mm;letter-spacing:.5mm;white-space:nowrap}
+.etl-g{display:grid;grid-template-columns:30mm 1fr;grid-template-rows:10mm 11mm 16mm 10mm 10mm 7mm 10mm 1fr}
+.etl-g>div{border-bottom:.3mm solid #000;display:flex;align-items:center;padding:0 2mm;overflow:hidden;white-space:nowrap;text-transform:uppercase}
+.etl-k{font-weight:800;font-size:3.1mm;border-right:.3mm solid #000;justify-content:center;text-align:center;white-space:normal!important;line-height:1.05}.etl-k.nt{font-size:7mm}
+.etl-v{font-size:5mm}.etl-v.b{font-weight:800}.etl-v.xl{font-weight:900;font-size:8.5mm}.etl-v.sm{font-size:3.6mm;white-space:normal!important;line-height:1.1}
+.etl-made{grid-column:1/-1;justify-content:center;font-size:3.6mm;font-weight:700;letter-spacing:.3mm}
+.etl-alt{grid-column:1/-1;display:grid!important;grid-template-columns:30mm 22mm 1fr;grid-template-rows:1fr 1fr;padding:0!important;border-bottom:0!important}
+.etl-alt>div{display:flex;align-items:center;justify-content:center;border-right:.3mm solid #000}.etl-alt>.etl-k:first-child,.etl-alt>.etl-n:nth-child(2){border-bottom:.3mm solid #000}
+.etl-n{font-size:6mm;font-weight:800}.etl-f{border-right:0!important;font-weight:900;font-size:9mm;text-align:center;line-height:1.05;white-space:normal;padding:0 3mm;text-transform:uppercase}
+.etl-s{grid-template-columns:30mm 1fr}.etl-sv{display:flex;align-items:center;justify-content:center;text-align:center;padding:6mm;font-weight:900;font-size:13mm;line-height:1.1;text-transform:uppercase;overflow:hidden}
+.etk-prev{display:flex;flex-wrap:wrap;gap:14px}.etk-pw{width:calc(200mm * .42);height:calc(100mm * .42);overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.18);border-radius:3px;background:#fff}.etk-ps{transform:scale(.42);transform-origin:0 0}
+.etk-t input{min-height:32px}
+@media print{body.etk-yaz #prt{display:block}body.etk-yaz #prt .etp{width:100mm;height:200mm;position:relative;overflow:hidden;page-break-after:always;break-after:page}body.etk-yaz #prt .etp:last-child{page-break-after:auto;break-after:auto}
+body.etk-yaz #prt .etp>.etl{position:absolute;top:0;left:100mm;transform-origin:0 0;transform:rotate(90deg)}body.etk-yaz #prt .etp.ters>.etl{left:0;top:200mm;transform:rotate(-90deg)}
+body.etk-yaz #prt .etl,body.etk-yaz #prt .etl *{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 .mks{position:relative;margin-top:5px}#dlg div.f{font-weight:500;font-size:var(--fs-sm);color:var(--ink-2)}
 .mks-b{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;font:inherit;font-weight:400;font-size:var(--fs-base);color:var(--ink);background:var(--surface);border:1px solid var(--border-2);border-radius:var(--r);padding:6px 12px;min-height:40px;cursor:pointer}
 .mks-b small{display:block;font-size:var(--fs-xs);color:var(--mute);line-height:1.2}.mks.ac .mks-b,.mks-b:focus-visible{border-color:var(--accent);outline:0;box-shadow:0 0 0 3px var(--ring)}
@@ -454,6 +470,7 @@ tr.eksd>td{padding-top:3px!important;padding-bottom:3px!important;font-size:var(
     <a href="#rapor-satis" data-m="rapor-satis"><i data-ic="chart"></i>Satış raporları</a>
     <div class="sec">Ayarlar</div>
     <a href="#tanimlar" data-m="tanimlar"><i data-ic="sliders"></i>Tanımlar</a>
+    <a href="#etiketler" data-m="etiketler"><i data-ic="tag"></i>Etiketler</a>
   </nav>
   <div class="sidefoot"><span id="status"></span></div>
 </aside>
@@ -1695,6 +1712,53 @@ V.hesap=id=>{const h=hesap(id);if(!h)return yok();const ra=hesapHareket(id).reve
   <div class="srch"><label for="q-kasa">Ara:</label><input id="q-kasa" data-l="kasa.q" value="${esc(L.kasa.q)}" placeholder="tarih, cari, masraf kalemi, açıklama veya tutar… (ör. 12.03.2026, Yakıt, 1.500)" style="max-width:none"></div>
   ${r.length?`<table class="t stack" id="kt"><thead><tr><th>Tarih</th><th>İşlem</th><th>Açıklama</th><th class="n">Giriş</th><th class="n">Çıkış</th><th class="n">Bakiye</th></tr></thead><tbody>${r.map(x=>`<tr${x.a?` class="ck" data-a="${x.a}" data-id="${esc(x.id)}"`:''}><td>${x.d==='0000'?'':fd(x.d)}</td><td>${esc(x.ad)}</td><td>${esc(x.ac||'')}</td><td class="n">${x.v>0?nf.format(x.v):''}</td><td class="n neg">${x.v<0?nf.format(-x.v):''}</td><td class="n">${nf.format(x.b)}</td></tr>`).join('')}</tbody></table>`:`<div class="mute">${q?'Aramaya uyan hareket yok.':'Hareket yok.'}</div>`}</div></div>`};
 
+
+/* ================= Etiketler (100 × 200 mm, XP-470B vb.) ================= */
+const ETK_YAZI={tr:{urun:'ÜRÜN İSMİ',modul:'MODÜL',not:'NOT',adres:'ADRES',pno:'PAKET NO',ptop:'TOPLAM PAKET',made:'MADE IN TURKEY'},en:{urun:'PRODUCT',modul:'MODULE',not:'NOTE',adres:'ADDRESS',pno:'PACKAGE NO',ptop:'TOTAL PACKAGES',made:'MADE IN TURKEY'}};
+const etkBos=()=>({tur:'paket',dil:'tr',ters:false,urun:'',adres:'',firma:'',paket:[{modul:'',parca:'',not1:'',not2:''}],serbest:'',sAdet:1,sip:''});
+function etkSt(){if(!L.etk){try{L.etk={...etkBos(),...JSON.parse(localStorage.getItem('isteHesap:etk:'+FIRMA)||'{}')}}catch(_){L.etk=etkBos()}if(!Array.isArray(L.etk.paket)||!L.etk.paket.length)L.etk.paket=[{modul:'',parca:'',not1:'',not2:''}]}return L.etk}
+const etkKaydet=()=>{try{localStorage.setItem('isteHesap:etk:'+FIRMA,JSON.stringify(L.etk))}catch(_){}};
+function etkTek(st,p,i,n){const y=ETK_YAZI[st.dil]||ETK_YAZI.tr,ay=A(),mk=esc(String(ay.firma||'LADİVU').toLocaleUpperCase('tr'));
+  return `<div class="etl" lang="${st.dil==='en'?'en':'tr'}"><div class="etl-m"><span>${mk}</span></div><div class="etl-g">
+  <div class="etl-k">${y.urun}</div><div class="etl-v b">${esc(st.urun)}</div>
+  <div class="etl-k">${y.modul}</div><div class="etl-v b">${esc(p.modul)}</div>
+  <div class="etl-k"></div><div class="etl-v xl">${esc(p.parca)}</div>
+  <div class="etl-k nt" style="grid-row:span 2">${y.not}</div><div class="etl-v">${esc(p.not1)}</div><div class="etl-v">${esc(p.not2)}</div>
+  <div class="etl-made">${y.made}</div>
+  <div class="etl-k">${y.adres}</div><div class="etl-v sm">${esc(st.adres)}</div>
+  <div class="etl-alt"><div class="etl-k">${y.pno}</div><div class="etl-n">${i+1}</div><div class="etl-f" style="grid-row:span 2">${esc(st.firma)}</div><div class="etl-k">${y.ptop}</div><div class="etl-n">${n}</div></div>
+  </div></div>`}
+function etkSerbest(st){const ay=A(),mk=esc(String(ay.firma||'LADİVU').toLocaleUpperCase('tr'));return `<div class="etl etl-s" lang="tr"><div class="etl-m"><span>${mk}</span></div><div class="etl-sv">${esc(st.serbest).replace(/\n/g,'<br>')}</div></div>`}
+function etkListe(st){if(st.tur==='serbest'){const n=Math.max(1,Math.min(99,Math.round(+st.sAdet||1)));return Array.from({length:n},()=>etkSerbest(st))}const ps=st.paket;return ps.map((p,i)=>etkTek(st,p,i,ps.length))}
+const etkOnizle=st=>{const l=etkListe(st);return `<div class="etk-prev">${l.slice(0,6).map(x=>`<div class="etk-pw"><div class="etk-ps">${x}</div></div>`).join('')}${l.length>6?`<div class="mute" style="align-self:center">+${l.length-6} etiket daha</div>`:''}</div>`};
+const etkSatir=(p,i)=>`<tr data-ei="${i}"><td class="mute" style="width:34px"><b>${i+1}</b></td><td><input data-et="modul" value="${esc(p.modul)}" placeholder="ör. 4'lü koltuk"></td><td><input data-et="parca" value="${esc(p.parca)}" placeholder="ör. Sol kollu modül"></td><td><input data-et="not1" value="${esc(p.not1)}" placeholder="ör. Enzo 02"></td><td><input data-et="not2" value="${esc(p.not2)}" placeholder="ör. müşteri adı"></td><td style="white-space:nowrap"><button class="btn sm" data-a="etkKopya" data-i="${i}" title="Satırı çoğalt" aria-label="Satırı çoğalt"><i class="fa fa-files-o"></i></button> <button class="btn r sm" data-a="etkSil" data-i="${i}" aria-label="Satırı sil">×</button></td></tr>`;
+V.etiketler=()=>{const st=etkSt(),acik=S.siparisler.filter(x=>x.durum!=='iptal').sort((a,b)=>(b.tarih||'')<(a.tarih||'')?-1:1).slice(0,80);
+  return `<div class="wrap" style="margin-bottom:14px"><div class="flt" style="flex-wrap:wrap;gap:10px">
+   <div class="seg"><button data-a="etkSet" data-k="tur" data-v="paket" class="${st.tur==='paket'?'on':''}">Paket etiketi</button><button data-a="etkSet" data-k="tur" data-v="serbest" class="${st.tur==='serbest'?'on':''}">Serbest etiket</button></div>
+   ${st.tur==='paket'?`<div class="seg"><button data-a="etkSet" data-k="dil" data-v="tr" class="${st.dil!=='en'?'on':''}">Türkçe</button><button data-a="etkSet" data-k="dil" data-v="en" class="${st.dil==='en'?'on':''}">İngilizce</button></div>`:''}
+   <span style="margin-left:auto;display:flex;gap:8px;flex-wrap:wrap"><button class="btn w" data-a="etkTemizle"><i class="fa fa-undo"></i> Temizle</button><button class="btn g" data-a="etkYazdir"><i class="fa fa-print"></i> Yazdır (${etkListe(st).length})</button></span></div>
+  ${st.tur==='paket'?`<div class="mg" style="margin-top:12px;align-items:end"><label class="f">Siparişten getir<select id="etk-sip"><option value="">Sipariş seçin…</option>${acik.map(x=>`<option value="${esc(x.id)}"${st.sip===x.id?' selected':''}>${esc(x.no||'')} · ${esc(spBayi(x))}${x.musteri?' · '+esc(x.musteri):''}</option>`).join('')}</select></label><div><button class="btn" data-a="etkSip"><i class="fa fa-download"></i> Siparişteki paketleri doldur</button></div></div>
+  <div class="mg" style="margin-top:12px"><label class="f">Ürün ismi<input data-et="urun" value="${esc(st.urun)}" placeholder="ör. Monza koltuk takımı"></label><label class="f">Firma (sağ altta büyük yazılır)<input data-et="firma" value="${esc(st.firma)}" placeholder="ör. Asel Home"></label></div>
+  <label class="f" style="margin-top:10px">Adres<input data-et="adres" value="${esc(st.adres)}"></label>
+  <div class="scroll" style="margin-top:12px"><table class="t etk-t"><thead><tr><th>Paket</th><th>Modül</th><th>Parça (büyük yazılır)</th><th>Not 1</th><th>Not 2</th><th></th></tr></thead><tbody>${st.paket.map(etkSatir).join('')}</tbody></table></div>
+  <button class="btn sm" data-a="etkEkle" style="margin-top:8px"><i class="fa fa-plus"></i> Paket ekle</button><span class="hint" style="margin-left:10px">Paket numaraları sırayla 1/${st.paket.length}, 2/${st.paket.length}… diye kendiliğinden basılır.</span>`
+  :`<div class="mg" style="margin-top:12px;align-items:start"><label class="f">Etiket yazısı<textarea data-et="serbest" rows="4" placeholder="ör. TABLO&#10;veya teslim adresi">${esc(st.serbest)}</textarea></label><label class="f" style="max-width:140px">Adet<input data-et="sAdet" inputmode="numeric" value="${esc(st.sAdet)}"></label></div>`}
+  <div class="flt" style="margin-top:12px"><label style="display:flex;gap:8px;align-items:center;font-size:var(--fs-sm)"><input type="checkbox" data-et="ters" ${st.ters?'checked':''} style="width:auto;min-height:0"> Yazıcıdan ters çıkıyorsa çevir (180°)</label></div></div>
+  <div class="panel"><div class="ph">Önizleme<span>100 × 200 mm, yan yatık</span></div><div class="pb" id="etPrev">${etkOnizle(st)}</div></div>`};
+function etkSiptenDoldur(id){const s=sip(id),st=etkSt();if(!s)return toast('Sipariş seçin','err');const c=s.cari?cari(s.cari):null,sr=spSira(s).all;
+  const ilk=(s.kalemler||[])[0]?.ad||'';st.sip=id;st.urun=(String(ilk).trim().split(/\s+/)[0]||'')+' koltuk takımı';st.firma=c?.ad||'';st.adres=String(c?.adres||'').replace(/\s*\n\s*/g,' ');
+  if(c?.sinif&&/ihracat|export/i.test(c.sinif))st.dil='en';
+  st.paket=sr.map(p=>({modul:kKisa(p.k),parca:(p.oto?YON[p.oto]+' ':'')+(p.b?.tip==='kollu'?'kollu modül':kKisa(p.k)),not1:p.k.kumas||'',not2:s.musteri||''}));
+  if(!st.paket.length)st.paket=[{modul:'',parca:'',not1:'',not2:''}];etkKaydet();render();toast(st.paket.length+' paket dolduruldu; kontrol edip düzeltebilirsiniz')}
+function etkYazdir(){const st=etkSt(),l=etkListe(st);if(!l.length)return;let p=$('#prt');if(!p){p=document.createElement('div');p.id='prt';document.body.appendChild(p)}
+  p.innerHTML=l.map(x=>`<div class="etp${st.ters?' ters':''}">${x}</div>`).join('');const sty=document.createElement('style');sty.textContent='@page{size:100mm 200mm;margin:0}';document.head.appendChild(sty);
+  const t=document.title;document.title='Etiket';document.body.classList.add('yazdiriliyor','etk-yaz');
+  const son=()=>{document.body.classList.remove('yazdiriliyor','etk-yaz');document.title=t;p.innerHTML='';sty.remove();removeEventListener('afterprint',son)};
+  addEventListener('afterprint',son);setTimeout(()=>{try{window.print()}catch(e){toast('Yazdırma açılamadı','err');son()}},80)}
+document.addEventListener('input',e=>{const t=e.target;if(!t.dataset?.et||R.v!=='etiketler')return;const st=etkSt(),k=t.dataset.et,tr=t.closest('tr[data-ei]');
+  const v=t.type==='checkbox'?t.checked:t.value;if(tr)st.paket[+tr.dataset.ei][k]=v;else st[k]=v;etkKaydet();const pv=$('#etPrev');if(pv)pv.innerHTML=etkOnizle(st)});
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset?.et==='ters'&&R.v==='etiketler'){etkSt().ters=t.checked;etkKaydet()}if(t.id==='etk-sip')etkSt().sip=t.value});
+
 /* ================= Masraflar ================= */
 V.masraflar=()=>{const st=L.masraf,t=today();
   const list=S.hareketler.filter(h=>h.tur==='masraf'&&(st.t==='tumu'||(st.t==='odendi'?h.durum!=='odenecek':st.t==='odenecek'?h.durum==='odenecek'&&(h.vade||h.tarih)>=t:h.durum==='odenecek'&&(h.vade||h.tarih)<t))&&(st.t!=='odendi'&&st.t!=='tumu'||inP(h.tarih,'masraf'))&&(st.q.length<3||[h.kalem,h.aciklama,h.belgeNo,h.cari?cariAd(h.cari):hesapAd(h.hesap)].some(x=>trl(x).includes(trl(st.q)))))
@@ -2190,6 +2254,13 @@ document.addEventListener('click',async e=>{
       const hedefIc=c.tip==='tedarikci'?-v:v,fark=r2(hedefIc-(C.bal[id]||0));if(Math.abs(fark)<0.005){closeDlg();break}
       if(await safe(()=>put('hareketler',{id:uid(),tur:'duzelt',cari:id,tarih:$('#bd-t').value||today(),tutar:fark,aciklama:$('#bd-a').value,zaman:Date.now()}),'Bakiye düzeltildi'))closeDlg();break}
     case 'calisanYeni':calisanModal();break;
+    case 'etkSet':{const st=etkSt();st[D.k]=D.v;etkKaydet();render();break}
+    case 'etkEkle':{const st=etkSt(),son=st.paket[st.paket.length-1]||{};st.paket.push({modul:son.modul||'',parca:'',not1:son.not1||'',not2:son.not2||''});etkKaydet();render();setTimeout(()=>{const r=document.querySelectorAll('.etk-t tbody tr');r[r.length-1]?.querySelector('[data-et=parca]')?.focus()},30);break}
+    case 'etkKopya':{const st=etkSt();st.paket.splice(+D.i+1,0,{...st.paket[+D.i]});etkKaydet();render();break}
+    case 'etkSil':{const st=etkSt();st.paket.splice(+D.i,1);if(!st.paket.length)st.paket=[{modul:'',parca:'',not1:'',not2:''}];etkKaydet();render();break}
+    case 'etkTemizle':{const st=etkSt();L.etk={...etkBos(),tur:st.tur,dil:st.dil,ters:st.ters};etkKaydet();render();break}
+    case 'etkSip':etkSiptenDoldur($('#etk-sip')?.value);break;
+    case 'etkYazdir':etkYazdir();break;
     case 'mksAc':{const k=b.closest('.mks'),ac=!k.classList.contains('ac');mksKapat();if(ac){k.classList.add('ac');const p=k.querySelector('.mks-p');p.hidden=false;const q=k.querySelector('.mks-q');q.value='';mksFiltre(k);q.focus();k.querySelector('.mks-i.on')?.scrollIntoView({block:'center'})}break}
     case 'mksSec':mksSec(b.closest('.mks'),D.v);break;
     case 'dnEkle':$('#dnl').insertAdjacentHTML('beforeend',donemSatir({giris:today()}));break;
@@ -2377,9 +2448,9 @@ function sonIsaret(){if(!SOND||R.id)return;const v=$('#view');if(!v)return;const
   (el?.closest('tr')||el)?.classList.add('sonv')}
 function geriGit(){if(NAVN>1&&history.length>1)history.back();else{const m=MENU[R.v]?MENU[R.v]():'ana';location.hash='#'+(m===R.v?'ana':m)}}
 const MENU={siparis:()=>'siparisler',cari:()=>{const c=cari(R.id);return c?.tip==='tedarikci'?'tedarikciler':c?.tip==='calisan'?'calisanlar':'musteriler'},ekstre:()=>MENU.cari(),calisan:()=>'calisanlar',hesap:()=>'hesaplar',belge:()=>E?.tur==='alis'?'alislar':'satislar',finans:()=>{const c=cari(P?.cari);return c?.tip==='tedarikci'?'tedarikciler':c?.tip==='calisan'?'calisanlar':'musteriler'},rapor:()=>'rapor-'+(['satis','finans'].includes(R.id)?R.id:TS.some(x=>x[0]===R.id)?'satis':'finans')};
-const PH={siparisler:['Siparişler','Gelen siparişler, üretim aşamaları ve sevk.'],musteriler:['Müşteriler','Müşteri kartları, açık bakiyeler ve çek / senet durumu.'],tedarikciler:['Tedarikçiler','Tedarikçi kartları ve borç durumunuz.'],calisanlar:['Çalışanlar','Maaş, avans ve hakediş bakiyeleri.'],urunler:['Ürün ve hizmetler','Fiyatlar ve anlık stok miktarları.'],satislar:['Satışlar','Sipariş, irsaliye ve satış faturaları.'],alislar:['Alışlar','Tedarikçilerden yapılan alışlar.'],hesaplar:['Kasa ve banka','Kasa, banka, POS ve kart hesaplarınızın bakiyeleri.'],masraflar:['Masraflar','Ödenen, onaylanan ve ödenecek giderler.'],cekler:['Çek portföyü','Alınan ve verilen çeklerin durumu.'],senetler:['Senet portföyü','Alınan ve verilen senetlerin durumu.'],tanimlar:['Tanımlar','Masraf kalemleri, ürün kategori ve markaları, cari sınıfları.'],hesabim:['Hesabım','İşyeri bilgileri, parola ve yedek.'],gorunum:['Temalar','Tema ve renk paleti.'],eslestirme:['Eşleştirme','Telefon ile Mac arasında kayıt eşitleme.']};
-const GRP={siparisler:'Ticari',musteriler:'Cari hesaplar',tedarikciler:'Cari hesaplar',calisanlar:'Cari hesaplar',urunler:'Ticari',satislar:'Ticari',alislar:'Ticari',hesaplar:'Finans',masraflar:'Finans',cekler:'Finans',senetler:'Finans',tanimlar:'Ayarlar',hesabim:'Ayarlar'};
-const TT={siparisler:'Siparişler',ana:'Ana sayfa',gorunum:'Temalar',eslestirme:'Eşleştirme',takvim:'Takvim ve notlar',musteriler:'Müşteriler',tedarikciler:'Tedarikçiler',calisanlar:'Çalışanlar',urunler:'Ürün ve hizmetler',satislar:'Satışlar',alislar:'Alışlar',hesaplar:'Kasa ve banka',masraflar:'Masraflar',cekler:'Çek portföyü',senetler:'Senet portföyü',tanimlar:'Tanımlar',hesabim:'Hesabım'};
+const PH={etiketler:['Etiketler','Koli / paket etiketi hazırlayın ve etiket yazıcısından basın (100 × 200 mm).'],siparisler:['Siparişler','Gelen siparişler, üretim aşamaları ve sevk.'],musteriler:['Müşteriler','Müşteri kartları, açık bakiyeler ve çek / senet durumu.'],tedarikciler:['Tedarikçiler','Tedarikçi kartları ve borç durumunuz.'],calisanlar:['Çalışanlar','Maaş, avans ve hakediş bakiyeleri.'],urunler:['Ürün ve hizmetler','Fiyatlar ve anlık stok miktarları.'],satislar:['Satışlar','Sipariş, irsaliye ve satış faturaları.'],alislar:['Alışlar','Tedarikçilerden yapılan alışlar.'],hesaplar:['Kasa ve banka','Kasa, banka, POS ve kart hesaplarınızın bakiyeleri.'],masraflar:['Masraflar','Ödenen, onaylanan ve ödenecek giderler.'],cekler:['Çek portföyü','Alınan ve verilen çeklerin durumu.'],senetler:['Senet portföyü','Alınan ve verilen senetlerin durumu.'],tanimlar:['Tanımlar','Masraf kalemleri, ürün kategori ve markaları, cari sınıfları.'],hesabim:['Hesabım','İşyeri bilgileri, parola ve yedek.'],gorunum:['Temalar','Tema ve renk paleti.'],eslestirme:['Eşleştirme','Telefon ile Mac arasında kayıt eşitleme.']};
+const GRP={etiketler:'Ayarlar',siparisler:'Ticari',musteriler:'Cari hesaplar',tedarikciler:'Cari hesaplar',calisanlar:'Cari hesaplar',urunler:'Ticari',satislar:'Ticari',alislar:'Ticari',hesaplar:'Finans',masraflar:'Finans',cekler:'Finans',senetler:'Finans',tanimlar:'Ayarlar',hesabim:'Ayarlar'};
+const TT={etiketler:'Etiketler',siparisler:'Siparişler',ana:'Ana sayfa',gorunum:'Temalar',eslestirme:'Eşleştirme',takvim:'Takvim ve notlar',musteriler:'Müşteriler',tedarikciler:'Tedarikçiler',calisanlar:'Çalışanlar',urunler:'Ürün ve hizmetler',satislar:'Satışlar',alislar:'Alışlar',hesaplar:'Kasa ve banka',masraflar:'Masraflar',cekler:'Çek portföyü',senetler:'Senet portföyü',tanimlar:'Tanımlar',hesabim:'Hesabım'};
 function baslik(){const cr=(a,b)=>`<span class="mute" style="font-weight:500">${a}</span> <span class="mute" style="font-weight:400">/</span> ${esc(b)}`;const v=R.v;
   if(TT[v])return GRP[v]?cr(GRP[v],TT[v]):TT[v];const c=cari(R.id)||cari(P?.cari);const ust=c?.tip==='tedarikci'?'Tedarikçiler':c?.tip==='calisan'?'Çalışanlar':'Müşteriler';
   if(v==='cari')return c?cr(ust,c.ad):'Cari';if(v==='ekstre')return c?cr(esc(c.ad),'Hesap ekstresi'):'Ekstre';if(v==='finans')return c?cr(esc(c.ad),P?.islem==='tahsilat'?'Tahsilat':'Ödeme'):'Tahsilat / ödeme';
