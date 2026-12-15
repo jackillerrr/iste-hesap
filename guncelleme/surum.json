@@ -1,11 +1,15 @@
 {
-  "surum": 20,
-  "surumAdi": "1.20",
+  "surum": 21,
+  "surumAdi": "1.21",
   "tarih": "2026-12-15",
   "dosya": "index.html",
-  "sha256": "f11dcf9ae19a77528b0fba8a4f014c487f5b418c46f7b9ce2caf90bb695e028f",
+  "sha256": "c7a00c55b25adb1b7a8154f00ed49b1844d23d4d7d7e5d46531cbb8baaf57d05",
   "enAzUygulama": "1.3.0",
   "notlar": [
-    "Ürünler sayfasındaki 'Resim paketi yükle' ve 'Excelden ürün yükle' düğmeleri kaldırıldı"
+    "Yeni: Siparişler (Ticari menüsünde)",
+    "Ürün ürün üretim aşamaları: gövde, kumaş, döşeme, ambalaj",
+    "Atölye görünümü ve toplu işaretleme",
+    "Sevk et: seçilen tarihle satış faturasına işlenir, geri alınabilir",
+    "A5 üretim emri, yönlü modüller, bayi iskontosu"
   ]
 }
