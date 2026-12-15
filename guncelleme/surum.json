@@ -1,12 +1,12 @@
 {
-  "surum": 24,
-  "surumAdi": "1.24",
+  "surum": 25,
+  "surumAdi": "1.25",
   "tarih": "2026-12-15",
   "dosya": "index.html",
-  "sha256": "a2ea17dd74fad0be50c8724605880bc182888c8a44be19efbeb44c7c187c87b1",
+  "sha256": "91497fc3bd67936368ea93fc37e3ce53afe8e1be56daf37f5b35fba9bbde4fb5",
   "enAzUygulama": "1.3.0",
   "notlar": [
-    "Dizilimi düzenle: her adet ayrı parça, oklarla yer değiştirme, kol sol/sağ seçimi",
-    "2 adetlik kollu modüller otomatik olarak iki uca yerleşir"
+    "Dizilim: çizimde parçaya tıklayınca yer ve kol seçimi",
+    "Dizilim parçaları sürükle-bırak ile sıralanır (fare ve dokunmatik)"
   ]
 }

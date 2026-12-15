@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="ih-surum" content="24">
+<meta name="ih-surum" content="25">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>İşte Hesap</title>
 <meta name="claude:search" content="İşte Hesap: küçük işletme için bulut ön muhasebe programı. Sol menüde ana sayfa, müşteriler, tedarikçiler, ürünler, satışlar, alışlar, nakit yönetimi (hesaplar, çalışanlar, masraflar, çek ve senet portföyü), ayarlar ve raporlar bulunur. Koyu lacivert yan menü, mavi başlıklı paneller ve renkli özet kutuları olan cari hesap ve stok takip programı.">
@@ -241,9 +241,10 @@ table.t{width:100%;border-collapse:separate;border-spacing:0}
 .asg{display:flex;gap:4px}.asp{display:inline-flex;flex-direction:column;align-items:flex-start;gap:0;min-width:74px;padding:4px 8px;border-radius:8px;border:1px dashed var(--border-2);background:transparent;color:var(--mute);font:inherit;font-size:var(--fs-xs);font-weight:500;cursor:pointer;text-align:start;line-height:1.25}
 .asp small{font-size:10px;opacity:.85;font-weight:400}.asp .ic{width:11px;height:11px;margin-right:2px;vertical-align:-1px}.asp.sr{border-style:solid;border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}.asp.ok{border:1px solid transparent;background:var(--accent);color:#fff}.asp:disabled{cursor:default}.asp:not(:disabled):hover{filter:brightness(.97)}
 table.spk td{vertical-align:middle}.spk .ck{cursor:pointer}
+.dzbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;padding:8px 10px;border:1px solid var(--border);border-radius:8px;font-size:var(--fs-sm)}.dzp.sec{border-color:var(--accent);box-shadow:var(--ring)}.dzp[data-dz]{cursor:grab;touch-action:none;user-select:none}.dzp.drag{opacity:.85;z-index:5;position:relative;cursor:grabbing;box-shadow:var(--sh-lg)}.dzp.hedef{outline:2px dashed var(--accent);outline-offset:2px}
 .dzp{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 8px;border:1px solid var(--border);border-radius:8px;background:var(--surface-2);font-size:var(--fs-xs);min-width:92px}.dzp>b{color:var(--mute);font-size:10px}.dzp>span{font-weight:600;text-align:center}.dzb{display:flex;gap:3px}.dzb .btn{box-shadow:none;padding:0 8px}.dzy button{font-size:10px;padding:2px 5px}
 #spSug{position:static;margin-top:6px;max-height:min(60vh,520px)}
-.czs{display:block;height:auto;color:var(--ink-2);font-family:inherit}.czs .cz-o{fill:var(--surface);stroke:currentColor;stroke-width:1.4}.czs .cz-b{fill:color-mix(in srgb,currentColor 14%,transparent);stroke:currentColor;stroke-width:.8}.czs .cz-h{fill:#b9875a;fill-opacity:.55;stroke:currentColor;stroke-width:.6}.czs .cz-s{stroke:currentColor;stroke-width:.6;stroke-dasharray:3 3}.czs .cz-d{stroke:currentColor;stroke-width:.6}.czs .cz-t{font-size:12px;fill:var(--mute)}.czs .cz-n{fill:var(--accent);stroke:none}.czs .cz-nt{font-size:10px;font-weight:700;fill:#fff}
+.czs{display:block;height:auto;color:var(--ink-2);font-family:inherit}.czs .cz-o{fill:var(--surface);stroke:currentColor;stroke-width:1.4}.czs .cz-b{fill:color-mix(in srgb,currentColor 14%,transparent);stroke:currentColor;stroke-width:.8}.czs .cz-h{fill:#b9875a;fill-opacity:.55;stroke:currentColor;stroke-width:.6}.czs .cz-s{stroke:currentColor;stroke-width:.6;stroke-dasharray:3 3}.czs .cz-d{stroke:currentColor;stroke-width:.6}.czs .cz-t{font-size:12px;fill:var(--mute)}.czs .cz-n{fill:var(--accent);stroke:none}.czs circle,.czs text{pointer-events:none}.czs.ed [data-pk]{cursor:pointer}.czs.ed [data-pk]:hover{fill:var(--accent-soft)}.czs .cz-o.sec{fill:var(--accent-soft);stroke:var(--accent);stroke-width:3}.czs .cz-nt{font-size:10px;font-weight:700;fill:#fff}
 .dzl{display:flex;flex-wrap:wrap;gap:6px}.dz{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:78px;min-height:58px;padding:6px 10px;border:1.5px solid var(--border-2);border-radius:8px;background:var(--surface-2);font-size:var(--fs-xs);text-align:center}.dz b{position:absolute;top:3px;left:6px;font-size:10px;color:var(--mute)}.dz span{font-weight:600;color:var(--ink)}.dz em{font-style:normal;color:var(--mute)}.dz i{font-style:normal;font-weight:700;font-size:10px;color:var(--accent);margin-top:2px}.dz.y{border-color:var(--accent)}
 .atk{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:10px}.atk small{display:block;font-size:var(--fs-xs);color:var(--mute);margin-bottom:4px}.atl td{vertical-align:middle}
 @media print{#prt .ie{font-size:8pt}#prt .ie-h{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:1.5px solid #1a1f24;padding-bottom:5px;margin-bottom:7px}
@@ -1288,12 +1289,13 @@ function dizilim(s,yaz){const l=s.kalemler||[];if(!l.length)return '';
   const run=[],ayri=[];for(const p of spParcalar(s))(['tekli','puf','koltuk'].includes(p.b.tip)?ayri:run).push(p);
   const el=[],lbl=[];const BK=16,AK=14;let O=[0,0],u=[1,0],nv=[0,1];
   const P=(a,b)=>[O[0]+u[0]*a+nv[0]*b,O[1]+u[1]*a+nv[1]*b];
-  const rc=(a1,b1,a2,b2,cls,rx)=>{const p=P(a1,b1),q=P(a2,b2);const x=Math.min(p[0],q[0]),y=Math.min(p[1],q[1]),w=Math.abs(p[0]-q[0]),h=Math.abs(p[1]-q[1]);el.push(`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx||0}" class="${cls}"/>`)};
+  const ed=!yaz&&L.dz===s.id;let PK='';
+  const rc=(a1,b1,a2,b2,cls,rx)=>{const p=P(a1,b1),q=P(a2,b2);const x=Math.min(p[0],q[0]),y=Math.min(p[1],q[1]),w=Math.abs(p[0]-q[0]),h=Math.abs(p[1]-q[1]);el.push(`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx||0}" class="${cls}${cls==='cz-o'&&ed&&L.dzSec===PK?' sec':''}"${cls==='cz-o'&&ed?` data-pk="${esc(PK)}"`:''}/>`)};
   const ln=(a1,b1,a2,b2)=>{const p=P(a1,b1),q=P(a2,b2);el.push(`<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" class="cz-s"/>`)};
   const yazi=(a,b,t,c)=>{const p=P(a,b);const dik=u[0]===0;lbl.push(`<text x="${p[0]}" y="${p[1]}" class="${c||'cz-t'}" text-anchor="middle" dominant-baseline="central"${dik?` transform="rotate(${u[1]>0?90:-90} ${p[0]} ${p[1]})"`:''}>${esc(t)}</text>`)};
   const no=(a,b,i)=>{const p=P(a,b);lbl.push(`<circle cx="${p[0]}" cy="${p[1]}" r="10" class="cz-n"/><text x="${p[0]}" y="${p[1]}" class="cz-nt" text-anchor="middle" dominant-baseline="central">${i+1}</text>`)};
   run.forEach((x,j)=>{x.oto=x.yon!==undefined?x.yon:x.k.yon?x.k.yon:x.b.tip==='kollu'?(j===0?'sol':j===run.length-1?'sag':''):''});
-  for(const {k,i,b,oto} of run){const {w,d}=b;
+  for(const {k,i,b,oto,key} of run){const {w,d}=b;PK=key;
     if(b.tip==='kose'){rc(0,0,w,w,'cz-o',6);rc(0,0,w,BK,'cz-b');rc(w-BK,0,w,w,'cz-b');no((w-BK)/2,(w+BK)/2,i);yazi(w/2,-11,w+' cm');
       O=P(w,w);const u2=nv,n2=[-u[0],-u[1]];u=u2;nv=n2;O=[O[0]-u[0]*0,O[1]];continue}
     rc(0,0,w,d,'cz-o',5);rc(0,0,w,BK,'cz-b');
@@ -1307,13 +1309,26 @@ function dizilim(s,yaz){const l=s.kalemler||[];if(!l.length)return '';
   if(run.length>1){lbl.push(`<line x1="${mnx}" y1="-30" x2="${mxx}" y2="-30" class="cz-d"/><text x="${(mnx+mxx)/2}" y="-38" class="cz-t" text-anchor="middle">${Math.round(runW)} cm</text>`);
     if(runH>130)lbl.push(`<line x1="${mxx+30}" y1="${mny}" x2="${mxx+30}" y2="${mxy}" class="cz-d"/><text x="${mxx+40}" y="${(mny+mxy)/2}" class="cz-t" text-anchor="middle" transform="rotate(90 ${mxx+40} ${(mny+mxy)/2})">${Math.round(runH)} cm</text>`)}
   let ax=run.length?mxx+(runH>130?70:45):0;
-  for(const {k,i,b} of ayri){const {w,d}=b;O=[ax,0];u=[1,0];nv=[0,1];
+  for(const {k,i,b,key} of ayri){const {w,d}=b;PK=key;O=[ax,0];u=[1,0];nv=[0,1];
     if(b.tip==='puf')rc(0,0,w,d,'cz-o',Math.min(w,d)/2.4);else{rc(0,0,w,d,'cz-o',b.tip==='tekli'?12:6);rc(0,0,w,BK,'cz-b');rc(0,0,AK,d,'cz-b');rc(w-AK,0,w,d,'cz-b');if(w>=150)ln(w/2,BK,w/2,d)}
     no(w/2,(BK+d)/2+(b.tip==='puf'?-BK/2:0),i);yazi(w/2,-11,w+' cm'+(b.tahmin?'?':''));ax+=w+30}
   bb(el.join(''));const X=mnx-20,Y=-52,W=mxx-mnx+(run.length&&runH>130?80:40),H=mxy+20-Y;
-  return `<svg class="czs${yaz?' p':''}" viewBox="${X} ${Y} ${W} ${H}" style="width:${yaz?'100%':`min(100%,${Math.round(W*1.35)}px)`};${yaz?'max-height:78mm;':''}" role="img" aria-label="Dizilim çizimi">${el.join('')}${lbl.join('')}</svg>`}
+  return `<svg class="czs${yaz?' p':''}${ed?' ed':''}" viewBox="${X} ${Y} ${W} ${H}" style="width:${yaz?'100%':`min(100%,${Math.round(W*1.35)}px)`};${yaz?'max-height:78mm;':''}" role="img" aria-label="Dizilim çizimi">${el.join('')}${lbl.join('')}</svg>`}
 
 /* ================= Siparişler ve üretim aşamaları ================= */
+/* dizilim şeridinde sürükle-bırak (fare ve dokunmatik) */
+const DZ={};
+document.addEventListener('pointerdown',e=>{const p=e.target.closest('.dzp[data-dz]');if(!p||e.target.closest('button'))return;DZ.el=p;DZ.x=e.clientX;DZ.y=e.clientY;DZ.on=false;DZ.bitti=0});
+document.addEventListener('pointermove',e=>{if(!DZ.el)return;const dx=e.clientX-DZ.x,dy=e.clientY-DZ.y;if(!DZ.on&&Math.hypot(dx,dy)<6)return;
+  if(!DZ.on){DZ.on=true;DZ.el.classList.add('drag');try{DZ.el.setPointerCapture(e.pointerId)}catch(_){}}
+  e.preventDefault();DZ.el.style.transform=`translate(${dx}px,${dy}px)`;const l=[...document.querySelectorAll('#dzl .dzp')];let bi=-1,bd=1e9;
+  l.forEach((x,i)=>{if(x===DZ.el)return;const r=x.getBoundingClientRect(),d=Math.hypot(e.clientX-(r.left+r.width/2),e.clientY-(r.top+r.height/2));if(d<bd){bd=d;bi=i}});
+  l.forEach((x,i)=>x.classList.toggle('hedef',i===bi));DZ.hedef=bi},{passive:false});
+document.addEventListener('pointerup',async e=>{if(!DZ.el)return;const el=DZ.el,on=DZ.on,h=DZ.hedef;DZ.el=null;DZ.hedef=-1;if(!on)return;DZ.bitti=1;setTimeout(()=>DZ.bitti=0,50);
+  el.classList.remove('drag');el.style.transform='';document.querySelectorAll('#dzl .hedef').forEach(x=>x.classList.remove('hedef'));
+  const s=sip($('#dzl')?.dataset.id);if(!s||h==null||h<0)return;const l=spParcalar(s);const i=l.findIndex(p=>p.key===el.dataset.pk);if(i<0||i===h)return;
+  const [p]=l.splice(i,1);l.splice(h,0,p);await safe(()=>put('siparisler',{...s,dizi:spDiziKayit(s,l)}))});
+
 const ASM=[['iskelet','İskelet','govde'],['hazirlama','Hazırlama','govde'],['kesim','Kumaş kesim','kumas'],['dikim','Kumaş dikim','kumas'],['doseme','Döşeme','son'],['ambalaj','Ambalaj','son']];
 const ASAD=Object.fromEntries(ASM.map(x=>[x[0],x[1]])),ASD={iskelet:'İskelette',hazirlama:'Hazırlamada',kesim:'Kesimde',dikim:'Dikişte',doseme:'Döşemede',ambalaj:'Ambalajda'};
 const YON={sol:'Sol',sag:'Sağ'};const ASK={iskelet:'İskelet',hazirlama:'Hazırlama',kesim:'Kesim',dikim:'Dikim',doseme:'Döşeme',ambalaj:'Ambalaj'};
@@ -1426,9 +1441,11 @@ function spKalemModal(sid,k){const s=sip(sid);if(!s)return;const u=k.urun?urun(k
   skTop();setTimeout(()=>$('#sk-mik')?.select(),40)}
 function skTop(){const e=$('#sk-top');if(!e)return;const h=satirHesap({miktar:num($('#sk-mik').value)||0,fiyat:num($('#sk-fiy').value)||0,indirim:num($('#sk-isk').value)||0,indirimTip:'%',kdv:+$('#sk-kdv').value||0});e.textContent=nf.format(h.t)}
 
-function dzSerit(s){const l=spParcalar(s);const id=s.id;
-  return `<div class="dzs"><p class="mute" style="font-size:var(--fs-xs);margin:10px 0 6px">Parçaları oklarla soldan sağa sıralayın; köşeden sonraki parçalar aşağı iner. Kollu parçalarda kolun hangi tarafta olacağını seçin. Bu sıra sadece çizimi ve iş emrini etkiler, faturayı değiştirmez.</p><div class="dzl">${l.map((p,j)=>{const kol=['kollu','sezlong'].includes(p.b.tip);const yn=p.yon!==undefined?p.yon:(p.k.yon||'');
-    return `<div class="dzp"><b>${p.i+1}</b><span>${esc(kKisa(p.k))}</span><div class="dzb"><button class="btn r sm" data-a="spDzTasi" data-id="${esc(id)}" data-k="${esc(p.key)}" data-v="-1"${j?'':' disabled'} aria-label="Sola">◀</button><button class="btn r sm" data-a="spDzTasi" data-id="${esc(id)}" data-k="${esc(p.key)}" data-v="1"${j<l.length-1?'':' disabled'} aria-label="Sağa">▶</button></div>${kol?`<div class="seg dzy">${[['sol','Kol sol'],['','Yok'],['sag','Kol sağ']].map(([v,t])=>`<button data-a="spDzKol" data-id="${esc(id)}" data-k="${esc(p.key)}" data-v="${v}" class="${(p.yon!==undefined?p.yon:'oto')===v?'on':''}">${t}</button>`).join('')}</div>${p.yon===undefined?'<small class="mute">otomatik</small>':''}`:''}</div>`}).join('')}</div>
+function dzSerit(s){const l=spParcalar(s);const id=s.id;const si=l.findIndex(p=>p.key===L.dzSec),sp=l[si];
+  const kolSec=p=>['kollu','sezlong'].includes(p.b.tip)?`<div class="seg dzy">${[['sol','Kol sol'],['','Yok'],['sag','Kol sağ']].map(([v,t])=>`<button data-a="spDzKol" data-id="${esc(id)}" data-k="${esc(p.key)}" data-v="${v}" class="${(p.yon!==undefined?p.yon:'oto')===v?'on':''}">${t}</button>`).join('')}</div>`:'';
+  return `<div class="dzs">${sp?`<div class="dzbar"><b>${sp.i+1} · ${esc(kKisa(sp.k))}</b><button class="btn sm" data-a="spDzTasi" data-id="${esc(id)}" data-k="${esc(sp.key)}" data-v="-1"${si?'':' disabled'}>◀ Öne al</button><button class="btn sm" data-a="spDzTasi" data-id="${esc(id)}" data-k="${esc(sp.key)}" data-v="1"${si<l.length-1?'':' disabled'}>Arkaya al ▶</button>${kolSec(sp)}</div>`:'<div class="dzbar mute">Çizimde bir parçaya tıklayın: yerini ve kolunu oradan değiştirin.</div>'}
+   <p class="mute" style="font-size:var(--fs-xs);margin:10px 0 6px">Parçaları tutup sürükleyerek de sıralayabilirsiniz (soldan sağa; köşeden sonrakiler aşağı iner). Bu sıra sadece çizimi ve iş emrini etkiler, faturayı değiştirmez.</p><div class="dzl" id="dzl" data-id="${esc(id)}">${l.map((p,j)=>{const kol=['kollu','sezlong'].includes(p.b.tip);const yn=p.yon!==undefined?p.yon:(p.k.yon||'');
+    return `<div class="dzp${p.key===L.dzSec?' sec':''}" data-pk="${esc(p.key)}" data-dz="1"><b>${p.i+1}</b><span>${esc(kKisa(p.k))}</span><div class="dzb"><button class="btn r sm" data-a="spDzTasi" data-id="${esc(id)}" data-k="${esc(p.key)}" data-v="-1"${j?'':' disabled'} aria-label="Sola">◀</button><button class="btn r sm" data-a="spDzTasi" data-id="${esc(id)}" data-k="${esc(p.key)}" data-v="1"${j<l.length-1?'':' disabled'} aria-label="Sağa">▶</button></div>${kol?`<div class="seg dzy">${[['sol','Kol sol'],['','Yok'],['sag','Kol sağ']].map(([v,t])=>`<button data-a="spDzKol" data-id="${esc(id)}" data-k="${esc(p.key)}" data-v="${v}" class="${(p.yon!==undefined?p.yon:'oto')===v?'on':''}">${t}</button>`).join('')}</div>${p.yon===undefined?'<small class="mute">otomatik</small>':''}`:''}</div>`}).join('')}</div>
     ${Array.isArray(s.dizi)?`<button class="btn sm" data-a="spDzSifir" data-id="${esc(id)}" style="margin-top:8px"><i class="fa fa-undo"></i> Otomatik dizilime dön</button>`:''}</div>`}
 function isEmriHTML(s){const ay=A(),l=s.kalemler||[];
   return `<div class="ie"><div class="ie-h"><div>${ay.logo?.src?`<img src="${ay.logo.src}" alt="" style="max-height:34px;max-width:140px;display:block">`:`<b class="pr-f" style="font-size:13pt">${esc(ay.firma)}</b>`}</div><div class="pr-r"><b style="font-size:12pt">ÜRETİM EMRİ</b><span>Sipariş no: <b style="color:#1a1f24;font-size:13pt">${esc(s.no)}</b></span></div></div>
@@ -1482,7 +1499,7 @@ async function spAksiyon(a,D,id,b){
         await safe(()=>put('siparisler',{...s,kalemler:l}))}
       toast(n+' ürün: '+ASAD[D.v].toLocaleLowerCase('tr')+' bitti');return true}
     case 'spIsEmri':isEmriYazdir(id);return true;
-    case 'spDzAc':L.dz=L.dz===id?'':id;render();return true;
+    case 'spDzAc':L.dz=L.dz===id?'':id;L.dzSec='';render();return true;
     case 'spDzTasi':{const s=sip(id);if(!s)return true;const l=spParcalar(s);const i=l.findIndex(p=>p.key===D.k),j=i+(+D.v);if(i<0||j<0||j>=l.length)return true;[l[i],l[j]]=[l[j],l[i]];await safe(()=>put('siparisler',{...s,dizi:spDiziKayit(s,l)}));return true}
     case 'spDzKol':{const s=sip(id);if(!s)return true;const l=spParcalar(s);const p=l.find(x=>x.key===D.k);if(!p)return true;p.yon=D.v;await safe(()=>put('siparisler',{...s,dizi:spDiziKayit(s,l)}));return true}
     case 'spDzSifir':{const s=sip(id);if(!s)return true;const y={...s};delete y.dizi;await safe(()=>put('siparisler',y),'Otomatik dizilime dönüldü');return true}
@@ -1966,6 +1983,7 @@ document.addEventListener('click',async e=>{
   document.querySelectorAll('.dd.open').forEach(x=>{if(!dd||x!==dd.parentElement)x.classList.remove('open')});
   if(dd){const p=dd.parentElement;p.classList.toggle('open');if(p.classList.contains('open')){const mm=p.querySelector('.ddm');p.classList.remove('r');const r=mm.getBoundingClientRect();if(r.right>innerWidth-8)p.classList.add('r');else if(p.dataset.r)p.classList.add('r')}return}
   if(e.target===$('#ov')){closeDlg();return}
+  const pk=e.target.closest('[data-pk]');if(pk&&!e.target.closest('button')&&R.v==='siparis'&&L.dz===R.id){if(DZ.bitti){DZ.bitti=0;return}L.dzSec=L.dzSec===pk.dataset.pk?'':pk.dataset.pk;render();return}
   const ssg=e.target.closest('[data-ssug]');if(ssg){const u=urun(ssg.dataset.ssug),s=sip(R.id);$('#spSug').hidden=true;$('#spAra').value='';if(u&&s)spKalemModal(s.id,{urun:u.id,ad:u.ad,birim:u.birim,miktar:1,fiyat:+u.satisFiyat?dvCevir(+u.satisFiyat,u.doviz,s.doviz):'',kdv:+u.kdv||0,indirim:+cari(s.cari)?.iskonto||0,kaynak:+u.satisFiyat&&(u.doviz||'TL')!==(s.doviz||'TL')?{fiyat:+u.satisFiyat,dv:u.doviz||'TL',not:dvNot(+u.satisFiyat,u.doviz,s.doviz)}:null});return}
   const sg=e.target.closest('[data-sug]');if(sg){const u=urun(sg.dataset.sug);$('#sug').hidden=true;$('#uAra').value='';{const lf=E.tur==='satis'?+u.satisFiyat:+u.alisFiyat;satirModal({urun:u.id,ad:u.ad,birim:u.birim,miktar:1,fiyat:lf?dvCevir(lf,u.doviz,E.doviz):'',kdv:+u.kdv||0,indirim:0,indirimTip:'%',dvNot:lf?dvNot(lf,u.doviz,E.doviz):''})}return}
   const tr=e.target.closest('tr[data-href]');if(tr&&!e.target.closest('a,button')){location.hash=tr.dataset.href;return}
