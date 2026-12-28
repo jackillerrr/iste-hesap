@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="ih-surum" content="45">
+<meta name="ih-surum" content="46">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>İşte Hesap</title>
 <meta name="claude:search" content="İşte Hesap: küçük işletme için bulut ön muhasebe programı. Sol menüde ana sayfa, müşteriler, tedarikçiler, ürünler, satışlar, alışlar, nakit yönetimi (hesaplar, çalışanlar, masraflar, çek ve senet portföyü), ayarlar ve raporlar bulunur. Koyu lacivert yan menü, mavi başlıklı paneller ve renkli özet kutuları olan cari hesap ve stok takip programı.">
@@ -1351,19 +1351,27 @@ function satirModal(s,i){
   const u=s.urun?urun(s.urun):null;LM={...s,idx:i};
   openDlg(`<div class="mh"><span>${esc(s.ad||'Yeni satır')}</span><button data-a="kapat" aria-label="Kapat">X</button></div><div class="mb">
    ${!s.urun?`<label class="f">Ürün / hizmet adı<input id="lm-ad" value="${esc(s.ad||'')}"></label>`:''}
-   <div class="mg"><label class="f">Miktar (${esc(s.birim||u?.birim||'Ad')})<input id="lm-mik" inputmode="decimal" value="${s.miktar!==undefined&&s.miktar!==''?esc(String(s.miktar).replace('.',',')):''}"></label>${u&&!u.hizmet?`<label class="f">Depo<select disabled><option>Ana Depo (Stok: ${nq.format(C.stok[u.id]||0)})</option></select></label>`:''}</div>
+   <div class="mg"><div class="f"><span>Miktar</span><div style="display:flex;gap:4px;margin-top:4px"><input id="lm-mik" aria-label="Miktar" inputmode="decimal" value="${s.miktar!==undefined&&s.miktar!==''?esc(String(s.miktar).replace('.',',')):''}"><select id="lm-br" style="width:110px" aria-label="Birim">${(b=>[...new Set([...BIRIMLER,b])].map(x=>`<option${x===b?' selected':''}>${esc(x)}</option>`).join(''))(s.birim||u?.birim||'Ad')}</select></div>${u?`<label class="mute" id="lm-brk" style="display:${(s.birim||u.birim||'Ad')!==(u.birim||'Ad')?'flex':'none'};gap:6px;align-items:center;font-size:var(--fs-xs);margin-top:4px;font-weight:400"><input type="checkbox" id="lm-bru" checked style="width:auto;min-height:0"> Ürün kartında da bu birim kullanılsın</label>`:''}</div>${u&&!u.hizmet?`<label class="f">Depo<select disabled><option>Ana Depo (Stok: ${nq.format(C.stok[u.id]||0)})</option></select></label>`:''}</div>
    <div class="mg"><label class="f">Fiyat (${E.doviz})<input id="lm-fiy" inputmode="decimal" value="${s.fiyat!==undefined&&s.fiyat!==''?esc(String(s.fiyat).replace('.',',')):''}"></label>
     <label class="f">KDV(%)<select id="lm-kdv">${[0,1,10,20].map(k=>`<option${(+s.kdv||0)===k?' selected':''}>${k}</option>`).join('')}</select></label>
     <label class="f">İndirim<div style="display:flex;gap:4px;margin-top:4px"><input id="lm-ind" inputmode="decimal" value="${s.indirim?esc(String(s.indirim).replace('.',',')):''}" placeholder="0,00"><select id="lm-it" style="width:70px"><option value="%">%</option><option value="tutar"${s.indirimTip==='tutar'?' selected':''}>${E.doviz}</option></select></div></label>
-    <div style="text-align:end"><div style="font-weight:700;color:var(--ink-2);font-size:var(--fs-lg)">Toplam</div><div id="lm-top" style="font-size:var(--fs-lg);font-weight:700;border:1px solid var(--line);background:var(--card);padding:4px 10px;margin-top:4px">0,00</div></div></div>
+    <label class="f">Toplam (${E.doviz})<input id="lm-top" inputmode="decimal" style="text-align:right;font-weight:700;font-size:var(--fs-lg)" title="Toplamı yazarsanız birim fiyat kendiliğinden hesaplanır"></label></div>
+   <div class="hint" style="margin-top:-4px">Toplam tutarı yazarsanız birim fiyat kendiliğinden hesaplanır.</div>
    ${s.dvNot?`<div class="hint">${esc(s.dvNot)}</div>`:u?.satisFiyat&&E.tur==='satis'?`<div class="mute" style="font-size:var(--fs-xs)">Liste satış fiyatı: ${m(+u.satisFiyat,u.doviz||'TL')}</div>`:''}
    <label class="f">Açıklama<textarea id="lm-ac" rows="2" placeholder="isteğe bağlı açıklama girebilirsiniz">${esc(s.aciklama||'')}</textarea></label><div class="err" id="fErr"></div></div>
    <div class="mf"><button class="btn g" data-a="satirEkle"><i class="fa fa-plus"></i> ${i===undefined?'Ekle':'Güncelle'}</button></div>`);
   lmTop();setTimeout(()=>$('#lm-mik')?.focus(),40);
 }
 let LM=null;let GY=null;
-function lmOku(){const g=id=>$('#'+id)?.value;return {miktar:num(g('lm-mik')),fiyat:num(g('lm-fiy')),kdv:+g('lm-kdv')||0,indirim:num(g('lm-ind'))||0,indirimTip:g('lm-it'),aciklama:g('lm-ac')||'',ad:$('#lm-ad')?g('lm-ad').trim():LM.ad}}
-function lmTop(){const o=lmOku();const a=(o.miktar||0)*(o.fiyat||0),i=o.indirimTip==='tutar'?o.indirim:a*o.indirim/100,n=a-i;const e=$('#lm-top');if(e)e.textContent=nf.format(n+n*o.kdv/100)}
+const BIRIMLER=['Ad','Metre','Kg','Paket','Takım','Saat','Litre'];
+function lmOku(){const g=id=>$('#'+id)?.value;const fe=$('#lm-fiy'),fk=fe?.dataset.kesin;return {miktar:num(g('lm-mik')),fiyat:fk!==undefined&&fk!==''?+fk:num(g('lm-fiy')),kdv:+g('lm-kdv')||0,indirim:num(g('lm-ind'))||0,indirimTip:g('lm-it'),aciklama:g('lm-ac')||'',ad:$('#lm-ad')?g('lm-ad').trim():LM.ad}}
+function lmTop(t){const fe=$('#lm-fiy'),e=$('#lm-top');if(!fe||!e)return;const id=t?.id;
+  if(id==='lm-br'){const k=$('#lm-brk'),u=LM?.urun?urun(LM.urun):null;if(k&&u)k.style.display=t.value!==(u.birim||'Ad')?'flex':'none';return}
+  if(id==='lm-fiy')delete fe.dataset.kesin;
+  const o=lmOku();
+  if(id==='lm-top'){const T=num(e.value);if(!(o.miktar>0)||!isFinite(T))return;const k=1+(o.kdv||0)/100;let a=o.indirimTip==='tutar'?T/k+(o.indirim||0):(o.indirim>=100?0:T/k/(1-(o.indirim||0)/100));
+    const f=Math.round(a/o.miktar*1e6)/1e6;fe.dataset.kesin=String(f);fe.value=String(Math.round(f*100)/100).replace('.',',');return}
+  const a=(o.miktar||0)*(o.fiyat||0),i=o.indirimTip==='tutar'?o.indirim:a*o.indirim/100,n=a-i;if(document.activeElement!==e)e.value=nf.format(n+n*o.kdv/100)}
 
 /* ---------- para birimi çevirme (TCMB kuru) ---------- */
 const kurx=d=>d==='USD'?+A().kurUSD||0:d==='EUR'?+A().kurEUR||0:1;
@@ -2309,7 +2317,8 @@ document.addEventListener('click',async e=>{
     case 'satirDuz':if(e.target.closest('[data-a="satirSil"]'))break;satirModal(E.satirlar[+D.i],+D.i);break;
     case 'satirSil':E.satirlar.splice(+D.i,1);$('#lines').innerHTML=icx(satirlarHtml());break;
     case 'satirEkle':{const o=lmOku();if(!o.ad){$('#fErr').textContent='Ürün adı yazın.';break}if(!(o.miktar>0)){$('#fErr').textContent='Miktar girin.';break}if(!(o.fiyat>=0)){$('#fErr').textContent='Fiyat girin.';break}
-      const s={urun:LM.urun||null,ad:o.ad,birim:LM.birim||'',miktar:o.miktar,fiyat:o.fiyat,kdv:o.kdv,indirim:o.indirim,indirimTip:o.indirimTip,aciklama:o.aciklama};
+      const br=$('#lm-br')?.value||LM.birim||'';if(LM.urun&&$('#lm-bru')?.checked&&$('#lm-brk')?.style.display!=='none'){const u=urun(LM.urun);if(u&&br&&u.birim!==br)safe(()=>put('urunler',{...u,birim:br}),'Ürün kartında birim '+br+' yapıldı')}
+      const s={urun:LM.urun||null,ad:o.ad,birim:br,miktar:o.miktar,fiyat:o.fiyat,kdv:o.kdv,indirim:o.indirim,indirimTip:o.indirimTip,aciklama:o.aciklama};
       if(LM.idx===undefined)E.satirlar.push(s);else E.satirlar[LM.idx]=s;closeDlg();$('#lines').innerHTML=icx(satirlarHtml());setTimeout(()=>$('#uAra')?.focus(),30);break}
     case 'belgeKaydet':{if(!E.satirlar.length){toast('En az bir ürün / hizmet ekleyin','err');break}if(E.perakende&&!E.hesap){toast('Kasa/hesap seçin','err');break}if(!E.tarih){toast('Tarih seçin','err');break}
       const d={...E,durum:D.d,id:E.id||uid(),zaman:E.zaman||Date.now()};if(d.cariKur&&d.cariTutar!=null)d.cariTutar=r2(belgeToplam(d).genel*d.cariKur);if(d.iade)d.durum='fatura';const don=E.donus;delete d.donus;if(!d.cari)d.cari=null;
@@ -2391,7 +2400,7 @@ document.addEventListener('input',e=>{const t=e.target;
   if(t.dataset.l&&t.tagName==='INPUT'){const [k,f]=t.dataset.l.split('.');L[k][f]=t.value;render();return}
   if(t.dataset.e&&E){E[t.dataset.e]=t.value;return}
   if(t.dataset.p&&P){P[t.dataset.p]=t.value;return}
-  if(t.closest('#dlg')&&t.id&&t.id.startsWith('lm-'))lmTop();
+  if(t.closest('#dlg')&&t.id&&t.id.startsWith('lm-'))lmTop(t);
   if(t.id==='cs-q'){const tip=$('#dlg').dataset.tip;$('#cs-l').innerHTML=csList(S.cariler.filter(c=>c.tip===tip&&c.aktif!==false).sort(sortTR),t.value,tip)}
   if(t.closest('#dlg')&&t.id&&t.id.startsWith('sk-'))skTop();
   if(t.id==='spAra'){const q=trl(t.value.trim()),sg=$('#spSug');if(!q){sg.hidden=true;return}
@@ -2418,7 +2427,7 @@ document.addEventListener('change',e=>{const t=e.target;
   if(t.dataset.l&&t.tagName==='SELECT'){const [k,f]=t.dataset.l.split('.');L[k][f]=t.value;render();return}
   if(t.dataset.e&&E){E[t.dataset.e]=t.value;return}
   if(t.dataset.p&&P){P[t.dataset.p]=t.value;if(['islem','yontem','hesap'].includes(t.dataset.p)){if(t.dataset.p==='islem'&&P.yontem==='ciro'&&P.islem==='tahsilat')P.yontem='nakit';render()}return}
-  if(t.closest('#dlg')&&t.id&&t.id.startsWith('lm-'))lmTop();
+  if(t.closest('#dlg')&&t.id&&t.id.startsWith('lm-'))lmTop(t);
 });
 document.addEventListener('keydown',e=>{if(((e.metaKey||e.ctrlKey)&&e.key==='[')||(e.altKey&&e.key==='ArrowLeft')){const t=e.target;if(!(t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)))&&!$('#ov').classList.contains('on')){e.preventDefault();geriGit();return}}
   if(e.key==='Escape'){if($('#ov').classList.contains('on'))closeDlg();document.querySelectorAll('.dd.open').forEach(x=>x.classList.remove('open'));if($('#sug'))$('#sug').hidden=true}

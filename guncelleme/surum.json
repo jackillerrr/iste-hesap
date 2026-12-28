@@ -1,11 +1,12 @@
 {
-  "surum": 45,
-  "surumAdi": "1.45",
+  "surum": 46,
+  "surumAdi": "1.46",
   "tarih": "2026-12-28",
   "dosya": "index.html",
-  "sha256": "046ba8a42d6feedf114f80412eeb80b32d94ba21b8984b24ec4ef39344f62afb",
+  "sha256": "475cb17dc51b937e6d77d28d02e568ee9cf1c2864a287ecab458cfde220dda35",
   "enAzUygulama": "1.3.0",
   "notlar": [
-    "Satış/alış ekranında ürün arama listesi artık kesilmiyor; daha uzun ve tam görünüyor"
+    "Satır penceresinde birim seçimi (Metre, Kg…) ve istenirse ürün kartına kaydetme",
+    "Toplam tutar yazılabiliyor; birim fiyat kendiliğinden hesaplanıyor, belge toplamı kuruşu kuruşuna tutuyor"
   ]
 }
