@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="ih-surum" content="51">
+<meta name="ih-surum" content="52">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>İşte Hesap</title>
 <meta name="claude:search" content="İşte Hesap: küçük işletme için bulut ön muhasebe programı. Sol menüde ana sayfa, müşteriler, tedarikçiler, ürünler, satışlar, alışlar, nakit yönetimi (hesaplar, çalışanlar, masraflar, çek ve senet portföyü), ayarlar ve raporlar bulunur. Koyu lacivert yan menü, mavi başlıklı paneller ve renkli özet kutuları olan cari hesap ve stok takip programı.">
@@ -823,6 +823,15 @@ V.ana=()=>{
   .lgd div{display:grid;grid-template-columns:minmax(0,1fr) auto 42px;gap:10px;align-items:center;font-size:var(--fs-sm);padding:5px 0}
   .lgd span{display:flex;align-items:center;color:var(--ink-2)}.lgd span i{width:8px;height:8px;border-radius:2px;margin-right:8px;flex:none}
   .lgd b{font-weight:600;font-variant-numeric:tabular-nums}.lgd em{font-style:normal;color:var(--mute);text-align:end;font-size:var(--fs-xs)}
+  .asp-ana{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr)}@media(max-width:900px){.asp-ana{grid-template-columns:minmax(0,1fr)}}
+  .asp-ozet{padding:14px 16px;border-right:1px solid var(--border);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-content:start}
+  .asp-k{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border:1px solid var(--border);border-radius:var(--r);text-decoration:none;color:var(--ink)}.asp-k small{color:var(--mute);font-size:var(--fs-xs)}.asp-k b{font-size:22px;font-weight:700}
+  .asp-k.ok b{color:var(--c-in)}.asp-k.gec b{color:var(--red)}
+  .asp-bar{grid-column:1/-1;display:flex;height:10px;border-radius:5px;overflow:hidden;gap:2px;margin-top:6px}.asp-bar span{background:var(--asr)}
+  .asp-leg{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:var(--fs-xs);color:var(--ink-2)}.asp-leg span{display:inline-flex;align-items:center;gap:5px}.asp-leg i{width:9px;height:9px;border-radius:3px;background:var(--asr)}
+  .asp-list a:last-child{border-bottom:0}.asp-no{font-weight:700;min-width:34px;color:var(--ink)}.asp-list .tx{flex:1;min-width:0}.asp-list .tx small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+  .asp-tr{display:flex;flex-direction:column;align-items:flex-end;font-weight:600;white-space:nowrap}.asp-tr small{font-weight:400;color:var(--mute);font-size:var(--fs-xs)}
+  @media(max-width:900px){.asp-ozet{border-right:0;border-bottom:1px solid var(--border)}}
   .list a{display:flex;align-items:center;gap:12px;padding:10px 16px;text-decoration:none;border-bottom:1px solid var(--border);font-size:var(--fs-sm)}
   .list a:last-child{border-bottom:0}.list a:hover{background:var(--hover)}
   .list .dt{width:42px;flex:none;text-align:center;line-height:1.1;border:1px solid var(--border);border-radius:8px;padding:4px 0;background:var(--surface-2)}
@@ -870,6 +879,7 @@ V.ana=()=>{
     <div class="mrow"><span>Masraflar<small>tüm masraf kalemleri</small></span><span><b>${m(bu.masraf)}</b></span></div>
     <div class="mrow"><span>Net (satış − alış − masraf)</span><b class="${bu.satis-bu.gider<0?'neg':''}">${m(bu.satis-bu.gider)}</b></div></div></div>
   </div>
+  ${anaSiparis()}
   <div class="dg3" style="margin-bottom:16px">
    <div class="panel fill"><div class="ph rd">Vadesi geçen alacaklar<span>${gec.length?gec.length+' cari':''}</span></div><div class="list">${gec.length?gec.slice(0,6).map(x=>`<a href="#cari-${esc(x.c.id)}"><span class="ini" style="width:30px;height:30px;font-size:var(--fs-xs)">${esc(bas(x.c.ad))}</span><span class="tx"><span>${esc(x.c.ad)}</span><small>${x.g.gun} gün gecikmiş</small></span><span class="am">${m(x.g.tutar,x.c.doviz||'TL')}</span></a>`).join('')+(gec.length>6?`<a href="#rapor-vadesigecen" style="justify-content:center;color:var(--mute)">Tümünü gör (${gec.length})</a>`:''):'<div class="empty">Vadesi geçen alacak yok.</div>'}</div></div>
    <div class="panel fill"><div class="ph or">Yaklaşan ödeme ve tahsilatlar<span>${yak.length?yak.length+' kayıt':''}</span></div><div class="list">${yak.length?yak.slice(0,6).map(x=>{const dd=pd(x.d);return `<a href="${x.h}"><span class="dt"><b>${dd.getDate()}</b><small>${AY[dd.getMonth()].slice(0,3)}</small></span><span class="tx"><span>${esc(x.ad)}</span><small>${x.ac}${x.d<t?' · <span class="red">vadesi geçti</span>':''}</small></span><span class="am ${x.y>0?'in':'out'}">${x.y>0?'+':'−'}${m(x.v)}</span></a>`}).join(''):`<div class="empty">Yaklaşan çek, senet veya ödeme yok.<br><a data-a="masrafYeni" data-odenecek="1" style="cursor:pointer;color:var(--accent)">Planlı ödeme ekle</a></div>`}</div></div>
@@ -880,6 +890,17 @@ V.ana=()=>{
    <div class="panel"><div class="ph">Borçlar<span>${m(BR.reduce((s,x)=>s+x[1],0))}</span></div><div class="pb">${kompo(BR)}</div></div>
   </div>`;
 };
+function anaSiparis(){const ac=S.siparisler.filter(spAcik);if(!S.siparisler.length)return '';
+  const hz=ac.filter(s=>(s.kalemler||[]).length&&spHazir(s)).length,gc=ac.filter(spGec).length,say=ASL.map(()=>0);ac.forEach(s=>{if((s.kalemler||[]).length)say[spMin(s)]++});
+  const top=say.reduce((a,b)=>a+b,0);const l=ac.slice().sort((a,b)=>(a.termin||'9999')<(b.termin||'9999')?-1:(a.termin||'9999')>(b.termin||'9999')?1:(a.tarih||'')<(b.tarih||'')?-1:1).slice(0,6);
+  return `<div class="panel" style="margin-bottom:16px"><div class="ph"><span style="color:var(--ink);font-size:var(--fs-base);font-weight:600">Siparişler</span><a href="#siparisler" class="mute" style="font-size:var(--fs-sm);text-decoration:none">Tümü <i class="fa fa-right"></i></a></div>
+  <div class="asp-ana"><div class="asp-ozet">
+    <a href="#siparisler" class="asp-k"><small>Açık sipariş</small><b>${ac.length}</b></a>
+    <a href="#siparisler" class="asp-k${hz?' ok':''}"><small>Sevke hazır</small><b>${hz}</b></a>
+    <a href="#siparisler" class="asp-k${gc?' gec':''}"><small>Geciken</small><b>${gc}</b></a>
+    ${top?`<div class="asp-bar" role="img" aria-label="Aşamalara göre siparişler">${ASL.map((x,j)=>say[j]?`<span class="as${j}" style="flex:${say[j]}" title="${ASLAD[x]}: ${say[j]}"></span>`:'').join('')}</div>
+    <div class="asp-leg">${ASL.map((x,j)=>`<span class="as${j}"><i></i>${ASLK[x]} <b>${say[j]}</b></span>`).join('')}</div>`:''}
+  </div><div class="list asp-list">${l.length?l.map(s=>{const g=spGec(s),k=(s.kalemler||[]).length,j=k?spMin(s):0;return `<a href="#siparis-${esc(s.id)}"><span class="asp-no">${esc(s.no)}</span><span class="tx"><span>${esc(spBayi(s))}${s.musteri?` <em class="mute" style="display:inline;font-style:normal">· ${esc(s.musteri)}</em>`:''}</span><small>${k?esc(spOzet(s)):'ürün eklenmemiş'}</small></span><span class="asp-tr${g?' neg':''}">${s.termin?fd(s.termin):'—'}<small>termin</small></span>${k&&spHazir(s)?'<span class="lbl asl as4">Sevke hazır</span>':`<span class="lbl asl as${j}">${ASLAD[ASL[j]]}</span>`}</a>`}).join(''):'<div class="empty" style="padding:18px">Açık sipariş yok.</div>'}</div></div></div>`}
 const bas=s=>String(s||'?').trim().split(/\s+/).slice(0,2).map(w=>w[0]).join('').toLocaleUpperCase('tr');
 function sonIslemler(){
   const ev=[];
