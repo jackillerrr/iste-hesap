@@ -1,11 +1,11 @@
 {
-  "surum": 48,
-  "surumAdi": "1.48",
+  "surum": 49,
+  "surumAdi": "1.49",
   "tarih": "2026-12-28",
   "dosya": "index.html",
-  "sha256": "d02fda0623773f33dbe861dfcf1b0f8df44252b7b26b2b24fdb5c8ba4b744f60",
+  "sha256": "4d5c22d20b844a2cf07235390873c1dcd790fde3a005a3b47acec184820d9711",
   "enAzUygulama": "1.3.0",
   "notlar": [
-    "Yeni sipariş penceresinden yeni müşteri (bayi) eklenebiliyor; pencere kapanmadan kaydedilip seçiliyor"
+    "Detaylı ekstrede satır indirimi görünüyor (ör. 2 Ad × 16.000,00 İsk. %10); ekranda, yazdırmada ve PDF'te"
   ]
 }
