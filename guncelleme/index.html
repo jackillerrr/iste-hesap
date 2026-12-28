@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="ih-surum" content="47">
+<meta name="ih-surum" content="48">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>İşte Hesap</title>
 <meta name="claude:search" content="İşte Hesap: küçük işletme için bulut ön muhasebe programı. Sol menüde ana sayfa, müşteriler, tedarikçiler, ürünler, satışlar, alışlar, nakit yönetimi (hesaplar, çalışanlar, masraflar, çek ve senet portföyü), ayarlar ve raporlar bulunur. Koyu lacivert yan menü, mavi başlıklı paneller ve renkli özet kutuları olan cari hesap ve stok takip programı.">
@@ -1538,7 +1538,12 @@ function spModal(s){const ed=!!s;const ml=S.cariler.filter(c=>c.tip==='musteri'&
   openDlg(mHead(ed?'Sipariş '+s.no+' bilgileri':'Yeni sipariş')+`<div class="mb">
    <div class="mg"><label class="f req">Sipariş no<input id="sp-no" inputmode="numeric" value="${esc(ed?s.no:spNoSonraki())}"></label><label class="f req">Sipariş tarihi<input id="sp-tar" type="date" value="${esc(ed?s.tarih:today())}"></label></div>
    <div class="mg"><label class="f">Siparişi alan<input id="sp-al" list="sp-all" value="${esc(s?.alan||'')}" autocomplete="off"><datalist id="sp-all">${alan.map(a=>`<option value="${esc(a)}">`).join('')}</datalist></label><label class="f">Termin tarihi<input id="sp-ter" type="date" value="${esc(s?.termin||'')}"></label></div>
-   <label class="f req">Bayi<select id="sp-c"${ed&&(s.kalemler||[]).length?' disabled title="Ürün eklenmiş siparişte bayi değiştirilemez"':''}><option value="">— Bayi seçin —</option>${ml.map(c=>`<option value="${esc(c.id)}"${s?.cari===c.id?' selected':''}>${esc(c.ad)}${+c.iskonto?' (iskonto %'+esc(nq.format(+c.iskonto))+')':''}</option>`).join('')}</select></label>
+   <div class="f req"><span>Bayi</span><div style="display:flex;gap:6px;margin-top:4px"><select id="sp-c" aria-label="Bayi"${ed&&(s.kalemler||[]).length?' disabled title="Ürün eklenmiş siparişte bayi değiştirilemez"':''}><option value="">— Bayi seçin —</option>${ml.map(c=>`<option value="${esc(c.id)}"${s?.cari===c.id?' selected':''}>${esc(c.ad)}${+c.iskonto?' (iskonto %'+esc(nq.format(+c.iskonto))+')':''}</option>`).join('')}</select>${ed&&(s.kalemler||[]).length?'':'<button type="button" class="btn" data-a="spYeniMus" style="white-space:nowrap"><i class="fa fa-plus"></i> Yeni müşteri</button>'}</div></div>
+   <div id="sp-ym" class="skb" hidden><b>Yeni müşteri</b>
+    <div class="mg"><label class="f req">Ünvan / isim<input id="ym-ad" placeholder="ör. Asel Home"></label><label class="f">Para birimi<select id="ym-dv">${['TL','USD','EUR'].map(d=>`<option>${d}</option>`).join('')}</select></label></div>
+    <div class="mg"><label class="f">Sınıf<select id="ym-s"><option value="">—</option>${(A().musteriSiniflari||[]).map(x=>`<option>${esc(x)}</option>`).join('')}</select></label><label class="f">İskonto (%)<input id="ym-isk" inputmode="decimal" placeholder="0"></label><label class="f">Telefon<input id="ym-tel"></label></div>
+    <label class="f">Adres<input id="ym-adr" placeholder="etikette ve faturada kullanılır"></label>
+    <div class="err" id="ym-err"></div><div style="display:flex;gap:8px;justify-content:flex-end"><button type="button" class="btn w sm" data-a="spYmKapat">Vazgeç</button><button type="button" class="btn g sm" data-a="spYmKaydet"><i class="fa fa-check"></i> Müşteriyi kaydet ve seç</button></div></div>
    <label class="f">Para birimi<select id="sp-dv">${DV.map(d=>`<option${(s?.doviz||'TL')===d?' selected':''}>${d}</option>`).join('')}</select><span class="hint">Bayinin carisinden farklı olabilir; sevkte cari bakiyeye kurla çevrilerek işlenir. Değiştirirseniz eklenmiş fiyatlar da çevrilir.</span></label>
    <label class="f">Müşteri ismi<input id="sp-mu" value="${esc(s?.musteri||'')}" placeholder="son müşteri; teşhir ise boş bırakabilirsiniz"></label>
    <label class="f">Açıklama<textarea id="sp-ac" rows="2">${esc(s?.aciklama||'')}</textarea></label><div class="err" id="fErr"></div></div>
@@ -2273,6 +2278,13 @@ document.addEventListener('click',async e=>{
       const hedefIc=c.tip==='tedarikci'?-v:v,fark=r2(hedefIc-(C.bal[id]||0));if(Math.abs(fark)<0.005){closeDlg();break}
       if(await safe(()=>put('hareketler',{id:uid(),tur:'duzelt',cari:id,tarih:$('#bd-t').value||today(),tutar:fark,aciklama:$('#bd-a').value,zaman:Date.now()}),'Bakiye düzeltildi'))closeDlg();break}
     case 'calisanYeni':calisanModal();break;
+    case 'spYeniMus':{const p=$('#sp-ym');if(!p)break;p.hidden=!p.hidden;if(!p.hidden){const dv=$('#sp-dv')?.value;if(dv&&$('#ym-dv'))$('#ym-dv').value=dv;setTimeout(()=>$('#ym-ad')?.focus(),30)}break}
+    case 'spYmKapat':{const p=$('#sp-ym');if(p)p.hidden=true;break}
+    case 'spYmKaydet':{const g=i=>$('#'+i)?.value??'';const ad=g('ym-ad').trim(),er=$('#ym-err');if(!ad){er.textContent='Ünvan / isim yazın.';break}
+      if(S.cariler.some(c=>c.tip==='musteri'&&trl(c.ad)===trl(ad))){er.textContent='Bu isimde bir müşteri zaten var; listeden seçin.';break}
+      const c={id:uid(),tip:'musteri',ad,sinif:g('ym-s'),doviz:g('ym-dv')||'TL',vadeGun:0,iskonto:num(g('ym-isk'))||0,tel:g('ym-tel').trim(),email:'',vergiDairesi:'',vergiNo:'',adres:g('ym-adr').trim(),aktif:true,zaman:Date.now()};
+      if(!await safe(()=>put('cariler',c),'Müşteri kaydedildi'))break;const sel=$('#sp-c');if(sel){const o=document.createElement('option');o.value=c.id;o.textContent=c.ad+(c.iskonto?' (iskonto %'+nq.format(c.iskonto)+')':'');sel.appendChild(o);sel.value=c.id;sel.dispatchEvent(new Event('change',{bubbles:true}))}
+      $('#sp-ym').hidden=true;['ym-ad','ym-isk','ym-tel','ym-adr'].forEach(i=>{const e=$('#'+i);if(e)e.value=''});$('#fErr')&&($('#fErr').textContent='');break}
     case 'etkSet':{const st=etkSt();st[D.k]=D.v;etkKaydet();render();break}
     case 'etkEkle':{const st=etkSt(),son=st.paket[st.paket.length-1]||{};st.paket.push({modul:son.modul||'',parca:'',not1:son.not1||'',not2:son.not2||''});etkKaydet();render();setTimeout(()=>{const r=document.querySelectorAll('.etk-t tbody tr');r[r.length-1]?.querySelector('[data-et=parca]')?.focus()},30);break}
     case 'etkKopya':{const st=etkSt();st.paket.splice(+D.i+1,0,{...st.paket[+D.i]});etkKaydet();render();break}

@@ -1,11 +1,11 @@
 {
-  "surum": 47,
-  "surumAdi": "1.47",
+  "surum": 48,
+  "surumAdi": "1.48",
   "tarih": "2026-12-28",
   "dosya": "index.html",
-  "sha256": "e027f57aa95526cb6572a0410b60c0c8c5cdaa147f8e66b4b48fec2658a6da18",
+  "sha256": "d02fda0623773f33dbe861dfcf1b0f8df44252b7b26b2b24fdb5c8ba4b744f60",
   "enAzUygulama": "1.3.0",
   "notlar": [
-    "32 ürünün birimi BizimHesap'taki gibi düzeltildi (Metre, Kg, Paket, Takım); kumaş artık metre olarak gelir"
+    "Yeni sipariş penceresinden yeni müşteri (bayi) eklenebiliyor; pencere kapanmadan kaydedilip seçiliyor"
   ]
 }
