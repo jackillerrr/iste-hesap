@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="ih-surum" content="46">
+<meta name="ih-surum" content="47">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>İşte Hesap</title>
 <meta name="claude:search" content="İşte Hesap: küçük işletme için bulut ön muhasebe programı. Sol menüde ana sayfa, müşteriler, tedarikçiler, ürünler, satışlar, alışlar, nakit yönetimi (hesaplar, çalışanlar, masraflar, çek ve senet portföyü), ayarlar ve raporlar bulunur. Koyu lacivert yan menü, mavi başlıklı paneller ve renkli özet kutuları olan cari hesap ve stok takip programı.">
@@ -680,6 +680,11 @@ async function del(col,id){await db.doc(cn(col)+'/'+id).delete()}
 async function safe(fn,ok){if(!db){toast('Kayıtlara bağlı değil','err');return false}try{await fn();if(ok)toast(ok);return true}catch(e){console.error(e);toast('Kaydedilemedi: '+(e.message||e),'err');return false}}
 const putA=patch=>put('ayarlar',{...A(),...patch,id:'genel'});
 /* BizimHesap aktarımında iade türü kaybolan 31 belge: müşteri iadeleri alış, tedarikçi iadeleri satış olarak gelmişti (kullanıcı onayı 15.12.2026). Bakiye ve stok etkisi aynı, sadece tür düzelir. */
+/* BizimHesap aktarımında ürün birimleri gelmemişti; BizimHesap hareketlerinden okunan birimler (kullanıcı onayı 28.12.2026). Sadece hâlâ 'Ad' olan kartlar değişir. */
+const BHBIRIM={"bhca42e5556970cb": "Takım", "bh168a14193d5345": "Metre", "bha6ff7007dafc2b": "Kg", "bh67186754db6024": "Kg", "bhc6f6278033ce3c": "Kg", "bh784b7e42f496a7": "Metre", "bhcffc2a08fc71fd": "Takım", "bh4075d248a3a775": "Kg", "bhc323d9a58118fc": "Kg", "bhaa3159f11f54b7": "Kg", "bhb6636ff78fa2a7": "Takım", "bhcaa4147755a103": "Takım", "bh62f41c047a9106": "Takım", "bhd10804e14dd247": "Metre", "bhedaeaa63a54a57": "Paket", "bhf0a5895f677937": "Paket", "bh723536169cba95": "Metre", "bh152c83c94da9cc": "Metre", "bhbe4f59fcf3e936": "Metre", "bhb3972ce0e1f3d2": "Metre", "bh83ba45187c7c46": "Metre", "bh3259faf5487548": "Metre", "bh2153e3845fd9fe": "Takım", "bh9b6f00c095766b": "Kg", "bh062a6cb09802c1": "Kg", "bhd28169c37fa711": "Kg", "bh97ca98f36a5f96": "Kg", "bhd98f73be332358": "Kg", "bh634763d27a3b7b": "Paket", "bh5a4bbb42437bd6": "Paket", "bh8564a328bd462a": "Paket", "bh11147c2a574ec0": "Paket"};let bhBirimYapildi=false;
+async function bhBirimDuzelt(){if(bhBirimYapildi)return;bhBirimYapildi=true;try{if(A().bhBirimFix)return;let n=0;
+  for(const [id,br] of Object.entries(BHBIRIM)){const u=S.urunler.find(x=>x.id===id);if(!u||(u.birim&&u.birim!=='Ad')||u.birim===br)continue;await put('urunler',{...u,birim:br});n++}
+  if(n){await putA({bhBirimFix:today()});toast(n+' ürünün birimi düzeltildi (Metre, Kg, Paket, Takım)')}}catch(e){console.error(e)}}
 const BHIADE={satis:['bhe4fb30c59a5f3a', 'bh37493c4aeb1b88', 'bhfedf18a320fc8e', 'bh9a479918bf8e7e', 'bha756a04d13d0f6', 'bh44787210694ec5', 'bhda9575ec7954ec', 'bh2f071b9d67368a', 'bh8563846db837df', 'bhcf470d7d315e81', 'bh75941497eec10b', 'bh2de45dad798599', 'bh325ad22c03aba1'],alis:['bhcd83bc7d91e510', 'bhe5b0a98b37a9bf', 'bhe3cda10c837af5', 'bh551560d47dac2e', 'bh3cd46225b70298', 'bhf6f8f5b3e6f20a', 'bh6ef1f9ee0a7f19', 'bhb686da8afe6a92', 'bh3a40dfdd2452fb', 'bha51eb2463544ce', 'bh76651ebbac566f', 'bhcc2b7ee2c7314c', 'bhcda5b6e6db2f8d', 'bhc37245086dfd3e', 'bh470e045ddca5f8', 'bhd785facb3f2f98', 'bhec18cd49692350', 'bh5a1e76b5e104d8']};let bhIadeYapildi=false;
 async function bhIadeDuzelt(){if(bhIadeYapildi)return;bhIadeYapildi=true;try{if(A().bhIadeFix)return;let n=0;
   for(const [yeni,ids] of Object.entries(BHIADE))for(const id of ids){const b=S.belgeler.find(x=>x.id===id);if(!b||b.iade||b.tur===yeni)continue;await put('belgeler',{...b,tur:yeni,iade:true,bhIadeEski:b.tur});n++}
@@ -2526,7 +2531,7 @@ async function localDB(){const K='isteHesap:';const mem={};const ls={};let idb=n
     db.collection(cn(col)).onSnapshot(snap=>{
       S[col]=snap.docs.map(x=>{const v=x.data();return {...v,id:v.id||x.id}});
       if(!snap.metadata?.fromCache)loaded[col]=true;
-      if(col==='ayarlar')document.body.classList.add('hazir');if(COLS.every(k=>loaded[k])){dbHazirRes();gncIlk();if(yerel)kurIlk();if(!yerel){clearTimeout(tm);st.textContent=''}setTimeout(hatirlatIlk,500);setTimeout(bhIadeDuzelt,1500);firmaKontrol()}
+      if(col==='ayarlar')document.body.classList.add('hazir');if(COLS.every(k=>loaded[k])){dbHazirRes();gncIlk();if(yerel)kurIlk();if(!yerel){clearTimeout(tm);st.textContent=''}setTimeout(hatirlatIlk,500);setTimeout(bhIadeDuzelt,1500);setTimeout(bhBirimDuzelt,2500);firmaKontrol()}
       clearTimeout(render.t);render.t=setTimeout(soft,30);
     },err=>{console.error(err);st.textContent='Okuma hatası: '+(err.message||err)});
   }
