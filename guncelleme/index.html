@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="ih-surum" content="49">
+<meta name="ih-surum" content="50">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>İşte Hesap</title>
 <meta name="claude:search" content="İşte Hesap: küçük işletme için bulut ön muhasebe programı. Sol menüde ana sayfa, müşteriler, tedarikçiler, ürünler, satışlar, alışlar, nakit yönetimi (hesaplar, çalışanlar, masraflar, çek ve senet portföyü), ayarlar ve raporlar bulunur. Koyu lacivert yan menü, mavi başlıklı paneller ve renkli özet kutuları olan cari hesap ve stok takip programı.">
@@ -1405,7 +1405,7 @@ function takimParca(k){const ad=String((k.urun?urun(k.urun)?.ad:'')||k.ad||''),m
   const model=ad.trim().split(/\s+/)[0],tm=trl(model);const sayi=(m[1]+m[2]).split('+').map(x=>+x.trim());
   return sayi.map(n=>{const re=n===1?/berjer/:new RegExp(n+"\\s*'?\\s*l[üuıi]");const u=S.urunler.find(z=>trl(z.ad).startsWith(tm)&&!/\+/.test(z.ad)&&re.test(trl(z.ad)));
     if(u)return {k:{...k,urun:u.id,ad:u.ad,yon:''},b:czBilgi({urun:u.id})};const tip=n===1?'tekli':'koltuk';return {k:{...k,urun:null,ad:model+' '+(n===1?'berjer':n+"'lü")},b:{tip,w:n===1?85:n*65+40,d:n===1?85:95,sem:'',tahmin:true}}})}
-function spParcalar(s){const l=s.kalemler||[],hep=[];l.forEach((k,i)=>{const n=Math.max(1,Math.round(+k.miktar||1)),tk=takimParca(k);for(let j=0;j<n;j++){if(tk)tk.forEach((p,t)=>hep.push({key:k.id+'#'+j+'.'+t,k:p.k,i,b:p.b}));else hep.push({key:k.id+'#'+j,k,i,b:czBilgi(k)})}});
+function spParcalar(s){const l=s.kalemler||[],hep=[],tkm=Math.max(1,+s.takim||1);l.forEach((k,i)=>{const n=Math.max(1,Math.round((+k.miktar||1)/tkm)),tk=takimParca(k);for(let j=0;j<n;j++){if(tk)tk.forEach((p,t)=>hep.push({key:k.id+'#'+j+'.'+t,k:p.k,i,b:p.b}));else hep.push({key:k.id+'#'+j,k,i,b:czBilgi(k)})}});
   const by=Object.fromEntries(hep.map(p=>[p.key,p]));const out=[];
   if(Array.isArray(s.dizi))for(const d of s.dizi){const p=by[d.key];if(p&&!p.used){p.used=1;if(d.yon!==undefined)p.yon=d.yon;out.push(p)}}
   const kalan=hep.filter(p=>!p.used);if(!out.length){const bas=[],orta=[],son=[];for(const p of kalan){const j=+p.key.split('#')[1],n=Math.max(1,Math.round(+p.k.miktar||1));if(p.b.tip==='kollu'&&!p.k.yon&&n>=2&&j===n-1)son.push(p);else if(p.b.tip==='kollu'&&!p.k.yon&&n>=2&&j===0)bas.push(p);else orta.push(p)}return [...bas,...orta,...son]}
@@ -1488,7 +1488,7 @@ function spOzet(s){const ps=spSira(s).all;const grp=[];
   for(const p of ps){const w=String(p.k.ad||'').trim().split(/\s+/);const model=w.length>1?w[0]:'';let ad=(w.length>1?w.slice(1).join(' '):p.k.ad||'').replace(/\s*\b(mod[üu]l[üu]?|modul|koltuk)\b/gi,' ').replace(/\s+/g,' ').trim()||String(p.k.ad||'');
     const y=p.oto||'';
     const t=(y?YON[y].toLocaleLowerCase('tr')+' ':'')+ad.toLocaleLowerCase('tr');const g=grp[grp.length-1];if(g&&g.m===model)g.l.push(t);else grp.push({m:model,l:[t]})}
-  return grp.map(g=>(g.m?g.m+' ':'')+g.l.join(' + ')).join(' · ')}
+  const tk=+s.takim>1?s.takim+' takım: ':'';return tk+grp.map(g=>(g.m?g.m+' ':'')+g.l.join(' + ')).join(' · ')}
 const spDurumSec=s=>{const mn=spMin(s),kr=spMax(s)>mn;return `<select class="spd as${mn}" data-spd="${esc(s.id)}" aria-label="Durum">${ASL.map((x,j)=>`<option value="${j}"${j===mn?' selected':''}>${ASLAD[x]}${j===mn&&kr?' (karışık)':''}</option>`).join('')}</select>`};
 
 V.siparisler=()=>{const st=L.sip;if(!['acik','sevk','iptal'].includes(st.t))st.t='acik';const q=trl(st.q||'').trim();
@@ -1502,7 +1502,7 @@ V.siparisler=()=>{const st=L.sip;if(!['acik','sevk','iptal'].includes(st.t))st.t
   <div class="wrap"><div class="srch"><label for="q-sip">Ara:</label><input id="q-sip" data-l="sip.q" value="${esc(st.q||'')}" placeholder="sipariş no, bayi, müşteri, ürün, kumaş…"></div>
   ${list.length?`<table class="t stack spl"><thead><tr><th>Sip. no</th><th>Tarih</th><th>Bayi</th><th>Ürünler</th>${TEL?'':'<th></th>'}<th>${ac?'Termin':st.t==='sevk'?'Sevk':'Termin'}</th><th class="n">Tutar</th><th>Durum</th>${ac?'<th></th>':''}</tr></thead><tbody>${list.map(s=>{const [d,c]=spDurum(s),l=s.kalemler||[];
     return `<tr class="ck" data-href="siparis-${esc(s.id)}"><td><b>${esc(s.no)}</b></td><td class="mute">${fd(s.tarih)}</td><td><b class="nm">${esc(spBayi(s))}</b>${s.musteri?`<small class="sub">${esc(s.musteri)}</small>`:''}</td>
-    <td class="spoz">${l.length?esc(spOzet(s)):'<span class="mute">—</span>'}</td>${TEL?'':`<td>${l.length?`<button class="btn sm" data-a="spIsEmri" data-id="${esc(s.id)}" title="Üretim emrini yazdır"><i class="fa fa-print"></i> İş emri</button>`:''}</td>`}
+    <td class="spoz">${l.length?esc(spOzet(s)):'<span class="mute">—</span>'}</td>${TEL?'':`<td>${l.length?`<button class="btn sm" data-a="spIsEmri" data-id="${esc(s.id)}" title="Üretim emrini yazdır"><i class="fa fa-print"></i> İş emri</button> <button class="btn sm" data-a="spKopya" data-id="${esc(s.id)}" title="Siparişi kopyala" aria-label="Siparişi kopyala"><i class="fa fa-files-o"></i></button>`:''}</td>`}
     <td class="${spGec(s)?'neg':'mute'}">${st.t==='sevk'?fd(s.sevkTarih):s.termin?fd(s.termin):'—'}</td><td class="n"><b class="amt">${m(spTop(s).genel,s.doviz||'TL')}</b></td>
     <td>${ac&&l.length?spDurumSec(s):`<span class="lbl ${c}">${d}</span>`}</td>${ac?`<td class="n">${spHazir(s)?`<button class="btn g sm" data-a="spSevk" data-id="${esc(s.id)}"><i class="fa fa-truck"></i> Sevk et</button>`:''}</td>`:''}</tr>`}).join('')}</tbody></table>`
   :`<div class="empty">${S.siparisler.length?'Bu listede sipariş yok.':'Henüz sipariş yok. <b>Yeni sipariş</b> ile ilk siparişi girin.'}</div>`}</div>`};
@@ -1512,8 +1512,9 @@ function asPill(s,k,j){const cur=kAs(k),ac=spAcik(s),x=ASL[j],tr=k.as?.[x];
 
 V.siparis=id=>{const s=sip(id);if(!s)return yok();const ac=spAcik(s),l=s.kalemler||[],t=spTop(s),dv=s.doviz||'TL',[d,c]=spDurum(s);const b=s.belge?S.belgeler.find(x=>x.id===s.belge):null;
   return `<div class="btns"><a class="btn o" href="#siparisler"><i class="fa fa-reply"></i> Siparişler</a>${!TEL?`<button class="btn i" data-a="spIsEmri" data-id="${esc(id)}"${l.length?'':' disabled'}><i class="fa fa-print"></i> İş emri yazdır</button>`:''}
+   ${ac&&l.length?`<button class="btn" data-a="spTakim" data-id="${esc(id)}" title="Siparişteki bütün ürünlerin adedini takım sayısına göre ayarlar"><i class="fa fa-cube"></i> Takım adedi: ${esc(+s.takim||1)}</button>`:''}
    ${ac?`<button class="btn g" data-a="spSevk" data-id="${esc(id)}"${spHazir(s)?'':' disabled title="Bütün ürünler ambalajlanınca açılır"'}><i class="fa fa-truck"></i> Sevk et</button>`:''}
-   <div class="dd"><button class="btn d" data-dd>Diğer <i class="fa fa-caret-down"></i></button><div class="ddm">${s.durum==='sevk'?`<a data-a="spGeriAl" data-id="${esc(id)}"><i class="fa fa-undo"></i>Sevki geri al</a>`:`<a data-a="spIptal" data-id="${esc(id)}"><i class="fa fa-ban"></i>${s.durum==='iptal'?'İptali geri al':'Siparişi iptal et'}</a><a data-a="spSil" data-id="${esc(id)}"><i class="fa fa-trash"></i>Siparişi sil</a>`}</div></div>
+   <div class="dd"><button class="btn d" data-dd>Diğer <i class="fa fa-caret-down"></i></button><div class="ddm"><a data-a="spKopya" data-id="${esc(id)}"><i class="fa fa-files-o"></i>Siparişi kopyala</a>${s.durum==='sevk'?`<a data-a="spGeriAl" data-id="${esc(id)}"><i class="fa fa-undo"></i>Sevki geri al</a>`:`<a data-a="spIptal" data-id="${esc(id)}"><i class="fa fa-ban"></i>${s.durum==='iptal'?'İptali geri al':'Siparişi iptal et'}</a><a data-a="spSil" data-id="${esc(id)}"><i class="fa fa-trash"></i>Siparişi sil</a>`}</div></div>
    <span class="lbl ${spAcik(s)&&l.length?'asl as'+spMin(s):c}" style="margin-left:4px">${d}</span></div>
   ${s.durum==='sevk'?`<div class="msy" style="padding:12px 16px;margin-bottom:14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap"><span><b>${fd(s.sevkTarih)}</b> tarihinde sevk edildi${b?` · satış faturası ${esc(b.belgeNo||'')} işlendi`:' · satış faturası bulunamadı (silinmiş olabilir)'}.</span>${b?`<button class="btn sm" data-a="belgeAc" data-id="${esc(b.id)}"><i class="fa fa-file-text-o"></i> Faturayı aç</button>`:''}</div>`:''}
   <div class="spg">
@@ -1575,7 +1576,7 @@ function dzSerit(s){const l=spParcalar(s);const id=s.id;const si=l.findIndex(p=>
     ${Array.isArray(s.dizi)?`<button class="btn sm" data-a="spDzSifir" data-id="${esc(id)}" style="margin-top:8px"><i class="fa fa-undo"></i> Otomatik dizilime dön</button>`:''}</div>`}
 function isEmriHTML(s){const ay=A(),l=s.kalemler||[];
   return `<div class="ie ie-y"><div class="ie-h"><div>${ay.logo?.src?`<img src="${ay.logo.src}" alt="" style="max-height:30px;max-width:130px;display:block">`:`<b class="pr-f" style="font-size:13pt">${esc(ay.firma)}</b>`}</div><div class="pr-r"><b style="font-size:12pt">ÜRETİM EMRİ</b><span>Sipariş no: <b style="color:#1a1f24;font-size:13pt">${esc(s.no)}</b></span></div></div>
-  <table class="ie-b"><tr><th>Bayi</th><td>${esc(spBayi(s))}</td><th>Müşteri</th><td>${esc(s.musteri||'—')}</td><th>Alan</th><td>${esc(s.alan||'—')}</td></tr><tr><th>Sipariş</th><td>${fd(s.tarih)}</td><th>Termin</th><td><b>${s.termin?fd(s.termin):'—'}</b></td><th></th><td></td></tr></table>
+  <table class="ie-b"><tr><th>Bayi</th><td>${esc(spBayi(s))}</td><th>Müşteri</th><td>${esc(s.musteri||'—')}</td><th>Alan</th><td>${esc(s.alan||'—')}</td></tr><tr><th>Sipariş</th><td>${fd(s.tarih)}</td><th>Termin</th><td><b>${s.termin?fd(s.termin):'—'}</b></td><th>${+s.takim>1?'Takım':''}</th><td>${+s.takim>1?`<b style="font-size:12pt">${esc(s.takim)} TAKIM</b>`:''}</td></tr></table>
   <div class="ie-g"><div class="ie-sol"><div class="ie-t">DİZİLİM (üstten görünüş, ölçüler cm)</div>${dizilim(s,1)}</div>
   <div class="ie-sag"><table class="ie-l"><thead><tr><th>#</th><th>Ürün</th><th>Yön</th><th>Adet</th><th>Kumaş</th></tr></thead><tbody>${(()=>{const goru=new Set();return spSira(s).all.map(p=>{const k=p.k,ilk=!goru.has(p.key.split('#')[0]);goru.add(p.key.split('#')[0]);const ek=ilk?kEk(k):[];
     return `<tr><td><b>${p.nn+1}</b></td><td><div style="display:flex;gap:5px;align-items:center">${urId(k.urun)?.resim?`<img src="${urId(k.urun).resim}" alt="" style="width:34px;height:25px;object-fit:contain;border:.5px solid #ccc">`:''}<div><b>${esc(k.ad)}</b>${ek.map(([a,b])=>`<div class="ie-e"><b>${a}:</b> ${esc(b)}${+k.miktar>1&&a==='Kırlent'?' (bu satırdaki '+nq.format(+k.miktar)+' modül için)':''}</div>`).join('')}${ilk&&k.aciklama?`<div class="ie-e"><b>Not:</b> ${esc(k.aciklama)}</div>`:''}</div></div></td><td><b>${p.oto?YON[p.oto].toLocaleUpperCase('tr'):'—'}</b></td><td>1</td><td>${esc(k.kumas||'')}</td></tr>`}).join('')})()}</tbody></table>
@@ -1604,6 +1605,13 @@ async function spAksiyon(a,D,id,b){
       const c=cari(cid);const dv=g('sp-dv')||c?.doviz||'TL';const s={...(old||{kalemler:[],durum:'acik'}),id:id||uid(),no,tarih:g('sp-tar'),alan:g('sp-al').trim(),termin:g('sp-ter'),cari:cid,musteri:g('sp-mu').trim(),aciklama:g('sp-ac').trim(),doviz:dv,zaman:old?.zaman||Date.now()};
       if(old&&(old.doviz||'TL')!==dv)s.kalemler=(s.kalemler||[]).map(k=>({...k,fiyat:dvCevir(k.fiyat,old.doviz||'TL',dv)}));
       if(await safe(()=>put('siparisler',s),old?'Kaydedildi':'Sipariş '+no+' oluşturuldu')){closeDlg();if(!old)location.hash='#siparis-'+s.id}return true}
+    case 'spTakim':{const s=sip(id);if(!s)return true;const n=+s.takim||1;openDlg(mHead('Takım adedi')+`<div class="mb"><div style="margin-bottom:10px">${esc(spOzet({...s,takim:1}))}</div><label class="f req">Kaç takım?<input id="tk-n" inputmode="numeric" value="${n}"></label><span class="hint">Siparişteki bütün ürünlerin adedi bu sayıya göre ayarlanır (ör. 1 takımdan 2 takıma çıkınca her modül 2 adet olur). Tutar, iş emri, etiket ve sevk faturası buna göre hesaplanır.</span><div class="err" id="fErr"></div></div><div class="mf"><button class="btn w" data-a="kapat">Vazgeç</button><button class="btn g" data-a="spTakimOk" data-id="${esc(id)}"><i class="fa fa-check"></i> Kaydet</button></div>`);setTimeout(()=>$('#tk-n')?.select(),40);return true}
+    case 'spTakimOk':{const s=sip(id);const m=Math.round(num($('#tk-n').value));if(!(m>=1&&m<=99)){$('#fErr').textContent='1 ile 99 arasında bir sayı yazın.';return true}const n=+s.takim||1;if(m===n){closeDlg();return true}
+      const kl=(s.kalemler||[]).map(k=>({...k,miktar:Math.round((+k.miktar||1)/n*m*1000)/1000}));if(await safe(()=>put('siparisler',{...s,takim:m,kalemler:kl}),m+' takım olarak kaydedildi'))closeDlg();return true}
+    case 'spKopya':{const s=sip(id);if(!s)return true;const no=spNoSonraki();
+      const y={...JSON.parse(JSON.stringify(s)),id:uid(),no,tarih:today(),termin:'',durum:'acik',zaman:Date.now()};delete y.sevkTarih;delete y.belge;delete y._z;delete y._m;
+      y.kalemler=(y.kalemler||[]).map(k=>({...k,id:uid(),asama:0,as:{}}));
+      if(await safe(()=>put('siparisler',y),'Sipariş kopyalandı: No '+no))location.hash='#siparis-'+y.id;return true}
     case 'spKalemYeni':spKalemModal(id,{ad:'',miktar:1,fiyat:'',kdv:0,indirim:+cari(sip(id)?.cari)?.iskonto||0});return true;
     case 'spKalemDuz':{const s=sip(id),k=s?.kalemler.find(x=>x.id===D.k);if(k)spKalemModal(id,{...k});return true}
     case 'skYon':document.querySelectorAll('#sk-yon button').forEach(x=>x.classList.toggle('on',x===b));return true;
@@ -1771,7 +1779,7 @@ V.etiketler=()=>{const st=etkSt(),acik=S.siparisler.filter(x=>x.durum!=='iptal')
 function etkSiptenDoldur(id){const s=sip(id),st=etkSt();if(!s)return toast('Sipariş seçin','err');const c=s.cari?cari(s.cari):null,sr=spSira(s).all;
   const ilk=(s.kalemler||[])[0]?.ad||'';st.sip=id;st.urun=(String(ilk).trim().split(/\s+/)[0]||'')+' koltuk takımı';st.firma=c?.ad||'';st.adres=String(c?.adres||'').replace(/\s*\n\s*/g,' ');
   if(c?.sinif&&/ihracat|export/i.test(c.sinif))st.dil='en';
-  st.paket=sr.map(p=>({modul:kKisa(p.k),parca:(p.oto?YON[p.oto]+' ':'')+(p.b?.tip==='kollu'?'kollu modül':kKisa(p.k)),not1:p.k.kumas||'',not2:s.musteri||''}));
+  const mx=Math.max(1,+s.takim||1);st.paket=[];for(let t=1;t<=mx;t++)for(const p of sr)st.paket.push({modul:kKisa(p.k),parca:(p.oto?YON[p.oto]+' ':'')+(p.b?.tip==='kollu'?'kollu modül':kKisa(p.k)),not1:p.k.kumas||'',not2:s.musteri||''});
   if(!st.paket.length)st.paket=[{modul:'',parca:'',not1:'',not2:''}];etkKaydet();render();toast(st.paket.length+' paket dolduruldu; kontrol edip düzeltebilirsiniz')}
 function etkYazdir(){const st=etkSt(),l=etkListe(st);if(!l.length)return;let p=$('#prt');if(!p){p=document.createElement('div');p.id='prt';document.body.appendChild(p)}
   const g=etkOlcu(st);let pos;if(g.rot)pos=st.ters?`left:3mm;top:${g.h-2}mm;transform:rotate(-90deg)`:`left:${g.w-3}mm;top:2mm;transform:rotate(90deg)`;else pos=st.ters?`left:${g.w-2}mm;top:${g.h-3}mm;transform:rotate(180deg)`:'left:2mm;top:3mm';
