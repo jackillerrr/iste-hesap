@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="ih-surum" content="44">
+<meta name="ih-surum" content="45">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>İşte Hesap</title>
 <meta name="claude:search" content="İşte Hesap: küçük işletme için bulut ön muhasebe programı. Sol menüde ana sayfa, müşteriler, tedarikçiler, ürünler, satışlar, alışlar, nakit yönetimi (hesaplar, çalışanlar, masraflar, çek ve senet portföyü), ayarlar ve raporlar bulunur. Koyu lacivert yan menü, mavi başlıklı paneller ve renkli özet kutuları olan cari hesap ve stok takip programı.">
@@ -171,6 +171,7 @@ pre,.scroll{overflow-x:auto}
 /* kartlar */
 .panel,.wrap{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);box-shadow:var(--sh)}
 .panel{margin-bottom:16px;overflow:hidden}
+.panel:has(.sug:not([hidden])){overflow:visible;position:relative;z-index:5}.sug{min-width:min(100%,420px);max-height:min(440px,60vh)!important}
 .wrap{padding:16px}
 .ph{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 16px;border-bottom:1px solid var(--border);font-size:var(--fs-base);font-weight:600;color:var(--ink)}
 .ph>span{font-size:var(--fs-sm);font-weight:500;color:var(--mute);font-variant-numeric:tabular-nums}
