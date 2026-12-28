@@ -1,12 +1,11 @@
 {
-  "surum": 50,
-  "surumAdi": "1.50",
+  "surum": 51,
+  "surumAdi": "1.51",
   "tarih": "2026-12-28",
   "dosya": "index.html",
-  "sha256": "b0fd949f49b68a78c0a44a512b7ee3ced2095cbb9fc8fd12ef2de2994cf1206c",
+  "sha256": "3e1fefcc4a54d103a032dde6ff2247ad226be7a37f55cdadc385fdaa428a9b51",
   "enAzUygulama": "1.3.0",
   "notlar": [
-    "Siparişte 'Takım adedi': bütün modüllerin adedi takım sayısına göre ayarlanır; dizilim, özet, iş emri ve etiket buna göre",
-    "Siparişi kopyala: listedeki satırdan veya Diğer menüsünden; yeni numara, bugünkü tarih, aşamalar sıfırdan"
+    "Siparişte toplam tutar değiştirilebiliyor: listede tutara tıklayın veya sipariş sayfasında 'Toplam tutarı değiştir'; modül fiyatları orantılı güncellenir"
   ]
 }

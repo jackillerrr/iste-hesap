@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="ih-surum" content="50">
+<meta name="ih-surum" content="51">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>İşte Hesap</title>
 <meta name="claude:search" content="İşte Hesap: küçük işletme için bulut ön muhasebe programı. Sol menüde ana sayfa, müşteriler, tedarikçiler, ürünler, satışlar, alışlar, nakit yönetimi (hesaplar, çalışanlar, masraflar, çek ve senet portföyü), ayarlar ve raporlar bulunur. Koyu lacivert yan menü, mavi başlıklı paneller ve renkli özet kutuları olan cari hesap ve stok takip programı.">
@@ -281,6 +281,7 @@ table.t{width:100%;border-collapse:separate;border-spacing:0}
 .ini.sq{border-radius:8px;background:var(--surface-2);color:var(--ink-2);border-color:var(--border)}
 .ini.sq .ic{width:15px;height:15px}
 .spg{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));align-items:start}.spg .panel{margin-bottom:0}.spg+.panel{margin-top:16px}
+.sptut{background:none;border:0;padding:4px 6px;margin:-4px -6px;border-radius:6px;color:inherit;font:inherit;cursor:pointer;display:inline-flex;gap:6px;align-items:center}.sptut:hover{background:var(--hover)}.sptut .ic{width:13px;height:13px;opacity:.45}.sptut:hover .ic{opacity:1}
 .spk~.tot,.sptot{display:grid;grid-template-columns:auto auto;gap:4px 18px;justify-content:end;margin-top:12px;font-size:var(--fs-sm)}.sptot b{text-align:end}.sptot .g{font-size:16px}
 .atk-h{display:inline-flex;align-items:center;gap:6px;font-size:var(--fs-sm);font-weight:500;cursor:pointer}.atk-h input,.atc{width:16px!important;height:16px!important;min-height:0!important;padding:0!important;margin:0;accent-color:var(--accent)}
 .spi{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0;font-size:var(--fs-sm)}.spi dt{color:var(--mute)}.spi dd{margin:0;font-weight:500}
@@ -1503,7 +1504,7 @@ V.siparisler=()=>{const st=L.sip;if(!['acik','sevk','iptal'].includes(st.t))st.t
   ${list.length?`<table class="t stack spl"><thead><tr><th>Sip. no</th><th>Tarih</th><th>Bayi</th><th>Ürünler</th>${TEL?'':'<th></th>'}<th>${ac?'Termin':st.t==='sevk'?'Sevk':'Termin'}</th><th class="n">Tutar</th><th>Durum</th>${ac?'<th></th>':''}</tr></thead><tbody>${list.map(s=>{const [d,c]=spDurum(s),l=s.kalemler||[];
     return `<tr class="ck" data-href="siparis-${esc(s.id)}"><td><b>${esc(s.no)}</b></td><td class="mute">${fd(s.tarih)}</td><td><b class="nm">${esc(spBayi(s))}</b>${s.musteri?`<small class="sub">${esc(s.musteri)}</small>`:''}</td>
     <td class="spoz">${l.length?esc(spOzet(s)):'<span class="mute">—</span>'}</td>${TEL?'':`<td>${l.length?`<button class="btn sm" data-a="spIsEmri" data-id="${esc(s.id)}" title="Üretim emrini yazdır"><i class="fa fa-print"></i> İş emri</button> <button class="btn sm" data-a="spKopya" data-id="${esc(s.id)}" title="Siparişi kopyala" aria-label="Siparişi kopyala"><i class="fa fa-files-o"></i></button>`:''}</td>`}
-    <td class="${spGec(s)?'neg':'mute'}">${st.t==='sevk'?fd(s.sevkTarih):s.termin?fd(s.termin):'—'}</td><td class="n"><b class="amt">${m(spTop(s).genel,s.doviz||'TL')}</b></td>
+    <td class="${spGec(s)?'neg':'mute'}">${st.t==='sevk'?fd(s.sevkTarih):s.termin?fd(s.termin):'—'}</td><td class="n">${spAcik(s)&&l.length?`<button class="sptut" data-a="spTutar" data-id="${esc(s.id)}" title="Toplam tutarı değiştir"><b class="amt">${m(spTop(s).genel,s.doviz||'TL')}</b><i class="fa fa-pencil"></i></button>`:`<b class="amt">${m(spTop(s).genel,s.doviz||'TL')}</b>`}</td>
     <td>${ac&&l.length?spDurumSec(s):`<span class="lbl ${c}">${d}</span>`}</td>${ac?`<td class="n">${spHazir(s)?`<button class="btn g sm" data-a="spSevk" data-id="${esc(s.id)}"><i class="fa fa-truck"></i> Sevk et</button>`:''}</td>`:''}</tr>`}).join('')}</tbody></table>`
   :`<div class="empty">${S.siparisler.length?'Bu listede sipariş yok.':'Henüz sipariş yok. <b>Yeni sipariş</b> ile ilk siparişi girin.'}</div>`}</div>`};
 
@@ -1531,7 +1532,7 @@ V.siparis=id=>{const s=sip(id);if(!s)return yok();const ac=spAcik(s),l=s.kalemle
      <td class="n"><b>${nf.format(h.t)}</b><small class="sub">${nf.format(+k.fiyat||0)}${+k.indirim?` −%${nq.format(+k.indirim)}`:''}</small></td>
      <td><div class="asg">${ASL.map((x,j)=>asPill(s,k,j)).join('')}</div></td>
      <td class="n" style="white-space:nowrap">${ac?`<button class="btn r sm" data-a="spTasi" data-id="${esc(id)}" data-k="${esc(k.id)}" data-v="-1" aria-label="Yukarı"${i?'':' disabled'} style="box-shadow:none">↑</button><button class="btn r sm" data-a="spTasi" data-id="${esc(id)}" data-k="${esc(k.id)}" data-v="1" aria-label="Aşağı"${i<l.length-1?'':' disabled'} style="box-shadow:none">↓</button><button class="btn r sm" data-a="spKalemSil" data-id="${esc(id)}" data-k="${esc(k.id)}" aria-label="Satırı sil" style="box-shadow:none"><i class="fa fa-times"></i></button>`:''}</td></tr>`}).join('')}</tbody></table>
-   <div class="sptot"><span>Ara toplam</span><b>${m(t.ara,dv)}</b>${t.ind?`<span>İskonto</span><b>-${m(t.ind,dv)}</b>`:''}<span>KDV</span><b>${m(t.kdv,dv)}</b><span class="g">Genel toplam</span><b class="g">${m(t.genel,dv)}</b></div>
+   <div class="sptot"><span>Ara toplam</span><b>${m(t.ara,dv)}</b>${t.ind?`<span>İskonto</span><b>-${m(t.ind,dv)}</b>`:''}<span>KDV</span><b>${m(t.kdv,dv)}</b><span class="g">Genel toplam</span><b class="g">${m(t.genel,dv)}</b></div>${ac&&l.length?`<div style="text-align:end;margin-top:8px"><button class="btn sm" data-a="spTutar" data-id="${esc(id)}"><i class="fa fa-pencil"></i> Toplam tutarı değiştir</button></div>`:''}
    ${ac?'<p class="mute" style="font-size:var(--fs-xs);margin:10px 0 0">Ürünün bulunduğu aşamaya tıklayın; geçiş tarihi kaydedilir. Bütün modüller “Ambalajlı” olunca sipariş sevke hazır olur.</p>':''}`
    :`<div class="empty" style="padding:18px 0">Henüz ürün yok. Yukarıdaki kutudan ürün arayıp ekleyin.</div>`}</div></div>`};
 
@@ -1612,6 +1613,18 @@ async function spAksiyon(a,D,id,b){
       const y={...JSON.parse(JSON.stringify(s)),id:uid(),no,tarih:today(),termin:'',durum:'acik',zaman:Date.now()};delete y.sevkTarih;delete y.belge;delete y._z;delete y._m;
       y.kalemler=(y.kalemler||[]).map(k=>({...k,id:uid(),asama:0,as:{}}));
       if(await safe(()=>put('siparisler',y),'Sipariş kopyalandı: No '+no))location.hash='#siparis-'+y.id;return true}
+    case 'spTutar':{const s=sip(id);if(!s)return true;const t=spTop(s),dv=s.doviz||'TL';openDlg(mHead('Toplam tutar · Sipariş '+esc(s.no))+`<div class="mb"><div class="mute" style="margin-bottom:8px">${esc(spOzet(s))}</div>
+      <div class="sptot" style="justify-content:start;margin:0 0 12px"><span>Şu anki toplam</span><b>${m(t.genel,dv)}</b></div>
+      <label class="f req">Yeni toplam (${dv})<input id="tt-y" inputmode="decimal" value="${esc(nf.format(t.genel))}" style="font-size:var(--fs-lg);font-weight:700;text-align:right"></label>
+      <span class="hint">Bütün modüllerin fiyatı aynı oranla değişir; iskonto ve KDV korunur. Genel toplam yazdığınız tutar olur.</span><div id="tt-o" class="mute" style="margin-top:8px;font-size:var(--fs-sm)"></div><div class="err" id="fErr"></div></div>
+      <div class="mf"><button class="btn w" data-a="kapat">Vazgeç</button><button class="btn g" data-a="spTutarOk" data-id="${esc(id)}"><i class="fa fa-check"></i> Fiyatları güncelle</button></div>`);setTimeout(()=>$('#tt-y')?.select(),40);return true}
+    case 'spTutarOk':{const s=sip(id);const T=r2(num($('#tt-y').value));if(!(T>0)){$('#fErr').textContent='Tutar yazın.';return true}
+      const kl=(s.kalemler||[]).map(k=>({...k}));const G=spTop({kalemler:kl}).genel;
+      const kat=k=>(+k.miktar||0)*(1-(+k.indirim||0)/100)*(1+(+k.kdv||0)/100);
+      if(G>0){const f=T/G;kl.forEach(k=>k.fiyat=Math.round((+k.fiyat||0)*f*1e6)/1e6)}
+      else{const top=kl.reduce((a,k)=>a+kat(k),0);if(!(top>0)){$('#fErr').textContent='Modüllerin adedini kontrol edin.';return true}kl.forEach(k=>k.fiyat=Math.round(T/top*1e6)/1e6)}
+      for(let d=0;d<3;d++){const fark=r2(T-spTop({kalemler:kl}).genel);if(!fark)break;const k=[...kl].reverse().find(x=>kat(x)>0);if(!k)break;k.fiyat=Math.round(((+k.fiyat||0)+fark/kat(k))*1e6)/1e6}
+      if(await safe(()=>put('siparisler',{...s,kalemler:kl}),'Toplam '+m(T,s.doviz||'TL')+' olarak güncellendi'))closeDlg();return true}
     case 'spKalemYeni':spKalemModal(id,{ad:'',miktar:1,fiyat:'',kdv:0,indirim:+cari(sip(id)?.cari)?.iskonto||0});return true;
     case 'spKalemDuz':{const s=sip(id),k=s?.kalemler.find(x=>x.id===D.k);if(k)spKalemModal(id,{...k});return true}
     case 'skYon':document.querySelectorAll('#sk-yon button').forEach(x=>x.classList.toggle('on',x===b));return true;
