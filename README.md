@@ -16,6 +16,11 @@ Ladivu için ön muhasebe programı (cari hesaplar, satış/alış, kasa-banka, 
 Müşteri, satış, kasa vb. kayıtlar **bu depoda değil**, kullanıcının bilgisayarında durur:
 
 - Mac: `~/Library/Application Support/Iste Hesap/Veriler` (günlük yedekler: `.../Yedekler`, son 30 gün)
+- Windows: `%APPDATA%\Iste Hesap\Veriler` (yedekler: `...\Yedekler`)
+
+## Windows kurulumu
+
+`guncelleme/index.html` veya `uygulama/` her değiştiğinde GitHub Actions Windows'ta `IsteHesap-Kurulum-<sürüm>.exe` ve taşınabilir zip üretip **Releases** sayfasına `windows-<no>` etiketiyle koyar.
 
 ## Yeni sürüm yayınlama
 

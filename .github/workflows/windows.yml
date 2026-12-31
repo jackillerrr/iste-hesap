@@ -1,0 +1,74 @@
+name: Windows
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'guncelleme/index.html'
+      - 'uygulama/**'
+      - '.github/workflows/windows.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: windows-exe
+  cancel-in-progress: false
+
+jobs:
+  exe:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Sürüm
+        id: s
+        shell: pwsh
+        run: |
+          $j = Get-Content guncelleme/surum.json -Raw | ConvertFrom-Json
+          "ad=$($j.surumAdi)" >> $env:GITHUB_OUTPUT
+          "no=$($j.surum)" >> $env:GITHUB_OUTPUT
+
+      - name: Paketle
+        shell: pwsh
+        working-directory: uygulama
+        run: |
+          New-Item -ItemType Directory -Force app | Out-Null
+          Copy-Item ../guncelleme/index.html app/index.html -Force
+          npm install --no-audit --no-fund
+          node pack.js win32 x64
+
+      - name: Kurulum dosyası (Inno Setup)
+        shell: pwsh
+        working-directory: uygulama/win
+        env:
+          IH_SURUM: ${{ steps.s.outputs.ad }}
+        run: |
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) { choco install innosetup -y --no-progress; }
+          & $iscc kurulum.iss
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Taşınabilir zip
+        shell: pwsh
+        working-directory: uygulama/dist
+        run: Compress-Archive -Path "Iste Hesap-win32-x64\*" -DestinationPath "IsteHesap-Windows-${{ steps.s.outputs.ad }}.zip" -Force
+
+      - name: Yayınla
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: windows-${{ steps.s.outputs.no }}
+          name: İşte Hesap ${{ steps.s.outputs.ad }} (Windows)
+          make_latest: false
+          body: |
+            Windows kurulumu: IsteHesap-Kurulum-${{ steps.s.outputs.ad }}.exe (yönetici izni gerekmez).
+            Kurulumsuz kullanım için zip dosyasını açıp "Iste Hesap.exe" çalıştırın.
+          files: |
+            uygulama/dist/IsteHesap-Kurulum-${{ steps.s.outputs.ad }}.exe
+            uygulama/dist/IsteHesap-Windows-${{ steps.s.outputs.ad }}.zip
