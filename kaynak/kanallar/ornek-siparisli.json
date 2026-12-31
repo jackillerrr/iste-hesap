@@ -1,0 +1,5 @@
+{
+  "ad": "Örnek alıcı (sipariş + etiket)",
+  "eklentiler": ["siparis", "etiket"],
+  "cikti": "../../dagitim/ornek-siparisli/index.html"
+}
