@@ -20,7 +20,7 @@ android {
     namespace = "com.ladivu.istehesap"
     compileSdk = rootProject.ext.compileSdkVersion
     defaultConfig {
-        applicationId "com.ladivu.istehesap"
+        applicationId(System.getenv("IH_APP_ID") ?: "com.ladivu.istehesap")
         minSdkVersion rootProject.ext.minSdkVersion
         versionCode((System.getenv("IH_VERSION_CODE") ?: "1").toInteger())
         versionName ihSurumAdi()

@@ -3,19 +3,30 @@
 #if Surum == ""
   #define Surum "1.0"
 #endif
+; alıcı kurulumu ayrı kimlik ve klasörle kurulur (Ladivu kurulumuyla çakışmaz)
+#define Alici GetEnv("IH_ALICI")
+#if Alici == "1"
+  #define KimlikNo "{{4B2D8E71-6C0F-4A9B-8E53-2F1C7A9D3B64}"
+  #define Dizin "Iste Hesap Alici"
+  #define Cikti "IsteHesap-Alici-Kurulum-"
+#else
+  #define KimlikNo "{{7E1C9B52-3B6A-4C31-9C2E-1A7D5B0E4F11}"
+  #define Dizin "Iste Hesap"
+  #define Cikti "IsteHesap-Kurulum-"
+#endif
 
 [Setup]
-AppId={{7E1C9B52-3B6A-4C31-9C2E-1A7D5B0E4F11}
+AppId={#KimlikNo}
 AppName=İşte Hesap
 AppVersion={#Surum}
 AppVerName=İşte Hesap {#Surum}
 AppPublisher=Ladivu
-DefaultDirName={localappdata}\Programs\Iste Hesap
+DefaultDirName={localappdata}\Programs\{#Dizin}
 DefaultGroupName=İşte Hesap
 DisableProgramGroupPage=yes
 PrivilegesRequired=lowest
 OutputDir=..\dist
-OutputBaseFilename=IsteHesap-Kurulum-{#Surum}
+OutputBaseFilename={#Cikti}{#Surum}
 SetupIconFile=..\build\icon.ico
 UninstallDisplayIcon={app}\Iste Hesap.exe
 Compression=lzma2

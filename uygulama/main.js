@@ -7,8 +7,11 @@ const path = require('path');
 const fs = require('fs');
 const fsp = fs.promises;
 
+/* alıcı kurulumunda main.js yanında kanal.json bulunur: ayrı veri klasörü, internetten güncelleme yok */
+const KANAL = (() => { const f = path.join(__dirname, 'kanal.json'); if (!fs.existsSync(f)) return null; try { return JSON.parse(fs.readFileSync(f, 'utf8').replace(/^\uFEFF/, '')); } catch (e) { return {}; } })();
+const ALICI = !!KANAL;
 app.setName('İşte Hesap');
-app.setPath('userData', path.join(app.getPath('appData'), 'Iste Hesap'));
+app.setPath('userData', path.join(app.getPath('appData'), ALICI ? String(KANAL.veriKlasoru || 'Iste Hesap Alici').replace(/[^\w .-]/g, '') : 'Iste Hesap'));
 const KOK = app.getPath('userData');            // ~/Library/Application Support/Iste Hesap
 const VERI = path.join(KOK, 'Veriler');
 const YEDEK = path.join(KOK, 'Yedekler');
@@ -23,6 +26,7 @@ const surumAd = n => { n = Math.max(0, +n || 0); return (1 + Math.floor(n / 100)
 const surumYazi = t => { const m = /name="ih-surum" content="(\d+)"/.exec(String(t).slice(0, 4096)); return m ? +m[1] : 0; };
 function surum(f) { try { const fd = fs.openSync(f, 'r'), b = Buffer.alloc(4096); fs.readSync(fd, b, 0, 4096, 0); fs.closeSync(fd); const m = /name="ih-surum" content="(\d+)"/.exec(b.toString('utf8')); return m ? +m[1] : 0; } catch (e) { return 0; } }
 function sayfa() {
+  if (ALICI) return PAKET;
   if (fs.existsSync(GUN)) { if (surum(GUN) > surum(PAKET)) return GUN; try { fs.rmSync(GUN); } catch (e) {} }
   return PAKET;
 }
@@ -32,12 +36,14 @@ const SAYFA = 'https://github.com/jackillerrr/iste-hesap';
 const surumKarsilastir = (a, b) => { const x = String(a).split('.').map(Number), y = String(b).split('.').map(Number); for (let i = 0; i < 3; i++) { if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) - (y[i] || 0); } return 0; };
 async function getir(ad) { const r = await net.fetch(GH + ad + '?t=' + Date.now(), { cache: 'no-store' }); if (!r.ok) throw new Error('Sunucu yanıtı ' + r.status); return r; }
 async function denetle() {
+  if (ALICI) throw new Error('Bu kurulumda otomatik güncelleme yok');
   const m = await (await getir('surum.json')).json(); const simdi = surum(sayfa());
   return { var: +m.surum > simdi, simdi, yeni: +m.surum, tarih: m.tarih || '', notlar: Array.isArray(m.notlar) ? m.notlar.map(String).slice(0, 30) : [],
     uygulamaGerekli: !!(m.enAzUygulama && surumKarsilastir(app.getVersion(), m.enAzUygulama) < 0), enAzUygulama: m.enAzUygulama || '', sayfa: SAYFA };
 }
 let indiriliyor = false;
 async function indirKur() {
+  if (ALICI) return { ok: false, hata: 'Bu kurulumda otomatik güncelleme yok' };
   if (indiriliyor) return { ok: false, hata: 'Güncelleme zaten indiriliyor' }; indiriliyor = true;
   try {
     const m = await (await getir('surum.json')).json(), simdi = surum(sayfa());
@@ -62,6 +68,7 @@ async function menudenDenetle() {
 }
 
 async function guncellemeYukle() {
+  if (ALICI) return;
   const r = await dialog.showOpenDialog(win, { title: 'Güncelleme dosyasını seçin', properties: ['openFile'], filters: [{ name: 'İşte Hesap güncellemesi', extensions: ['html'] }] });
   if (r.canceled || !r.filePaths[0]) return;
   const f = r.filePaths[0], yeni = surum(f), simdi = surum(sayfa());
@@ -208,8 +215,8 @@ function menu() {
       { label: 'Şimdi yedek al', click: async () => { const h = await yedekAl(true); dialog.showMessageBox(win, { type: 'info', message: h ? 'Yedek alındı' : 'Yedeklenecek kayıt yok', detail: h || '' }); } },
       { label: 'Yedek klasörünü aç', click: () => shell.openPath(YEDEK) },
       { label: 'Veri klasörünü aç', click: () => shell.openPath(VERI) },
-      { label: 'Güncellemeleri denetle…', click: () => menudenDenetle() },
-      { label: 'Dosyadan güncelleme yükle…', click: () => guncellemeYukle() },
+      ...(ALICI ? [] : [{ label: 'Güncellemeleri denetle…', click: () => menudenDenetle() },
+      { label: 'Dosyadan güncelleme yükle…', click: () => guncellemeYukle() }]),
       { type: 'separator' }, { label: 'Yazdır…', accelerator: 'CmdOrCtrl+P', click: () => win && win.webContents.print() },
       ...(mac ? [] : [{ type: 'separator' }, { role: 'quit', label: 'Çıkış' }])] },
     { label: 'Düzen', submenu: [

@@ -45,3 +45,11 @@ Ladivu kanalının çıktısı `guncelleme/index.html`'dir (Mac, Windows ve Andr
 - Kod biçimi `IH1.<veri>.<imza>`; veri `{i,f,m,b,s,t}` = kimlik, firma, modüller, başlangıç, bitiş, üretim tarihi.
 - Alıcı programı geçerli kod olmadan açılmaz; süre dolunca **sadece okuma** (kayıtlar görünür/yazdırılır,
   yeni kayıt ve güncelleme yok). Lisansta olmayan modüllerin menüsü gizlenir.
+
+### Alıcı kurulumu
+
+- `kanallar/alici.json` standart alıcı kanalıdır (sipariş + etiket modülleri içinde; lisans hangisini açarsa o görünür).
+  Her sürümde Ladivu ile birlikte derlenir: `python3 kaynak/derle.py kaynak/kanallar/alici.json` → `alici/index.html`.
+- `alici/index.html` değişince `.github/workflows/alici.yml` Windows kurulumu, taşınabilir zip ve Android APK üretir
+  (`alici-<no>` yayını). Windows'ta ayrı kimlik/klasör ve `%APPDATA%\Iste Hesap Alici` veri klasörü kullanılır,
+  Android'de uygulama kimliği `com.istehesap.app`; ikisi de Ladivu kurulumuyla çakışmaz ve internetten güncelleme almaz.

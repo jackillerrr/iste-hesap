@@ -1,0 +1,144 @@
+name: Alıcı kurulumu
+
+# Programı satın alan firmalar için kurulum dosyaları (lisans kodu ister, Ladivu kayıtları ve Lisanslar sayfası içermez).
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'alici/index.html'
+      - '.github/workflows/alici.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: alici-kurulum
+  cancel-in-progress: false
+
+jobs:
+  surum:
+    runs-on: ubuntu-latest
+    outputs:
+      no: ${{ steps.s.outputs.no }}
+      ad: ${{ steps.s.outputs.ad }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: s
+        run: |
+          N=$(sed -n 's/.*name="ih-surum" content="\([0-9]*\)".*/\1/p' alici/index.html | head -1)
+          echo "no=$N" >> "$GITHUB_OUTPUT"
+          echo "ad=$((1 + N / 100)).$(printf '%02d' $((N % 100)))" >> "$GITHUB_OUTPUT"
+
+  windows:
+    needs: surum
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Paketle
+        shell: pwsh
+        working-directory: uygulama
+        run: |
+          New-Item -ItemType Directory -Force app | Out-Null
+          Copy-Item ../alici/index.html app/index.html -Force
+          '{"veriKlasoru":"Iste Hesap Alici"}' | Set-Content -Encoding utf8NoBOM kanal.json
+          npm install --no-audit --no-fund
+          node pack.js win32 x64
+      - name: Kurulum dosyası (Inno Setup)
+        shell: pwsh
+        working-directory: uygulama/win
+        env:
+          IH_SURUM: ${{ needs.surum.outputs.ad }}
+          IH_ALICI: '1'
+        run: |
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) { choco install innosetup -y --no-progress; }
+          & $iscc kurulum.iss
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Taşınabilir zip
+        shell: pwsh
+        working-directory: uygulama/dist
+        run: Compress-Archive -Path "Iste Hesap-win32-x64\*" -DestinationPath "IsteHesap-Alici-Windows-${{ needs.surum.outputs.ad }}.zip" -Force
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows
+          path: |
+            uygulama/dist/IsteHesap-Alici-Kurulum-${{ needs.surum.outputs.ad }}.exe
+            uygulama/dist/IsteHesap-Alici-Windows-${{ needs.surum.outputs.ad }}.zip
+
+  android:
+    needs: surum
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: gradle
+          cache-dependency-path: |
+            mobil/android/**/*.gradle*
+            mobil/android/**/gradle-wrapper.properties
+      - name: Android SDK lisansları
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+      - name: Bağımlılıklar ve program dosyası
+        working-directory: mobil
+        env:
+          IH_KAYNAK: alici/index.html
+        run: |
+          npm ci
+          node hazirla.js
+          npx cap sync android
+      - name: İmza anahtarı
+        env:
+          KS_B64: ${{ secrets.IH_KEYSTORE_B64 }}
+        run: |
+          if [ -n "$KS_B64" ]; then
+            echo "$KS_B64" | base64 -d > "$RUNNER_TEMP/iste-hesap.jks"
+            echo "IH_KEYSTORE=$RUNNER_TEMP/iste-hesap.jks" >> "$GITHUB_ENV"
+          fi
+      - name: APK derle
+        working-directory: mobil/android
+        env:
+          IH_KS_PASS: ${{ secrets.IH_KS_PASS }}
+          IH_KEY_ALIAS: iste-hesap
+          IH_VERSION_CODE: ${{ github.run_number }}
+          IH_APP_ID: com.istehesap.app
+        run: |
+          chmod +x gradlew
+          for i in 1 2 3 4; do
+            if ./gradlew --no-daemon assembleRelease; then exit 0; fi
+            sleep $((i * 45))
+          done
+          exit 1
+      - run: cp mobil/android/app/build/outputs/apk/release/app-release.apk "IsteHesap-Alici-${{ needs.surum.outputs.ad }}.apk"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android
+          path: IsteHesap-Alici-${{ needs.surum.outputs.ad }}.apk
+
+  yayinla:
+    needs: [surum, windows, android]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: d
+          merge-multiple: true
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: alici-${{ needs.surum.outputs.no }}
+          name: İşte Hesap ${{ needs.surum.outputs.ad }} · alıcı kurulumu
+          make_latest: false
+          body: |
+            Programı satın alan firmalar için. İlk açılışta lisans kodu ister; Ladivu kayıtları içermez.
+            Windows: IsteHesap-Alici-Kurulum-${{ needs.surum.outputs.ad }}.exe · Android: IsteHesap-Alici-${{ needs.surum.outputs.ad }}.apk
+          files: d/*
