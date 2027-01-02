@@ -46,6 +46,14 @@ if __name__ == '__main__':
     if bilinmeyen:
         raise SystemExit('Kaynakta bulunmayan eklenti: ' + ', '.join(bilinmeyen))
     cikti = derle(metin, kanal.get('eklentiler', []))
+    # alıcı kurulumlarına lisans doğrulama (açık) anahtarı gömülür; gizli anahtar asla burada olmaz
+    anahtar = kanal.get('lisansAnahtari', '')
+    if anahtar:
+        if not re.fullmatch(r'[A-Za-z0-9_-]{80,100}', anahtar):
+            raise SystemExit('lisansAnahtari açık anahtar biçiminde değil')
+        if cikti.count("const LIS_PUB='';") != 1:
+            raise SystemExit('Çıktıda lisans anahtarı yeri bulunamadı')
+        cikti = cikti.replace("const LIS_PUB='';", f"const LIS_PUB='{anahtar}';")
     hedef = (kanal_yolu.parent / kanal['cikti']).resolve()
     hedef.parent.mkdir(parents=True, exist_ok=True)
     hedef.write_text(cikti, encoding='utf-8')

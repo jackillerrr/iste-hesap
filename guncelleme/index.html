@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="ih-surum" content="52">
+<meta name="ih-surum" content="53">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>İşte Hesap</title>
 <meta name="claude:search" content="İşte Hesap: küçük işletme için bulut ön muhasebe programı. Sol menüde ana sayfa, müşteriler, tedarikçiler, ürünler, satışlar, alışlar, nakit yönetimi (hesaplar, çalışanlar, masraflar, çek ve senet portföyü), ayarlar ve raporlar bulunur. Koyu lacivert yan menü, mavi başlıklı paneller ve renkli özet kutuları olan cari hesap ve stok takip programı.">
@@ -302,6 +302,8 @@ table.spk td{vertical-align:middle}.spk .ck{cursor:pointer}
 .etk-prev{display:flex;flex-wrap:wrap;gap:14px}.etk-pw{width:calc(var(--ew,196mm) * var(--ps,.42));height:calc(var(--eh,94mm) * var(--ps,.42));overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.18);border-radius:3px;background:#fff}.etk-ps{transform:scale(var(--ps,.42));transform-origin:0 0}
 .etk-t input{min-height:32px}
 @media print{body.etk-yaz #prt{display:block}body.etk-yaz #prt .etp{position:relative;overflow:hidden;page-break-after:always;break-after:page}body.etk-yaz #prt .etp:last-child{page-break-after:auto;break-after:auto}body.etk-yaz #prt .etp>.etl{position:absolute;transform-origin:0 0}body.etk-yaz #prt .etl,body.etk-yaz #prt .etl *{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+.lis-k{display:block;padding:8px 10px;border:1px solid var(--border);border-radius:var(--r);background:var(--surface-2);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px;word-break:break-all;user-select:all;color:var(--ink)}
+
 .mks{position:relative;margin-top:5px}#dlg div.f{font-weight:500;font-size:var(--fs-sm);color:var(--ink-2)}
 .mks-b{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;font:inherit;font-weight:400;font-size:var(--fs-base);color:var(--ink);background:var(--surface);border:1px solid var(--border-2);border-radius:var(--r);padding:6px 12px;min-height:40px;cursor:pointer}
 .mks-b small{display:block;font-size:var(--fs-xs);color:var(--mute);line-height:1.2}.mks.ac .mks-b,.mks-b:focus-visible{border-color:var(--accent);outline:0;box-shadow:0 0 0 3px var(--ring)}
@@ -471,6 +473,7 @@ tr.eksd>td{padding-top:3px!important;padding-bottom:3px!important;font-size:var(
     <div class="sec">Ayarlar</div>
     <a href="#tanimlar" data-m="tanimlar"><i data-ic="sliders"></i>Tanımlar</a>
     <a href="#etiketler" data-m="etiketler"><i data-ic="tag"></i>Etiketler</a>
+    <a href="#lisanslar" data-m="lisanslar"><i data-ic="key"></i>Lisanslar</a>
   </nav>
   <div class="sidefoot"><span id="status"></span></div>
 </aside>
@@ -543,7 +546,7 @@ const IP={clipboard:'<rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path
  menu:'<path d="M4 6h16M4 12h16M4 18h16"/>',more:'<circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/>',
  cloud:'<path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>',
  zap:'<path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/>',
- tag:'<path d="M12.59 2.59A2 2 0 0 0 11.17 2H4a2 2 0 0 0-2 2v7.17a2 2 0 0 0 .59 1.42l8.7 8.7a2.43 2.43 0 0 0 3.42 0l6.58-6.58a2.43 2.43 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5"/>',
+ key:'<circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/>',tag:'<path d="M12.59 2.59A2 2 0 0 0 11.17 2H4a2 2 0 0 0-2 2v7.17a2 2 0 0 0 .59 1.42l8.7 8.7a2.43 2.43 0 0 0 3.42 0l6.58-6.58a2.43 2.43 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5"/>',
  card:'<rect width="20" height="14" x="2" y="5" rx="2"/><path d="M2 10h20"/>',
  wrench:'<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>',
  trend:'<path d="m22 7-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/>',trenddown:'<path d="m22 17-8.5-8.5-5 5L2 7"/><path d="M16 17h6v-6"/>',
@@ -1825,6 +1828,43 @@ document.addEventListener('input',e=>{const t=e.target;if(!t.dataset?.et||R.v!==
   const v=t.type==='checkbox'?t.checked:t.value;if(tr)st.paket[+tr.dataset.ei][k]=v;else st[k]=v;etkKaydet();const pv=$('#etPrev');if(pv)pv.innerHTML=etkOnizle(st)});
 document.addEventListener('change',e=>{const t=e.target;if(t.dataset?.et==='ters'&&R.v==='etiketler'){etkSt().ters=t.checked;etkKaydet()}if(t.dataset?.et==='olcu'&&R.v==='etiketler'){etkSt().olcu=t.value;etkKaydet();render()}if(t.id==='etk-sip')etkSt().sip=t.value});
 
+
+/* ================= Lisans (imzalı, süreli kod) ================= */
+const b64u={e:b=>{const u=b instanceof Uint8Array?b:new Uint8Array(b);let t='';u.forEach(x=>t+=String.fromCharCode(x));return btoa(t).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')},
+  d:s=>{s=String(s).replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return Uint8Array.from(atob(s),c=>c.charCodeAt(0))}};
+const LIS_MODUL={siparis:'Sipariş ve üretim',etiket:'Etiket'};
+const lisKalan=v=>Math.floor((new Date(v.s+'T23:59:59')-new Date())/864e5)+1;
+async function lisCoz(kod,pub){kod=String(kod||'').replace(/\s+/g,'');const p=kod.split('.');if(p.length!==3||p[0]!=='IH1')throw new Error('Kod biçimi hatalı; kodu eksiksiz yapıştırın.');
+  if(!pub)throw new Error('Bu kurulumda lisans doğrulama anahtarı yok.');if(!crypto?.subtle)throw new Error('Bu cihaz lisans doğrulamayı desteklemiyor.');
+  const key=await crypto.subtle.importKey('raw',b64u.d(pub),{name:'ECDSA',namedCurve:'P-256'},false,['verify']);
+  let ok=false;try{ok=await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},key,b64u.d(p[2]),new TextEncoder().encode(p[1]))}catch(_){}
+  if(!ok)throw new Error('Lisans kodu geçersiz.');const v=JSON.parse(new TextDecoder().decode(b64u.d(p[1])));if(!v.f||!v.s)throw new Error('Lisans kodu eksik bilgi içeriyor.');return v}
+const lisModAd=m=>(m||[]).map(x=>LIS_MODUL[x]||x).join(', ')||'Temel modüller';
+
+
+/* sahip: imza anahtarı ve lisans kodu üretimi (gizli anahtar yalnız bu programın kayıtlarında durur) */
+const lisAy=(d,n)=>{const x=new Date(d+'T12:00');x.setMonth(x.getMonth()+n);x.setDate(x.getDate()-1);return x.toISOString().slice(0,10)};
+const LIS_SURE=[['1','1 ay'],['3','3 ay'],['6','6 ay'],['12','1 yıl'],['24','2 yıl'],['ozel','Tarih seç']];
+V.lisanslar=()=>{const a=A(),an=a.lisansAnahtar,kl=(a.lisansKayit||[]).slice().reverse();
+  if(!an)return `<div class="wrap" style="max-width:760px"><h3 style="margin-top:0">Önce imza anahtarı oluşturun</h3><p>Lisans kodları bu anahtarla <b>imzalanır</b>. Gizli anahtar sadece sizin programınızın kayıtlarında durur; alıcıların programı yalnızca açık anahtarı bilir. Böylece kimse kodu değiştiremez veya sahte kod üretemez.</p>
+   <p class="mute">Anahtarı bir kez oluşturursunuz. Kaybederseniz yeni kod üretemezsiniz; oluşturduktan sonra yedeğini saklayın.</p><button class="btn g" data-a="lisAnahtar"><i class="fa fa-key"></i> İmza anahtarı oluştur</button></div>`;
+  const bas=today();
+  return `<div class="g2" style="align-items:start;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)"><div class="panel"><div class="ph">Yeni lisans</div><div class="pb">
+   <label class="f req">Firma adı<input id="ls-f" placeholder="ör. Örnek Mobilya Ltd."></label>
+   <div class="f"><span>Modüller</span><div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:6px">${Object.entries(LIS_MODUL).map(([k,t])=>`<label style="display:flex;gap:6px;align-items:center;font-weight:400"><input type="checkbox" class="ls-m" value="${k}" style="width:auto;min-height:0"> ${esc(t)}</label>`).join('')}</div><span class="hint">İşaretlenmeyen modüller alıcının programında görünmez. Temel modüller (cari, satış/alış, kasa, çek/senet, masraf, rapor) her lisansta vardır.</span></div>
+   <div class="mg"><label class="f">Başlangıç<input type="date" id="ls-b" value="${bas}"></label><label class="f">Süre<select id="ls-s">${LIS_SURE.map(([v,t])=>`<option value="${v}"${v==='12'?' selected':''}>${t}</option>`).join('')}</select></label><label class="f req">Bitiş<input type="date" id="ls-e" value="${lisAy(bas,12)}"></label></div>
+   <label class="f">Not (sadece sizde görünür)<input id="ls-n" placeholder="ör. ödeme: havale, 02.01.2027"></label><div class="err" id="ls-err"></div>
+   <button class="btn g" data-a="lisUret"><i class="fa fa-key"></i> Lisans kodu üret</button>
+   <div id="ls-out"></div></div></div>
+   <div class="panel"><div class="ph">İmza anahtarınız<span>${fd(an.tarih)}</span></div><div class="pb"><div class="f"><span>Açık anahtar (alıcı programlarına gömülür)</span><code class="lis-k" style="margin-top:6px">${esc(an.pub)}</code></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn sm" data-a="lisKopyala" data-v="${esc(an.pub)}"><i class="fa fa-copy"></i> Açık anahtarı kopyala</button><button class="btn sm" data-a="lisYedek"><i class="fa fa-download"></i> Anahtar yedeğini indir</button></div>
+    <p class="hint" style="margin-top:10px">Yedek dosyası <b>gizli anahtarı</b> içerir; kimseyle paylaşmayın, güvenli bir yerde saklayın (ör. flash bellek).</p></div></div></div>
+  <div class="panel"><div class="ph dk">Verilen lisanslar<span>${kl.length}</span></div><div class="pb">${kl.length?`<table class="t stack"><thead><tr><th>Firma</th><th>Modüller</th><th>Geçerlilik</th><th>Durum</th><th>Not</th><th></th></tr></thead><tbody>${kl.map(x=>{const k=lisKalan(x);return `<tr><td><b>${esc(x.f)}</b></td><td>${esc(lisModAd(x.m))}</td><td>${fd(x.b)} – ${fd(x.s)}</td><td>${k>30?`<span class="lbl ok">${k} gün</span>`:k>0?`<span class="lbl w">${k} gün</span>`:'<span class="lbl d">Doldu</span>'}</td><td class="mute">${esc(x.n||'')}</td><td style="white-space:nowrap"><button class="btn sm" data-a="lisKopyala" data-v="${esc(x.kod)}"><i class="fa fa-copy"></i> Kod</button> <button class="btn sm" data-a="lisUzat" data-id="${esc(x.i)}"><i class="fa fa-refresh"></i> Uzat</button></td></tr>`}).join('')}</tbody></table>`:'<div class="empty">Henüz lisans verilmedi.</div>'}</div></div>`};
+async function lisImzala(v){const an=A().lisansAnahtar;const key=await crypto.subtle.importKey('jwk',an.priv,{name:'ECDSA',namedCurve:'P-256'},false,['sign']);
+  const p=b64u.e(new TextEncoder().encode(JSON.stringify(v)));const sig=await crypto.subtle.sign({name:'ECDSA',hash:'SHA-256'},key,new TextEncoder().encode(p));return 'IH1.'+p+'.'+b64u.e(sig)}
+document.addEventListener('change',e=>{const t=e.target;if(R.v!=='lisanslar')return;if(t.id==='ls-s'||t.id==='ls-b'){const s=$('#ls-s').value;if(s!=='ozel')$('#ls-e').value=lisAy($('#ls-b').value||today(),+s)}if(t.id==='ls-e')$('#ls-s').value='ozel'});
+
+
 /* ================= Masraflar ================= */
 V.masraflar=()=>{const st=L.masraf,t=today();
   const list=S.hareketler.filter(h=>h.tur==='masraf'&&(st.t==='tumu'||(st.t==='odendi'?h.durum!=='odenecek':st.t==='odenecek'?h.durum==='odenecek'&&(h.vade||h.tarih)>=t:h.durum==='odenecek'&&(h.vade||h.tarih)<t))&&(st.t!=='odendi'&&st.t!=='tumu'||inP(h.tarih,'masraf'))&&(st.q.length<3||[h.kalem,h.aciklama,h.belgeNo,h.cari?cariAd(h.cari):hesapAd(h.hesap)].some(x=>trl(x).includes(trl(st.q)))))
@@ -2320,6 +2360,17 @@ document.addEventListener('click',async e=>{
       const hedefIc=c.tip==='tedarikci'?-v:v,fark=r2(hedefIc-(C.bal[id]||0));if(Math.abs(fark)<0.005){closeDlg();break}
       if(await safe(()=>put('hareketler',{id:uid(),tur:'duzelt',cari:id,tarih:$('#bd-t').value||today(),tutar:fark,aciklama:$('#bd-a').value,zaman:Date.now()}),'Bakiye düzeltildi'))closeDlg();break}
     case 'calisanYeni':calisanModal();break;
+    
+    case 'lisAnahtar':{if(A().lisansAnahtar)break;const k=await crypto.subtle.generateKey({name:'ECDSA',namedCurve:'P-256'},true,['sign','verify']);
+      const priv=await crypto.subtle.exportKey('jwk',k.privateKey),pub=b64u.e(await crypto.subtle.exportKey('raw',k.publicKey));await safe(()=>putA({lisansAnahtar:{priv,pub,tarih:today()}}),'İmza anahtarı oluşturuldu; yedeğini indirmeyi unutmayın');break}
+    case 'lisKopyala':try{await navigator.clipboard.writeText(D.v);toast('Kopyalandı')}catch(_){toast('Kopyalanamadı; metni seçip kopyalayın','err')}break;
+    case 'lisYedek':{const an=A().lisansAnahtar;if(!an)break;const bl=new Blob([JSON.stringify({tur:'iste-hesap-lisans-anahtari',surum:1,...an},null,1)],{type:'application/json'});const u=URL.createObjectURL(bl);const l=document.createElement('a');l.href=u;l.download='IsteHesap-lisans-anahtari.json';document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);break}
+    case 'lisUzat':{const x=(A().lisansKayit||[]).find(z=>z.i===id);if(!x)break;$('#ls-f').value=x.f;document.querySelectorAll('.ls-m').forEach(c=>c.checked=(x.m||[]).includes(c.value));const b0=x.s>=today()?x.s:today();const nb=new Date(b0+'T12:00');nb.setDate(nb.getDate()+(x.s>=today()?1:0));$('#ls-b').value=nb.toISOString().slice(0,10);$('#ls-s').value='12';$('#ls-e').value=lisAy($('#ls-b').value,12);$('#ls-n').value='Uzatma';$('#ls-f').scrollIntoView({block:'center'});toast('Bilgiler dolduruldu; süreyi kontrol edip kodu üretin');break}
+    case 'lisUret':{const er=t=>{$('#ls-err').textContent=t};er('');const f=$('#ls-f').value.trim(),b=$('#ls-b').value||today(),e=$('#ls-e').value;const m=[...document.querySelectorAll('.ls-m:checked')].map(c=>c.value);
+      if(!f){er('Firma adını yazın.');break}if(!e||e<b){er('Bitiş tarihi başlangıçtan sonra olmalı.');break}
+      const v={i:uid(),f,m,b,s:e,t:today()};let kod;try{kod=await lisImzala(v)}catch(x){er('Kod üretilemedi: '+x.message);break}
+      const rec={...v,n:$('#ls-n').value.trim(),kod};await safe(()=>putA({lisansKayit:[...(A().lisansKayit||[]),rec]}),'Lisans kodu üretildi');
+      setTimeout(()=>{const o=$('#ls-out');if(o)o.innerHTML=icx(`<div class="f" style="margin-top:14px"><span>${esc(f)} için lisans kodu · ${fd(b)} – ${fd(e)}</span><code class="lis-k" style="margin-top:6px">${esc(kod)}</code><button class="btn sm g" data-a="lisKopyala" data-v="${esc(kod)}" style="margin-top:8px"><i class="fa fa-copy"></i> Kodu kopyala</button><span class="hint">Bu kodu alıcıya WhatsApp veya e-postayla gönderin; programı ilk açtığında yapıştıracak.</span></div>`)},60);break}
     case 'spYeniMus':{const p=$('#sp-ym');if(!p)break;p.hidden=!p.hidden;if(!p.hidden){const dv=$('#sp-dv')?.value;if(dv&&$('#ym-dv'))$('#ym-dv').value=dv;setTimeout(()=>$('#ym-ad')?.focus(),30)}break}
     case 'spYmKapat':{const p=$('#sp-ym');if(p)p.hidden=true;break}
     case 'spYmKaydet':{const g=i=>$('#'+i)?.value??'';const ad=g('ym-ad').trim(),er=$('#ym-err');if(!ad){er.textContent='Ünvan / isim yazın.';break}
@@ -2522,9 +2573,9 @@ function sonIsaret(){if(!SOND||R.id)return;const v=$('#view');if(!v)return;const
   (el?.closest('tr')||el)?.classList.add('sonv')}
 function geriGit(){if(NAVN>1&&history.length>1)history.back();else{const m=MENU[R.v]?MENU[R.v]():'ana';location.hash='#'+(m===R.v?'ana':m)}}
 const MENU={siparis:()=>'siparisler',cari:()=>{const c=cari(R.id);return c?.tip==='tedarikci'?'tedarikciler':c?.tip==='calisan'?'calisanlar':'musteriler'},ekstre:()=>MENU.cari(),calisan:()=>'calisanlar',hesap:()=>'hesaplar',belge:()=>E?.tur==='alis'?'alislar':'satislar',finans:()=>{const c=cari(P?.cari);return c?.tip==='tedarikci'?'tedarikciler':c?.tip==='calisan'?'calisanlar':'musteriler'},rapor:()=>'rapor-'+(['satis','finans'].includes(R.id)?R.id:TS.some(x=>x[0]===R.id)?'satis':'finans')};
-const PH={etiketler:['Etiketler','Koli / paket etiketi hazırlayın ve etiket yazıcısından basın (100 × 200 mm).'],siparisler:['Siparişler','Gelen siparişler, üretim aşamaları ve sevk.'],musteriler:['Müşteriler','Müşteri kartları, açık bakiyeler ve çek / senet durumu.'],tedarikciler:['Tedarikçiler','Tedarikçi kartları ve borç durumunuz.'],calisanlar:['Çalışanlar','Maaş, avans ve hakediş bakiyeleri.'],urunler:['Ürün ve hizmetler','Fiyatlar ve anlık stok miktarları.'],satislar:['Satışlar','Sipariş, irsaliye ve satış faturaları.'],alislar:['Alışlar','Tedarikçilerden yapılan alışlar.'],hesaplar:['Kasa ve banka','Kasa, banka, POS ve kart hesaplarınızın bakiyeleri.'],masraflar:['Masraflar','Ödenen, onaylanan ve ödenecek giderler.'],cekler:['Çek portföyü','Alınan ve verilen çeklerin durumu.'],senetler:['Senet portföyü','Alınan ve verilen senetlerin durumu.'],tanimlar:['Tanımlar','Masraf kalemleri, ürün kategori ve markaları, cari sınıfları.'],hesabim:['Hesabım','İşyeri bilgileri, parola ve yedek.'],gorunum:['Temalar','Tema ve renk paleti.'],eslestirme:['Eşleştirme','Telefon ile Mac arasında kayıt eşitleme.']};
-const GRP={etiketler:'Ayarlar',siparisler:'Ticari',musteriler:'Cari hesaplar',tedarikciler:'Cari hesaplar',calisanlar:'Cari hesaplar',urunler:'Ticari',satislar:'Ticari',alislar:'Ticari',hesaplar:'Finans',masraflar:'Finans',cekler:'Finans',senetler:'Finans',tanimlar:'Ayarlar',hesabim:'Ayarlar'};
-const TT={etiketler:'Etiketler',siparisler:'Siparişler',ana:'Ana sayfa',gorunum:'Temalar',eslestirme:'Eşleştirme',takvim:'Takvim ve notlar',musteriler:'Müşteriler',tedarikciler:'Tedarikçiler',calisanlar:'Çalışanlar',urunler:'Ürün ve hizmetler',satislar:'Satışlar',alislar:'Alışlar',hesaplar:'Kasa ve banka',masraflar:'Masraflar',cekler:'Çek portföyü',senetler:'Senet portföyü',tanimlar:'Tanımlar',hesabim:'Hesabım'};
+const PH={lisanslar:['Lisanslar','Programı verdiğiniz firmalar için süreli, imzalı lisans kodu üretin.'],etiketler:['Etiketler','Koli / paket etiketi hazırlayın ve etiket yazıcısından basın (100 × 200 mm).'],siparisler:['Siparişler','Gelen siparişler, üretim aşamaları ve sevk.'],musteriler:['Müşteriler','Müşteri kartları, açık bakiyeler ve çek / senet durumu.'],tedarikciler:['Tedarikçiler','Tedarikçi kartları ve borç durumunuz.'],calisanlar:['Çalışanlar','Maaş, avans ve hakediş bakiyeleri.'],urunler:['Ürün ve hizmetler','Fiyatlar ve anlık stok miktarları.'],satislar:['Satışlar','Sipariş, irsaliye ve satış faturaları.'],alislar:['Alışlar','Tedarikçilerden yapılan alışlar.'],hesaplar:['Kasa ve banka','Kasa, banka, POS ve kart hesaplarınızın bakiyeleri.'],masraflar:['Masraflar','Ödenen, onaylanan ve ödenecek giderler.'],cekler:['Çek portföyü','Alınan ve verilen çeklerin durumu.'],senetler:['Senet portföyü','Alınan ve verilen senetlerin durumu.'],tanimlar:['Tanımlar','Masraf kalemleri, ürün kategori ve markaları, cari sınıfları.'],hesabim:['Hesabım','İşyeri bilgileri, parola ve yedek.'],gorunum:['Temalar','Tema ve renk paleti.'],eslestirme:['Eşleştirme','Telefon ile Mac arasında kayıt eşitleme.']};
+const GRP={lisanslar:'Ayarlar',etiketler:'Ayarlar',siparisler:'Ticari',musteriler:'Cari hesaplar',tedarikciler:'Cari hesaplar',calisanlar:'Cari hesaplar',urunler:'Ticari',satislar:'Ticari',alislar:'Ticari',hesaplar:'Finans',masraflar:'Finans',cekler:'Finans',senetler:'Finans',tanimlar:'Ayarlar',hesabim:'Ayarlar'};
+const TT={lisanslar:'Lisanslar',etiketler:'Etiketler',siparisler:'Siparişler',ana:'Ana sayfa',gorunum:'Temalar',eslestirme:'Eşleştirme',takvim:'Takvim ve notlar',musteriler:'Müşteriler',tedarikciler:'Tedarikçiler',calisanlar:'Çalışanlar',urunler:'Ürün ve hizmetler',satislar:'Satışlar',alislar:'Alışlar',hesaplar:'Kasa ve banka',masraflar:'Masraflar',cekler:'Çek portföyü',senetler:'Senet portföyü',tanimlar:'Tanımlar',hesabim:'Hesabım'};
 function baslik(){const cr=(a,b)=>`<span class="mute" style="font-weight:500">${a}</span> <span class="mute" style="font-weight:400">/</span> ${esc(b)}`;const v=R.v;
   if(TT[v])return GRP[v]?cr(GRP[v],TT[v]):TT[v];const c=cari(R.id)||cari(P?.cari);const ust=c?.tip==='tedarikci'?'Tedarikçiler':c?.tip==='calisan'?'Çalışanlar':'Müşteriler';
   if(v==='cari')return c?cr(ust,c.ad):'Cari';if(v==='ekstre')return c?cr(esc(c.ad),'Hesap ekstresi'):'Ekstre';if(v==='finans')return c?cr(esc(c.ad),P?.islem==='tahsilat'?'Tahsilat':'Ödeme'):'Tahsilat / ödeme';

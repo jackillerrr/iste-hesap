@@ -1,11 +1,12 @@
 {
-  "surum": 52,
-  "surumAdi": "1.52",
-  "tarih": "2026-12-28",
+  "surum": 53,
+  "surumAdi": "1.53",
+  "tarih": "2027-01-02",
   "dosya": "index.html",
-  "sha256": "e8907026f070fef28f246aa16dfdd88423d3901d269a9f15098a4f85a07ff643",
+  "sha256": "434376f96a4d4c2ac99223ed327a4704c53f38ee719915ddb11edb86d2e4659a",
   "enAzUygulama": "1.3.0",
   "notlar": [
-    "Ana sayfada Siparişler kutusu: açık / sevke hazır / geciken sayıları, aşama dağılımı ve termine göre sıralı son siparişler"
+    "Ayarlar → Lisanslar: programı verdiğiniz firmalar için süreli, imzalı lisans kodu üretme",
+    "Alıcı programları lisans kodu ister; süre dolunca sadece okuma moduna geçer"
   ]
 }

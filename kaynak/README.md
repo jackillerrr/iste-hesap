@@ -34,3 +34,14 @@ Derlemek için: `python3 kaynak/derle.py kaynak/kanallar/ladivu.json`
 Ladivu kanalının çıktısı `guncelleme/index.html`'dir (Mac, Windows ve Android buradan güncellenir). Diğer kanalların çıktısı `dagitim/` altına yazılır ve depoya konmaz.
 
 > Not: Bu depo şu an herkese açık. Alıcıya özel ve gizli kalması gereken modüller eklenmeden önce depo gizli yapılmalı ve alıcı kanalları lisanslı bir dağıtım yerine taşınmalıdır.
+
+## Lisans
+
+- Lisans kodlarını yalnız Ladivu programındaki **Ayarlar → Lisanslar** sayfası üretir (`ladivu` eklentisi).
+  İmza anahtarı (ECDSA P-256) orada bir kez oluşturulur; **gizli anahtar yalnız o programın kayıtlarında ve
+  sahibin indirdiği yedek dosyasında durur, bu depoya asla konmaz.**
+- Alıcı kanallarına yalnız **açık anahtar** gömülür: kanal dosyasına `"lisansAnahtari": "<açık anahtar>"` eklenir,
+  `derle.py` bunu çıktıdaki `const LIS_PUB='';` yerine yazar.
+- Kod biçimi `IH1.<veri>.<imza>`; veri `{i,f,m,b,s,t}` = kimlik, firma, modüller, başlangıç, bitiş, üretim tarihi.
+- Alıcı programı geçerli kod olmadan açılmaz; süre dolunca **sadece okuma** (kayıtlar görünür/yazdırılır,
+  yeni kayıt ve güncelleme yok). Lisansta olmayan modüllerin menüsü gizlenir.
